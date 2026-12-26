@@ -1,0 +1,384 @@
+﻿/* =========================================================
+   STUDENT MARKET - SERVICES PAGE
+   Navy + Gold
+   کاملاً اختصاصی برای صفحه خدمات
+   ========================================================= */
+
+.services-page {
+    direction: rtl;
+    background: #f7f8fb;
+    color: #162a49;
+    padding-bottom: 60px;
+}
+
+
+    /* =========================================================
+   HERO
+   ========================================================= */
+
+    .services-page .services-hero {
+        min-height: 450px;
+        display: flex;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+        background-image: url('/images/services-banner.jpg');
+        background-size: cover;
+        background-position: center;
+        border-radius: 0 0 45px 45px;
+    }
+
+        .services-page .services-hero::after {
+            display: none !important;
+            content: none !important;
+        }
+
+        .services-page .services-hero .services-hero-content {
+            position: absolute;
+            left: 8%;
+            right: auto;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 2;
+            text-align: left;
+            width: 45%;
+        }
+
+        .services-page .services-hero .services-hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #fff;
+            color: #b28a35;
+            border: 1px solid #dfc985;
+            border-radius: 30px;
+            padding: 10px 20px;
+            font-weight: 800;
+        }
+
+        .services-page .services-hero h1 {
+            margin-top: 25px;
+            margin-bottom: 15px;
+            color: #fff;
+            font-size: 44px;
+            font-weight: 900;
+        }
+
+        .services-page .services-hero p {
+            margin: 0;
+            color: #e4e7ee;
+            font-size: 18px;
+        }
+
+
+    /* =========================================================
+   CATEGORY SECTION
+   ========================================================= */
+
+    .services-page .services-categories {
+        background: #faf9f5;
+        padding: 50px 0;
+    }
+
+    .services-page .services-category-title {
+        text-align: center;
+        margin-bottom: 28px;
+    }
+
+        .services-page .services-category-title h2 {
+            margin: 0 0 10px;
+            color: #10233f;
+            font-size: 30px;
+            font-weight: 900;
+        }
+
+        .services-page .services-category-title p {
+            margin: 0;
+            color: #777;
+            font-size: 16px;
+        }
+
+
+    /* =========================================================
+   CATEGORY CONTAINER
+   ========================================================= */
+
+    .services-page .services-category-container {
+        background: #fff;
+        border-radius: 30px;
+        padding: 22px;
+        border-top: 4px solid #c6a75e;
+        box-shadow: 0 12px 35px rgba(0,0,0,.07);
+    }
+
+
+    /* =========================================================
+   CATEGORY BOX
+   ========================================================= */
+
+    .services-page .services-category-box {
+        height: 140px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        text-decoration: none;
+        background: linear-gradient( 145deg, #fffdf8, #f5ecd8 );
+        border-radius: 22px;
+        border: 1px solid #ead9ae;
+        transition: .3s ease;
+    }
+
+        .services-page .services-category-box i {
+            font-size: 38px;
+            color: #b28a35;
+            margin-bottom: 15px;
+            transition: .3s ease;
+        }
+
+        .services-page .services-category-box span {
+            color: #162a49;
+            font-weight: 900;
+            text-align: center;
+        }
+
+        .services-page .services-category-box:hover {
+            transform: translateY(-7px);
+            border-color: #c6a75e;
+            box-shadow: 0 15px 30px rgba(16,35,63,.15);
+        }
+
+            .services-page .services-category-box:hover i {
+                color: #8d6b25;
+            }
+
+
+    /* =========================================================
+   CONTENT SECTION
+   ========================================================= */
+
+    .services-page .services-content {
+        padding: 50px 0;
+    }
+
+
+    /* =========================================================
+   FILTER
+   ========================================================= */
+
+    .services-page .services-filter-box {
+        background: #fff;
+        border-radius: 28px;
+        padding: 30px;
+        border: 1px solid #dde3ed;
+        box-shadow: 0 10px 30px rgba(0,0,0,.06);
+        position: sticky;
+        top: 20px;
+    }
+
+        .services-page .services-filter-box h4 {
+            margin: 0 0 25px;
+            color: #10233f;
+            font-weight: 900;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #d8c28a;
+        }
+
+        .services-page .services-filter-box label {
+            display: block;
+            color: #394861;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+
+        /* =========================================================
+   FILTER INPUTS
+   ========================================================= */
+
+        .services-page .services-filter-box .form-control,
+        .services-page .services-filter-box .form-select {
+            border-radius: 14px;
+            border: 1px solid #d9dee8;
+            padding: 12px;
+            background: #fbfcfe;
+            color: #333;
+            transition: .25s ease;
+        }
+
+            .services-page .services-filter-box .form-control:focus,
+            .services-page .services-filter-box .form-select:focus {
+                border-color: #c6a75e;
+                box-shadow: 0 0 0 3px rgba(198,167,94,.15);
+            }
+
+
+        /* =========================================================
+   FILTER BUTTON
+   ========================================================= */
+
+        .services-page .services-filter-box button {
+            background: linear-gradient( 135deg, #142b4c, #08182f );
+            border: none;
+            color: #fff;
+            border-radius: 16px;
+            padding: 13px;
+            font-weight: 800;
+            transition: .3s ease;
+        }
+
+            .services-page .services-filter-box button:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 10px 25px rgba(16,35,63,.18);
+            }
+
+
+    /* =========================================================
+   ADS AREA
+   ========================================================= */
+
+    .services-page .services-ads-area {
+        width: 100%;
+    }
+
+
+        /* =========================================================
+   AD CARD
+   ========================================================= */
+
+        .services-page .services-ads-area .card {
+            background: #fff;
+            border-radius: 22px;
+            border: none;
+            box-shadow: 0 8px 25px rgba(0,0,0,.07);
+            transition: .3s ease;
+        }
+
+            .services-page .services-ads-area .card:hover {
+                transform: translateY(-6px);
+                box-shadow: 0 18px 35px rgba(0,0,0,.12);
+            }
+
+
+    /* =========================================================
+   EMPTY
+   ========================================================= */
+
+    .services-page .services-empty {
+        background: #fff;
+        border: 1px dashed #c6a75e;
+        color: #394861;
+        border-radius: 25px;
+        padding: 50px;
+    }
+
+        .services-page .services-empty i {
+            color: #b28a35;
+            margin-bottom: 20px;
+        }
+
+        .services-page .services-empty h4 {
+            color: #10233f;
+            font-weight: 900;
+        }
+
+
+    /* =========================================================
+   PAGINATION
+   ========================================================= */
+
+    .services-page .services-pagination-wrapper {
+        display: flex;
+        justify-content: center;
+        margin-top: 45px;
+    }
+
+    .services-page .services-pagination {
+        display: flex;
+        gap: 10px;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+        .services-page .services-pagination li a {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            border-radius: 12px;
+            background: #fff;
+            color: #444;
+            border: 1px solid #ddd;
+            transition: .3s ease;
+            font-weight: 700;
+            box-shadow: 0 5px 18px rgba(0,0,0,.05);
+        }
+
+            .services-page .services-pagination li a:hover {
+                background: #d4af37;
+                color: #fff;
+                border-color: #d4af37;
+                transform: translateY(-2px);
+            }
+
+        .services-page .services-pagination .active a {
+            background: #1d3557;
+            color: #fff;
+            border-color: #1d3557;
+        }
+
+        .services-page .services-pagination li:first-child a,
+        .services-page .services-pagination li:last-child a {
+            width: 48px;
+        }
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    .services-page .services-hero {
+        min-height: 300px;
+        border-radius: 0 0 25px 25px;
+    }
+
+        .services-page .services-hero h1 {
+            font-size: 30px;
+        }
+
+        .services-page .services-hero p {
+            font-size: 15px;
+        }
+
+    .services-page .services-categories {
+        padding: 35px 0;
+    }
+
+    .services-page .services-category-container {
+        padding: 16px;
+        border-radius: 22px;
+    }
+
+    .services-page .services-category-box {
+        height: 130px;
+    }
+
+        .services-page .services-category-box i {
+            font-size: 32px;
+        }
+
+    .services-page .services-content {
+        padding: 35px 0;
+    }
+
+    .services-page .services-filter-box {
+        position: static;
+        margin-bottom: 30px;
+        padding: 22px;
+    }
+}

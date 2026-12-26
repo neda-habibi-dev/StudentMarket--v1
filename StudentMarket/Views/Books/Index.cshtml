@@ -1,0 +1,447 @@
+﻿
+@model IEnumerable<StudentMarket.Models.Advertisement>
+
+@{
+    ViewData["Title"] = "جزوه و کتاب";
+}
+
+<!-- =========================================================
+     BOOKS PAGE - HERO
+========================================================= -->
+
+<section class="student-books-page">
+
+    <section class="student-books-hero">
+
+        <div class="container">
+
+            <div class="student-books-hero-content">
+
+                <span class="student-books-hero-badge">
+
+                    <i class="fa-solid fa-book-open"></i>
+
+                    کتابخانه دانشجویی
+
+                </span>
+
+                <h1>
+                    جزوه و کتاب دانشگاهی
+                </h1>
+
+                <p>
+                    خرید و فروش جزوه، کتاب و منابع آموزشی دانشگاهی
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================================
+         BOOK CATEGORIES
+    ========================================================= -->
+
+    <section class="student-books-categories">
+
+        <div class="container">
+
+            <div class="student-books-category-title text-center mb-4">
+
+                <h2>
+                    دسته بندی منابع
+                </h2>
+
+                <p>
+                    منبع آموزشی مورد نظر خود را انتخاب کنید
+                </p>
+
+            </div>
+
+
+            <div class="row g-4">
+
+                <!-- PDF -->
+
+                <div class="col-6 col-md-3">
+
+                    <a asp-action="Index"
+                       asp-route-bookType="PDF"
+                       class="student-books-category-box">
+
+                        <i class="fa-solid fa-file-pdf"></i>
+
+                        <span>
+                            فایل PDF
+                        </span>
+
+                    </a>
+
+                </div>
+
+
+                <!-- کتاب چاپی -->
+
+                <div class="col-6 col-md-3">
+
+                    <a asp-action="Index"
+                       asp-route-bookType="کتاب چاپی"
+                       class="student-books-category-box">
+
+                        <i class="fa-solid fa-book"></i>
+
+                        <span>
+                            کتاب چاپی
+                        </span>
+
+                    </a>
+
+                </div>
+
+
+                <!-- جزوه -->
+
+                <div class="col-6 col-md-3">
+
+                    <a asp-action="Index"
+                       asp-route-bookType="جزوه"
+                       class="student-books-category-box">
+
+                        <i class="fa-solid fa-file-lines"></i>
+
+                        <span>
+                            جزوه دانشگاهی
+                        </span>
+
+                    </a>
+
+                </div>
+
+
+                <!-- همه -->
+
+                <div class="col-6 col-md-3">
+
+                    <a asp-action="Index"
+                       class="student-books-category-box">
+
+                        <i class="fa-solid fa-graduation-cap"></i>
+
+                        <span>
+                            همه منابع
+                        </span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================================
+         BOOKS CONTENT
+    ========================================================= -->
+
+    <section class="student-books-content">
+
+        <div class="container">
+
+            <div class="row">
+
+
+                <!-- =================================================
+                     FILTER
+                ================================================= -->
+
+                <div class="col-lg-3">
+
+                    <div class="student-books-filter-box">
+
+                        <h4>
+                            فیلترها
+                        </h4>
+
+
+                        <form method="get">
+
+
+                            <!-- دانشگاه -->
+
+                            <div class="mb-3">
+
+                                <label>
+                                    دانشگاه
+                                </label>
+
+                                <select class="form-select"
+                                        name="universityId">
+
+                                    <option value="">
+                                        همه دانشگاه‌ها
+                                    </option>
+
+
+                                    @if (ViewBag.Universities != null)
+                                    {
+                                        foreach (var item in ViewBag.Universities)
+                                        {
+                                            if (ViewBag.UniversityId != null &&
+                                                (int)ViewBag.UniversityId == item.Id)
+                                            {
+                                                <option value="@item.Id" selected>
+                                                    @item.Name
+                                                </option>
+                                            }
+                                            else
+                                            {
+                                                <option value="@item.Id">
+                                                    @item.Name
+                                                </option>
+                                            }
+                                        }
+                                    }
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- رشته -->
+
+                            <div class="mb-3">
+
+                                <label>
+                                    رشته
+                                </label>
+
+                                <select class="form-select"
+                                        name="fieldOfStudy">
+
+                                    <option value="">
+                                        همه رشته‌ها
+                                    </option>
+
+
+                                    @if (ViewBag.Fields != null)
+                                    {
+                                        foreach (var item in ViewBag.Fields)
+                                        {
+                                            if (ViewBag.FieldOfStudy == item)
+                                            {
+                                                <option value="@item" selected>
+                                                    @item
+                                                </option>
+                                            }
+                                            else
+                                            {
+                                                <option value="@item">
+                                                    @item
+                                                </option>
+                                            }
+                                        }
+                                    }
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- حداقل قیمت -->
+
+                            <div class="mb-3">
+
+                                <label>
+                                    حداقل قیمت
+                                </label>
+
+                                <input class="form-control"
+                                       name="minPrice"
+                                       value="@ViewBag.MinPrice" />
+
+                            </div>
+
+
+                            <!-- حداکثر قیمت -->
+
+                            <div class="mb-4">
+
+                                <label>
+                                    حداکثر قیمت
+                                </label>
+
+                                <input class="form-control"
+                                       name="maxPrice"
+                                       value="@ViewBag.MaxPrice" />
+
+                            </div>
+
+
+                            <!-- جستجو -->
+
+                            <input type="hidden"
+                                   name="search"
+                                   value="@ViewBag.Search" />
+
+
+                            <!-- دکمه -->
+
+                            <button class="btn btn-dark w-100">
+
+                                اعمال فیلتر
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     ADS
+                ================================================= -->
+
+                <div class="col-lg-9">
+
+                    <div class="row g-4">
+
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var item in Model)
+                            {
+
+                                <div class="col-md-6 col-xl-4">
+
+                                    <partial name="Partials/_AdvertisementCard"
+                                             model="item" />
+
+                                </div>
+
+                            }
+                        }
+                        else
+                        {
+
+                            <div class="col-12">
+
+                                <div class="student-books-empty-box text-center">
+
+                                    <i class="fa-solid fa-book-open"></i>
+
+                                    <h4>
+                                        هیچ جزوه یا کتابی پیدا نشد
+                                    </h4>
+
+                                </div>
+
+                            </div>
+
+                        }
+
+                    </div>
+
+
+                    <!-- =================================================
+                         PAGINATION
+                    ================================================= -->
+                    @if (ViewBag.TotalPages > 1)
+                    {
+                        <div class="student-books-pagination-wrapper">
+
+                            <nav>
+
+                                <ul class="student-books-pagination">
+
+
+                                    <!-- قبلی -->
+                                    @if (ViewBag.CurrentPage > 1)
+                                    {
+                                        <li>
+
+                                            <a asp-action="Index"
+                                               asp-route-page="@(ViewBag.CurrentPage - 1)"
+                                               asp-route-search="@ViewBag.Search"
+                                               asp-route-universityId="@ViewBag.UniversityId"
+                                               asp-route-serviceCategory="@ViewBag.ServiceCategory"
+                                               asp-route-fieldOfStudy="@ViewBag.FieldOfStudy"
+                                               asp-route-bookType="@ViewBag.BookType"
+                                               asp-route-minPrice="@ViewBag.MinPrice"
+                                               asp-route-maxPrice="@ViewBag.MaxPrice">
+
+                                                <i class="fa-solid fa-angle-right"></i>
+
+                                            </a>
+
+                                        </li>
+                                    }
+
+
+                                    <!-- شماره صفحات -->
+                                    @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                                    {
+                                        <li class="@(i == ViewBag.CurrentPage ? "active" : "")">
+
+                                            <a asp-action="Index"
+                                               asp-route-page="@i"
+                                               asp-route-search="@ViewBag.Search"
+                                               asp-route-universityId="@ViewBag.UniversityId"
+                                               asp-route-serviceCategory="@ViewBag.ServiceCategory"
+                                               asp-route-fieldOfStudy="@ViewBag.FieldOfStudy"
+                                               asp-route-bookType="@ViewBag.BookType"
+                                               asp-route-minPrice="@ViewBag.MinPrice"
+                                               asp-route-maxPrice="@ViewBag.MaxPrice">
+
+                                                @i
+
+                                            </a>
+
+                                        </li>
+                                    }
+
+
+                                    <!-- بعدی -->
+                                    @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+                                    {
+                                        <li>
+
+                                            <a asp-action="Index"
+                                               asp-route-page="@(ViewBag.CurrentPage + 1)"
+                                               asp-route-search="@ViewBag.Search"
+                                               asp-route-universityId="@ViewBag.UniversityId"
+                                               asp-route-serviceCategory="@ViewBag.ServiceCategory"
+                                               asp-route-fieldOfStudy="@ViewBag.FieldOfStudy"
+                                               asp-route-bookType="@ViewBag.BookType"
+                                               asp-route-minPrice="@ViewBag.MinPrice"
+                                               asp-route-maxPrice="@ViewBag.MaxPrice">
+
+                                                <i class="fa-solid fa-angle-left"></i>
+
+                                            </a>
+
+                                        </li>
+                                    }
+
+                                </ul>
+
+                            </nav>
+
+                        </div>
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</section>
+```

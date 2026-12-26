@@ -1,0 +1,603 @@
+﻿@model StudentMarket.Models.AdminDashboardViewModel
+
+
+@{
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
+
+    ViewData["Title"] = "داشبورد مدیریت";
+}
+
+
+
+<link rel="stylesheet" href="~/css/admin-dashboard.css" />
+
+
+
+<section class="admin-dashboard">
+
+    <div class="admin-dashboard-page">
+
+    <!-- ================= HEADER ================= -->
+
+
+    <div class="dashboard-header">
+
+
+        <div>
+
+            <h1>
+                داشبورد مدیریت
+            </h1>
+
+
+            <p>
+                نمای کلی فعالیت های دانشجو مارکت
+            </p>
+
+
+        </div>
+
+
+
+        <div class="dashboard-date">
+
+            <i class="fa-solid fa-calendar-days"></i>
+
+            @DateTime.Now.ToString("yyyy/MM/dd")
+
+        </div>
+
+
+    </div>
+
+
+
+
+
+
+
+
+
+    <!-- ================= STATS ================= -->
+
+
+    <div class="dashboard-stats">
+
+
+
+        <div class="dashboard-stat">
+
+            <div class="icon blue">
+
+                <i class="fa-solid fa-users"></i>
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    @Model.UsersCount
+                </strong>
+
+                <span>
+                    کاربران
+                </span>
+
+            </div>
+
+
+        </div>
+
+
+
+
+
+        <div class="dashboard-stat">
+
+            <div class="icon gold">
+
+                <i class="fa-solid fa-bullhorn"></i>
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    @Model.AdvertisementsCount
+                </strong>
+
+                <span>
+                    آگهی ها
+                </span>
+
+            </div>
+
+
+        </div>
+
+
+
+
+
+
+        <div class="dashboard-stat">
+
+            <div class="icon red">
+
+                <i class="fa-solid fa-envelope"></i>
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    @Model.MessagesCount
+                </strong>
+
+
+                <span>
+                    پیام ها
+                </span>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+
+
+        <div class="dashboard-stat">
+
+            <div class="icon green">
+
+                <i class="fa-solid fa-building-columns"></i>
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    @Model.RequestsCount
+                </strong>
+
+
+                <span>
+                    درخواست دانشگاه
+                </span>
+
+
+            </div>
+
+
+        </div>
+
+
+
+    </div>
+
+
+
+
+
+
+
+
+
+    <!-- ================= CATEGORY ================= -->
+
+
+    <div class="dashboard-card">
+
+
+        <div class="card-title">
+
+            <h2>
+                آمار آگهی ها بر اساس دسته بندی
+            </h2>
+
+
+        </div>
+
+
+
+
+        <div class="category-list">
+
+
+            @if (Model.CategoryStatistics.Any())
+            {
+
+
+                foreach (var item in Model.CategoryStatistics)
+                {
+
+
+                    <div class="category-item">
+
+
+                        <div class="category-name">
+
+                            <span>
+                                @item.Key
+                            </span>
+
+
+                            <strong>
+                                @item.Value
+                            </strong>
+
+
+                        </div>
+
+
+
+                        <div class="progress">
+
+
+                            <div class="progress-bar"
+                                 style="width:@(item.Value * 10)%">
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                }
+
+
+            }
+            else
+            {
+
+                <p class="empty">
+
+                    اطلاعاتی وجود ندارد
+
+                </p>
+
+            }
+
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+
+
+
+
+
+    <!-- ================= FOUR COLUMNS ================= -->
+
+
+    <div class="dashboard-grid">
+
+
+
+
+
+
+
+        <!-- ADS -->
+
+
+        <div class="dashboard-card">
+
+
+            <div class="card-title">
+
+                <h2>
+                    آخرین آگهی ها
+                </h2>
+
+            </div>
+
+
+
+            <ul class="dashboard-list">
+
+
+                @foreach (var ad in Model.LatestAdvertisements)
+                {
+
+
+                    <li>
+
+
+                        <div>
+
+                            <strong>
+                                @ad.Title
+                            </strong>
+
+
+                            <small>
+                                @ad.User?.FullName
+                            </small>
+
+
+                        </div>
+
+
+                        <span>
+                            @ad.CreatedAt.ToString("yyyy/MM/dd")
+                        </span>
+
+
+
+                    </li>
+
+
+                }
+
+
+            </ul>
+
+
+        </div>
+
+
+
+
+
+
+
+
+
+        <!-- USERS -->
+
+
+        <div class="dashboard-card">
+
+
+            <div class="card-title">
+
+
+                <h2>
+                    آخرین کاربران
+                </h2>
+
+
+            </div>
+
+
+
+            <ul class="dashboard-list">
+
+
+                @foreach (var user in Model.LatestUsers)
+                {
+
+
+                    <li>
+
+
+                        <div>
+
+                            <strong>
+                                @user.FullName
+                            </strong>
+
+
+                            <small>
+                                @user.University?.Name
+                            </small>
+
+
+                        </div>
+
+
+
+                        <span>
+
+                            @user.CreatedAt.ToString("yyyy/MM/dd")
+
+                        </span>
+
+
+
+                    </li>
+
+
+                }
+
+
+            </ul>
+
+
+        </div>
+
+
+
+
+
+
+
+
+
+        <!-- MESSAGES -->
+
+
+        <div class="dashboard-card">
+
+
+            <div class="card-title">
+
+
+                <h2>
+                    آخرین پیام ها
+                </h2>
+
+
+            </div>
+
+
+
+            <ul class="dashboard-list">
+
+
+                @foreach (var message in Model.LatestMessages)
+                {
+
+
+                    <li>
+
+
+                        <div>
+
+                            <strong>
+                                @message.Name
+                            </strong>
+
+
+                            <small>
+                                @message.Subject
+                            </small>
+
+
+                        </div>
+
+
+
+                        <span>
+                            @message.CreatedAt.ToString("yyyy/MM/dd")
+                        </span>
+
+
+                    </li>
+
+
+                }
+
+
+
+            </ul>
+
+
+
+        </div>
+
+
+
+
+
+
+
+
+
+        <!-- UNIVERSITY REQUESTS -->
+
+
+        <div class="dashboard-card university-request-box">
+
+
+            <div class="card-title">
+
+
+                <h2>
+                    درخواست همکاری دانشگاه
+                </h2>
+
+
+            </div>
+
+
+
+
+            <ul class="dashboard-list">
+
+
+                @if (Model.LatestUniversityRequests.Any())
+                {
+
+
+                    foreach (var request in Model.LatestUniversityRequests)
+                    {
+
+
+                        <li>
+
+
+                            <div>
+
+
+                                <strong>
+                                    @request.UniversityName
+                                </strong>
+
+
+                                <small>
+
+                                    @request.RepresentativeName
+
+                                </small>
+
+
+                            </div>
+
+
+
+                            <span>
+
+                                @request.CreatedAt.ToString("yyyy/MM/dd")
+
+                            </span>
+
+
+
+                        </li>
+
+
+                    }
+
+
+
+                }
+                else
+                {
+
+
+                    <li>
+
+                        درخواستی وجود ندارد
+
+                    </li>
+
+
+                }
+
+
+
+            </ul>
+
+
+        </div>
+
+
+
+
+
+
+    </div>
+
+    </div>
+
+
+
+</section>

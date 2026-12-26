@@ -1,0 +1,527 @@
+﻿```css
+/* =========================================
+   Admin Advertisements - Scoped CSS
+   رنگ‌ها:
+   سرمه‌ای: #172235
+   طلایی شامپاینی: #B99A67
+   سبز تیره: #31473F
+   آلبالویی مات: #8C3D4A
+   ========================================= */
+/* فقط روی همین صفحه */
+.admin-page {
+    direction: rtl;
+    min-height: 100vh;
+    padding: 30px;
+    background: #172235;
+    color: #f1ede6;
+    font-family: Tahoma, Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+
+/* جلوگیری از تأثیر box-sizing روی سایر صفحات */
+.admin-page *,
+.admin-page *::before,
+.admin-page *::after {
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   Header
+   ========================================= */
+
+.admin-page .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(185, 154, 103, 0.25);
+}
+
+    .admin-page .page-header h1 {
+        margin: 0 0 8px;
+        color: #B99A67;
+        font-size: 28px;
+        font-weight: 700;
+    }
+
+    .admin-page .page-header p {
+        margin: 0;
+        color: #aeb5c0;
+        font-size: 14px;
+    }
+
+
+/* =========================================
+   Search Box
+   ========================================= */
+
+.admin-page .search-box {
+    margin-bottom: 30px;
+}
+
+.admin-page .search-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px;
+    background: #202d41;
+    border: 1px solid rgba(185, 154, 103, 0.25);
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+}
+
+    .admin-page .search-wrapper > i {
+        margin-right: 10px;
+        color: #B99A67;
+        font-size: 17px;
+    }
+
+    .admin-page .search-wrapper input {
+        flex: 1;
+        width: 100%;
+        height: 45px;
+        padding: 0 12px;
+        border: none;
+        outline: none;
+        background: transparent;
+        color: #f5f1ea;
+        font-size: 14px;
+        font-family: inherit;
+    }
+
+        .admin-page .search-wrapper input::placeholder {
+            color: #7f8998;
+        }
+
+        .admin-page .search-wrapper input:focus {
+            outline: none;
+        }
+
+    .admin-page .search-wrapper button {
+        height: 45px;
+        padding: 0 25px;
+        border: none;
+        border-radius: 10px;
+        background: #B99A67;
+        color: #172235;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.25s ease;
+    }
+
+        .admin-page .search-wrapper button:hover {
+            background: #d0b47f;
+            transform: translateY(-1px);
+        }
+
+
+/* =========================================
+   Advertisement Grid
+   ========================================= */
+
+.admin-page .advertisement-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+
+/* =========================================
+   Advertisement Card
+   ========================================= */
+
+.admin-page .advertisement-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    background: #202d41;
+    border: 1px solid rgba(185, 154, 103, 0.22);
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+    .admin-page .advertisement-card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(185, 154, 103, 0.55);
+        box-shadow: 0 18px 38px rgba(0, 0, 0, 0.32);
+    }
+
+
+/* =========================================
+   Advertisement Image
+   ========================================= */
+
+.admin-page .advertisement-image {
+    position: relative;
+    width: 100%;
+    height: 210px;
+    overflow: hidden;
+    background: #162033;
+}
+
+    .admin-page .advertisement-image img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.35s ease;
+    }
+
+.admin-page .advertisement-card:hover .advertisement-image img {
+    transform: scale(1.04);
+}
+
+
+/* بدون تصویر */
+
+.admin-page .no-image {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    height: 100%;
+    color: #7e8999;
+    background: linear-gradient( 135deg, #172235, #263348 );
+    font-size: 13px;
+}
+
+    .admin-page .no-image i {
+        color: #B99A67;
+        font-size: 38px;
+    }
+
+
+/* =========================================
+   Advertisement Content
+   ========================================= */
+
+.admin-page .advertisement-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 20px;
+}
+
+
+/* =========================================
+   Title
+   ========================================= */
+
+.admin-page .advertisement-title {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+    .admin-page .advertisement-title h3 {
+        margin: 0;
+        color: #f5f1ea;
+        font-size: 18px;
+        line-height: 1.7;
+        font-weight: 700;
+    }
+
+    .admin-page .advertisement-title span {
+        flex-shrink: 0;
+        padding: 5px 10px;
+        border-radius: 20px;
+        background: rgba(185, 154, 103, 0.12);
+        border: 1px solid rgba(185, 154, 103, 0.25);
+        color: #B99A67;
+        font-size: 11px;
+        white-space: nowrap;
+    }
+
+
+/* =========================================
+   Information Rows
+   ========================================= */
+
+.admin-page .info-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 32px;
+    color: #c0c6cf;
+    font-size: 13px;
+}
+
+    .admin-page .info-row i {
+        width: 20px;
+        text-align: center;
+        color: #B99A67;
+        font-size: 14px;
+    }
+
+    .admin-page .info-row strong {
+        color: #d7b97f;
+        font-size: 14px;
+    }
+
+
+/* =========================================
+   Description
+   ========================================= */
+
+.admin-page .description {
+    margin-top: 15px;
+    padding: 13px 14px;
+    min-height: 70px;
+    max-height: 105px;
+    overflow: hidden;
+    background: rgba(23, 34, 53, 0.65);
+    border-right: 3px solid #31473F;
+    border-radius: 8px;
+    color: #adb5c0;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+
+/* =========================================
+   Extra Information
+   ========================================= */
+
+.admin-page .extra-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 15px;
+}
+
+    .admin-page .extra-info span {
+        display: inline-flex;
+        align-items: center;
+        padding: 6px 9px;
+        border-radius: 7px;
+        background: rgba(49, 71, 63, 0.35);
+        border: 1px solid rgba(49, 71, 63, 0.8);
+        color: #bfc9c3;
+        font-size: 11px;
+    }
+
+
+/* =========================================
+   Footer
+   ========================================= */
+
+.admin-page .advertisement-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 18px;
+}
+
+    .admin-page .advertisement-footer small {
+        color: #7f8997;
+        font-size: 11px;
+    }
+
+
+/* =========================================
+   Delete Button
+   ========================================= */
+
+.admin-page .delete-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 8px 13px;
+    border-radius: 8px;
+    background: rgba(140, 61, 74, 0.15);
+    border: 1px solid rgba(140, 61, 74, 0.45);
+    color: #d98a97;
+    text-decoration: none;
+    font-size: 12px;
+    transition: all 0.25s ease;
+}
+
+    .admin-page .delete-btn i {
+        font-size: 12px;
+    }
+
+    .admin-page .delete-btn:hover {
+        background: #8C3D4A;
+        border-color: #8C3D4A;
+        color: #fff;
+        transform: translateY(-1px);
+    }
+
+
+/* =========================================
+   Empty Box
+   ========================================= */
+
+.admin-page .empty-box {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+    padding: 40px;
+    background: #202d41;
+    border: 1px dashed rgba(185, 154, 103, 0.3);
+    border-radius: 18px;
+    text-align: center;
+}
+
+    .admin-page .empty-box i {
+        margin-bottom: 15px;
+        color: #B99A67;
+        font-size: 48px;
+    }
+
+    .admin-page .empty-box h3 {
+        margin: 0;
+        color: #cbd0d8;
+        font-size: 17px;
+        font-weight: 500;
+    }
+
+
+/* =========================================
+   Pagination
+   ========================================= */
+
+.admin-page .pagination-area {
+    display: flex;
+    justify-content: center;
+    margin-top: 35px;
+}
+
+    .admin-page .pagination-area ul {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .admin-page .pagination-area li {
+        margin: 0;
+        padding: 0;
+    }
+
+        .admin-page .pagination-area li a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 9px;
+            background: #202d41;
+            border: 1px solid rgba(185, 154, 103, 0.2);
+            color: #b8bec8;
+            text-decoration: none;
+            font-size: 13px;
+            transition: all 0.2s ease;
+        }
+
+            .admin-page .pagination-area li a:hover {
+                background: rgba(185, 154, 103, 0.12);
+                border-color: #B99A67;
+                color: #B99A67;
+            }
+
+
+        /* صفحه فعال */
+
+        .admin-page .pagination-area li.active a {
+            background: #B99A67;
+            border-color: #B99A67;
+            color: #172235;
+            font-weight: 700;
+        }
+
+
+/* =========================================
+   Responsive
+   ========================================= */
+
+/* لپ‌تاپ / تبلت */
+@media (max-width: 1100px) {
+
+    .admin-page .advertisement-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* موبایل */
+@media (max-width: 700px) {
+
+    .admin-page {
+        padding: 20px 14px;
+    }
+
+        .admin-page .page-header h1 {
+            font-size: 23px;
+        }
+
+        .admin-page .page-header p {
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .admin-page .advertisement-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .admin-page .search-wrapper {
+            gap: 7px;
+        }
+
+            .admin-page .search-wrapper input {
+                font-size: 12px;
+            }
+
+            .admin-page .search-wrapper button {
+                padding: 0 16px;
+                font-size: 12px;
+            }
+}
+
+
+/* موبایل کوچک */
+@media (max-width: 450px) {
+
+    .admin-page .advertisement-content {
+        padding: 16px;
+    }
+
+    .admin-page .advertisement-title {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+        .admin-page .advertisement-title span {
+            align-self: flex-start;
+        }
+
+    .admin-page .advertisement-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-page .delete-btn {
+        width: 100%;
+    }
+}
+
+```

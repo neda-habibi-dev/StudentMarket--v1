@@ -1,0 +1,355 @@
+﻿@model IEnumerable<StudentMarket.Models.Advertisement>
+
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success text-center">
+
+        @TempData["SuccessMessage"]
+
+    </div>
+}
+<section class="hero">
+
+    <div class="hero-overlay">
+
+        <div class="container">
+
+            <div class="hero-buttons">
+
+                <a asp-controller="Advertisements"
+                   asp-action="SelectType"
+                   class="hero-btn-primary">
+
+                    ثبت آگهی
+
+                </a>
+
+                <a asp-controller="Pages"
+                   asp-action="Guide"
+                   class="hero-btn-secondary">
+
+                    چگونه کار می‌کند؟
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+
+
+<section class="quick-access py-4">
+
+    <div class="container">
+
+        <div class="row g-3">
+
+            <!-- دسته بندی -->
+            <div class="col-lg col-md-6">
+
+                <a asp-controller="Categories"
+                   asp-action="Index"
+                   class="quick-item">
+
+                    <img src="~/images/icons/category.jpg"
+                         class="quick-image" />
+
+                    <div class="quick-text">
+
+                        <h6>دسته‌بندی‌ها</h6>
+
+                        <small>دسترسی سریع</small>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+            <!-- آگهی جدید -->
+            <div class="col-lg col-md-6">
+
+                <a asp-controller="Advertisements"
+                   asp-action="Index"
+                   class="quick-item">
+
+                    <img src="~/images/icons/new.jpg"
+                         class="quick-image" />
+
+                    <div class="quick-text">
+
+                        <h6>آگهی‌های تازه</h6>
+
+                        <small>جدیدترین آگهی‌ها</small>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+            <!-- آگهی های من -->
+            <div class="col-lg col-md-6">
+
+                <a asp-controller="Profile"
+                   asp-action="Index"
+                   class="quick-item">
+
+                    <img src="~/images/icons/ads.jpg"
+                         class="quick-image" />
+
+                    <div class="quick-text">
+
+                        <h6>آگهی‌های من</h6>
+
+                        <small>مدیریت آگهی‌ها</small>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+            <!-- علاقه مندی -->
+            <div class="col-lg col-md-6">
+
+                <a asp-controller="Favorites"
+                   asp-action="Index"
+                   class="quick-item">
+
+                    <img src="~/images/icons/heart.jpg"
+                         class="quick-image" />
+
+                    <div class="quick-text">
+
+                        <h6>علاقه‌مندی‌ها</h6>
+
+                        <small>ذخیره شده</small>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+            <!-- چت -->
+            <div class="col-lg col-md-6">
+
+                <a asp-controller="Chats"
+                   asp-action="Index"
+                   class="quick-item">
+
+                    <img src="~/images/icons/chat.jpg"
+                         class="quick-image" />
+
+                    <div class="quick-text">
+
+                        <h6>چت</h6>
+
+                        <small>پیام‌های شما</small>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<section class="categories-section py-5">
+
+    <div class="container-fluid category-container">
+
+        <div class="section-header">
+
+            <h2 class="category-title">
+
+                <span></span>
+
+                دسته‌بندی‌های اصلی
+
+            </h2>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-4">
+
+                <a asp-controller="Marketplace"
+                   asp-action="Index"
+                   class="category-banner market-banner">
+
+                    <span class="category-btn">
+
+                        مشاهده
+
+                    </span>
+
+                </a>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <a asp-controller="Books"
+                   asp-action="Index"
+                   class="category-banner books-banner">
+
+                    <span class="category-btn">
+
+                        مشاهده
+
+                    </span>
+
+                </a>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <a asp-controller="Services"
+                   asp-action="Index"
+                   class="category-banner services-banner">
+
+                    <span class="category-btn">
+
+                        مشاهده
+
+                    </span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<section class="home-section">
+
+    <div class="container-fluid">
+
+        <div class="row gx-4">
+
+            <!-- آگهی ها -->
+
+            <div class="col-lg-9">
+
+                <div class="ads-wrapper">
+
+                    <div class="section-title">
+
+                        <h2>جدیدترین آگهی‌ها</h2>
+
+                        <a asp-controller="Advertisements"
+                           asp-action="Index"
+                           class="show-all-btn">
+
+                            مشاهده همه
+
+                        </a>
+
+                    </div>
+                    <div class="home-ads-grid">
+
+                        @if (ViewBag.LatestAdvertisements != null)
+                        {
+                            foreach (StudentMarket.Models.Advertisement item in ViewBag.LatestAdvertisements)
+                            {
+                                <div class="home-ads-item">
+
+                                    <partial name="Partials/_AdvertisementCard"
+                                             model="item" />
+
+                                </div>
+                            }
+                        }
+
+                    </div>
+
+                </div>
+
+            </div>
+            <!-- فروشگاه -->
+          
+            <!-- فروشگاه محبوب - فقط مخصوص همین بخش -->
+            <div class="col-lg-3">
+
+                <div class="sm-home-popular-store">
+
+                    <a asp-controller="Pages"
+                       asp-action="About"
+                       class="sm-home-popular-store-link">
+
+                        <img src="~/images/banner-left.png"
+                             class="sm-home-popular-store-img"
+                             alt="فروشگاه های محبوب" />
+
+                    </a>
+
+                </div>
+
+            </div>
+            
+
+</section>
+
+<section class="section-box py-4">
+
+    <div class="container-fluid px-4 universities-section">
+
+                <div class="sm-partner-heading">
+
+                    <span class="sm-partner-heading-star"></span>
+
+                    <span class="sm-partner-heading-text">
+                        دانشگاه‌های همکار
+                    </span>
+
+                </div>
+
+
+        <div class="university-scroll">
+
+            <div class="university-list">
+
+                @foreach (var uni in ViewBag.Universities)
+                {
+                    <a asp-controller="Advertisements"
+                       asp-action="Index"
+                       asp-route-universityId="@uni.Id"
+                       class="university-card">
+
+                        <img src="@(string.IsNullOrWhiteSpace(uni.Logo)
+                                                                   ? "/images/universities/default.png"
+                                                                   : uni.Logo)"
+                             alt="@uni.Name" />
+
+                        <span>
+                            @uni.Name
+                        </span>
+
+                    </a>
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+    </section>

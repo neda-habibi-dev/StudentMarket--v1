@@ -1,0 +1,277 @@
+﻿@charset "UTF-8";
+
+/*====================================================
+        FAQ PAGE
+        دانشجو مارکت
+====================================================*/
+
+
+/*==============================
+        PAGE HEADER
+===============================*/
+
+.page-header {
+    background: #081a34;
+    border-radius: 0 0 35px 35px;
+    padding: 70px 20px;
+    margin-bottom: 60px;
+}
+
+
+.page-header-content {
+    text-align: center;
+    color: #fff;
+}
+
+
+    .page-header-content i {
+        width: 75px;
+        height: 75px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        border-radius: 50%;
+        background: rgba(214,174,115,.15);
+        color: #D6AE73;
+        font-size: 32px;
+    }
+
+
+    .page-header-content h1 {
+        margin: 0 0 15px;
+        font-size: 36px;
+        font-weight: 800;
+    }
+
+
+    .page-header-content p {
+        margin: 0;
+        color: #d8dee8;
+        font-size: 16px;
+    }
+
+
+
+/*==============================
+        FAQ SECTION
+===============================*/
+
+
+.faq-section {
+    padding: 20px 0 80px;
+}
+
+
+
+.faq-wrapper {
+    max-width: 900px;
+    margin: auto;
+}
+
+
+
+/*==============================
+        ITEM
+===============================*/
+
+
+.faq-item {
+    background: #fff;
+    border-radius: 18px;
+    margin-bottom: 18px;
+    overflow: hidden;
+    border: 1px solid #eee;
+    box-shadow: 0 8px 25px rgba(0,0,0,.05);
+    transition: .3s;
+}
+
+
+
+    .faq-item:hover {
+        transform: translateY(-3px);
+    }
+
+
+
+.faq-title {
+    width: 100%;
+    border: none;
+    background: transparent;
+    padding: 22px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 700;
+    color: #081a34;
+}
+
+
+
+    .faq-title i {
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(214,174,115,.15);
+        color: #D6AE73;
+        transition: .3s;
+    }
+
+
+
+.faq-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .35s ease;
+}
+
+
+
+    .faq-content p {
+        padding: 0 25px 25px;
+        margin: 0;
+        line-height: 2;
+        color: #555;
+        font-size: 15px;
+    }
+
+
+
+/*==============================
+        ACTIVE
+===============================*/
+
+
+.faq-item.active
+.faq-content {
+    max-height: 250px;
+}
+
+
+.faq-item.active
+.faq-title i {
+    transform: rotate(180deg);
+    background: #D6AE73;
+    color: #081a34;
+}
+
+
+
+/*==============================
+        CONTACT BOX
+===============================*/
+
+
+.faq-contact-box {
+    max-width: 900px;
+    margin: 45px auto 0;
+    background: #081a34;
+    border-radius: 25px;
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    color: #fff;
+}
+
+
+
+    .faq-contact-box > div:first-child {
+        width: 65px;
+        height: 65px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(214,174,115,.18);
+        color: #D6AE73;
+        font-size: 28px;
+    }
+
+
+
+    .faq-contact-box h3 {
+        margin: 0 0 8px;
+        font-size: 20px;
+    }
+
+
+
+    .faq-contact-box p {
+        margin: 0;
+        color: #d7dde7;
+        line-height: 1.9;
+        font-size: 14px;
+    }
+
+
+
+    .faq-contact-box a {
+        margin-right: auto;
+        background: #D6AE73;
+        color: #081a34;
+        padding: 12px 25px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: 700;
+        transition: .3s;
+    }
+
+
+
+        .faq-contact-box a:hover {
+            transform: translateY(-3px);
+        }
+
+
+
+/*==============================
+        RESPONSIVE
+===============================*/
+
+
+@media(max-width:768px) {
+
+
+    .page-header {
+        padding: 50px 15px;
+    }
+
+
+    .page-header-content h1 {
+        font-size: 28px;
+    }
+
+
+
+    .faq-title {
+        font-size: 15px;
+        padding: 18px;
+    }
+
+
+
+    .faq-content p {
+        padding: 0 18px 20px;
+    }
+
+
+
+    .faq-contact-box {
+        flex-direction: column;
+        text-align: center;
+    }
+
+
+
+        .faq-contact-box a {
+            margin: auto;
+        }
+}

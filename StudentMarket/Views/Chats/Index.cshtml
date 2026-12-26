@@ -1,0 +1,139 @@
+﻿@model List<StudentMarket.Models.Conversation>
+@using System.Security.Claims
+
+@{
+    ViewData["Title"] = "گفتگوها";
+
+    int currentUserId = int.Parse(
+        User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
+}
+
+<div class="chat-page">
+
+    <!-- ستون گفتگوها -->
+    <div class="chat-sidebar">
+
+        <div class="chat-sidebar-header">
+            گفتگوها
+        </div>
+
+        <div class="chat-search">
+            <input type="text" placeholder="جستجو..." />
+        </div>
+
+        <div class="chat-list">
+
+            @foreach (var item in Model)
+            {
+                var otherUser = item.SellerId == currentUserId
+                    ? item.Buyer
+                    : item.Seller;
+
+                var lastMessage = item.Messages
+                    .OrderByDescending(x => x.CreatedAt)
+                    .FirstOrDefault();
+
+                var hasUnread = item.Messages.Any(x =>
+!x.IsRead &&
+x.SenderId != currentUserId);
+
+                <a asp-action="Index"
+                   asp-route-id="@item.Id"
+                   class="chat-user text-decoration-none">
+
+                    <div class="chat-avatar-wrapper">
+
+                        <img src="@(otherUser?.ProfileImage ?? "/images/default-user.jpg")"
+                             class="chat-avatar" />
+
+                        @if (otherUser != null &&
+                            (DateTime.Now - otherUser.LastSeen).TotalSeconds < 10)
+                        {
+                            <span class="chat-online-dot"></span>
+                        }
+
+                    </div>
+                    <div class="chat-user-info">
+
+                        <h6>@otherUser?.FullName</h6>
+                        @if (otherUser != null)
+                        {
+                            bool online =
+                                (DateTime.Now - otherUser.LastSeen).TotalSeconds < 10;
+
+                            if (online)
+                            {
+                                <div class="chat-status online">
+
+                                    <span class="status-dot"></span>
+
+                                    آنلاین
+
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="chat-status offline">
+
+                                    آخرین بازدید
+                                    @otherUser.LastSeen.ToString("HH:mm")
+
+                                </div>
+                            }
+                        }
+                        
+                        <small>
+                            @(lastMessage == null
+                                ? "هنوز پیامی ارسال نشده"
+                                : lastMessage.Text)
+                        </small>
+
+                    </div>
+
+                    <div class="chat-time">
+
+                        <span>
+                            @(lastMessage?.CreatedAt.ToString("HH:mm"))
+                        </span>
+
+                        @if (hasUnread)
+                        {
+                            <span class="unread-dot"></span>
+                        }
+
+                    </div>
+
+                </a>
+            }
+
+        </div>
+
+    </div>
+
+    <!-- ستون مکالمه -->
+    <div class="chat-content">
+
+        @if (ViewBag.SelectedConversation != null)
+        {
+            @await Html.PartialAsync(
+                "_ConversationPartial",
+                (StudentMarket.Models.Conversation)ViewBag.SelectedConversation)
+        }
+        else
+        {
+            <div class="empty-chat">
+
+                <i class="fa-solid fa-comments fa-3x mb-3"></i>
+
+                <h4>یک گفتگو را انتخاب کنید</h4>
+
+                <p class="text-muted">
+                    از ستون سمت راست یکی از گفتگوها را انتخاب کنید.
+                </p>
+
+            </div>
+        }
+
+    </div>
+
+</div>

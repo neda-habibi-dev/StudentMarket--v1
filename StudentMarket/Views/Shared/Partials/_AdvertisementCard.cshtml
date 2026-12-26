@@ -1,0 +1,213 @@
+﻿@model StudentMarket.Models.Advertisement
+@using System.Security.Claims
+@inject StudentMarket.Data.ApplicationDbContext itemContext
+@{
+    var currentUserId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+   
+
+
+    bool isFavorite = false;
+
+    if (User.Identity!.IsAuthenticated)
+    {
+        isFavorite = itemContext.Favorites.Any(x =>
+            x.UserId == int.Parse(currentUserId!)
+            && x.AdvertisementId == Model.Id);
+    }
+}
+
+
+<div class="card advertisement-card border-0 shadow-sm h-100">
+
+    <div class="position-relative">
+
+        <img src="@(Model.Images != null && Model.Images.Any()
+                     ? Model.Images.First().ImagePath
+                     : "/images/no-image.png")"
+             class="card-img-top advertisement-image"
+             alt="@Model.Title" />
+        <button type="button"
+                class="favorite-btn"
+                data-id="@Model.Id">
+            <i class="@(isFavorite
+                   ? "fa-solid fa-heart text-danger"
+                   : "fa-regular fa-heart")">
+            </i>
+        </button>
+        <span class="badge bg-success advertisement-badge">
+            @(Model.Category?.Name)
+        </span>
+
+    </div>
+
+    <div class="card-body">
+
+        <h5 class="fw-bold mb-2">
+            @Model.Title
+        </h5>
+
+        <p class="text-muted advertisement-description">
+
+            @(Model.Description.Length > 70
+                ? Model.Description.Substring(0, 70) + "..."
+                : Model.Description)
+
+        </p>
+
+        <div class="ad-card-info">
+        @* ================= بازارچه ================= *@
+
+        @if (Model.CategoryId == 1)
+        {
+            <div class="small text-muted mb-1">
+
+                <i class="fa-solid fa-box"></i>
+
+                @Model.ProductCategory
+
+            </div>
+
+            <div class="small text-muted mb-1">
+
+                <i class="fa-solid fa-circle-check"></i>
+
+                @Model.ProductCondition
+
+            </div>
+
+            <div class="small text-muted">
+
+                <i class="fa-solid fa-location-dot"></i>
+
+                @Model.City
+
+            </div>
+        }
+
+
+        @* ================= جزوه ================= *@
+
+        @if (Model.CategoryId == 3)
+        {
+            <div class="small text-muted mb-1">
+
+                <i class="fa-solid fa-user"></i>
+
+                @Model.ProfessorName
+
+            </div>
+
+            <div class="small text-muted mb-1">
+
+                <i class="fa-solid fa-book"></i>
+
+                @Model.CourseName
+
+            </div>
+
+            <div class="small text-muted mb-1">
+
+                <i class="fa-solid fa-graduation-cap"></i>
+                @(Model.User?.University?.Name ?? "ثبت نشده")
+
+            </div>
+
+            <div class="small text-muted">
+
+                <i class="fa-solid fa-calendar"></i>
+
+                @Model.Semester
+
+            </div>
+        }
+
+
+        @* ================= خدمات ================= *@
+
+        @if (Model.CategoryId == 5)
+        {
+            <div class="small text-muted mb-1">
+
+                <i class="fa-solid fa-briefcase"></i>
+
+                @Model.ServiceCategory
+
+            </div>
+
+            <div class="small text-muted">
+
+                <i class="fa-solid fa-clock"></i>
+
+                @Model.ServiceDuration
+
+            </div>
+        }
+        </div>
+
+        <hr />
+
+        <div class="d-flex justify-content-between align-items-center">
+
+            <span class="text-muted">
+
+                <i class="fa-solid fa-calendar"></i>
+
+                @Model.CreatedAt.ToString("yyyy/MM/dd")
+
+            </span>
+
+            <span class="fw-bold text-success">
+
+                @Model.Price.ToString("N0") تومان
+
+            </span>
+
+        </div>
+
+    </div>
+
+    <div class="card-footer bg-white border-0">
+
+        @if (currentUserId == Model.UserId.ToString())
+        {
+            <div class="d-grid gap-2">
+
+                <a asp-controller="Advertisements"
+                   asp-action="Edit"
+                   asp-route-id="@Model.Id"
+                   class="btn btn-warning">
+
+                    <i class="fa-solid fa-pen"></i>
+
+                    ویرایش
+
+                </a>
+
+                <a asp-controller="Advertisements"
+                   asp-action="Delete"
+                   asp-route-id="@Model.Id"
+                   class="btn btn-outline-danger">
+
+                    <i class="fa-solid fa-trash"></i>
+
+                    حذف
+
+                </a>
+
+            </div>
+        }
+        else
+        {
+            <a asp-controller="Advertisements"
+               asp-action="Details"
+               asp-route-id="@Model.Id"
+               class="btn btn-success w-100">
+
+                مشاهده آگهی
+
+            </a>
+        }
+
+    </div>
+
+</div>

@@ -1,0 +1,70 @@
+﻿/*=========================
+      LOGIN PAGE
+==========================*/
+
+.login-page {
+    background: url('/images/login-bg.jpg') center center;
+    background-size: cover;
+    min-height: 90vh;
+}
+
+.login-overlay {
+    background: rgba(247,244,238,.88);
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+}
+
+.login-card {
+    background: white;
+    border-radius: 28px;
+    padding: 45px;
+    box-shadow: 0 25px 70px rgba(0,0,0,.08);
+}
+
+.login-logo {
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    background: #E7C68C;
+    color: #222;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+    margin: auto;
+}
+
+.modern-input {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #ECECEC;
+}
+
+    .modern-input .input-group-text {
+        background: #fff;
+        border: none;
+    }
+
+    .modern-input .form-control {
+        border: none;
+        height: 55px;
+    }
+
+        .modern-input .form-control:focus {
+            box-shadow: none;
+        }
+
+.login-btn {
+    height: 55px;
+    border-radius: 16px;
+    background: #D9B57A;
+    color: #222;
+    font-weight: bold;
+    transition: .3s;
+}
+
+    .login-btn:hover {
+        background: #C79C58;
+        color: white;
+    }

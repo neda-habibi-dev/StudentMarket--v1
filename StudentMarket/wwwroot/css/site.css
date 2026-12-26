@@ -1,0 +1,2495 @@
+body {
+    direction: rtl;
+    font-family: Tahoma;
+    background-color: #f8f9fa;
+}
+.nav-link {
+    color: #333 !important;
+    font-weight: 500;
+}
+
+    .nav-link:hover {
+        color: #198754 !important;
+    }
+
+.navbar-brand {
+    text-decoration: none;
+}
+.hero-section {
+    background-image: url('/images/hero.png');
+    background-size: cover;
+    background-position: center;
+    border-radius: 20px;
+    min-height: 420px;
+}
+
+.hero-placeholder {
+    height: 350px;
+    background: white;
+    border-radius: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 120px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.08);
+}
+.hero-image {
+    width: 100%;
+    height: 60vh;
+    background-image: url('/images/hero.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+ 
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-content{
+    text-align:center;
+    color:white;
+}
+
+.category-card {
+    background: white;
+    border-radius: 20px;
+    padding: 30px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,.05);
+}
+
+    .category-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0,0,0,.1);
+    }
+
+    .category-card h5 {
+        font-size: 18px;
+        margin-bottom: 0;
+    }
+
+.category-card {
+    font-size: 40px;
+}
+.ad-card {
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    transition: .3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,.05);
+}
+
+    .ad-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0,0,0,.1);
+    }
+
+.ad-image {
+    height: 180px;
+    background: #f8f9fa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 70px;
+}
+.feature-card {
+    background: #f8f9fa;
+    border-radius: 20px;
+    padding: 40px 30px;
+    text-align: center;
+    height: 100%;
+    transition: .3s;
+}
+
+    .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0,0,0,.1);
+    }
+
+.feature-icon {
+    font-size: 60px;
+    margin-bottom: 20px;
+}
+.benefit-card {
+    background: #198754;
+    color: white;
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    font-size: 40px;
+}
+
+.university-card {
+    background: #f8f9fa;
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    height: 100%;
+}
+.horizontal-scroll {
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    padding-bottom: 10px;
+}
+
+    .horizontal-scroll::-webkit-scrollbar {
+        height: 8px;
+    }
+
+    .horizontal-scroll::-webkit-scrollbar-thumb {
+        background: #198754;
+        border-radius: 20px;
+    }
+
+.university-item {
+    min-width: 220px;
+    background: #fff;
+    border-radius: 18px;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,.08);
+    transition: .3s;
+    cursor: pointer;
+}
+
+    .university-item:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 10px 25px rgba(0,0,0,.15);
+    }
+
+.hero-banner {
+    background-image: url('/images/hero-bg.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 25px;
+    margin: 35px auto;
+    overflow: hidden;
+}
+
+.hero-overlay {
+    background: rgba(0,0,0,.55);
+    padding: 90px 0;
+}
+
+.hero-content {
+    max-width: 650px;
+    color: white;
+}
+
+    .hero-content h1 {
+        font-size: 48px;
+        font-weight: 800;
+        margin-bottom: 20px;
+    }
+
+    .hero-content p {
+        font-size: 20px;
+        line-height: 2;
+        opacity: .95;
+    }
+
+.hero-buttons {
+    margin-top: 35px;
+}
+
+    .hero-buttons .btn {
+        margin-left: 10px;
+    }
+
+.hero-badge {
+    background: #16a34a;
+    padding: 8px 18px;
+    border-radius: 50px;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+/* Advertisement Card */
+
+/*==================================================
+            Advertisement Card V3
+==================================================*/
+
+
+/* ==========================
+      Quick Access Final Size
+========================== */
+
+.quick-access {
+    margin-top: 20px;
+    margin-bottom: 35px;
+}
+
+
+    /* حذف محدودیت Bootstrap */
+
+    .quick-access .container {
+        width: calc(100% - 40px);
+        max-width: none;
+        margin-left: 20px;
+        margin-right: 20px;
+        background: #f8f9fa;
+        border-radius: 24px;
+        box-shadow: 0 12px 35px rgba(0,0,0,.08);
+        padding: 0;
+        overflow: hidden;
+    }
+
+
+
+/* ارتفاع کلی نوار */
+
+.quick-item {
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    background: #fbf7f2;
+    position: relative;
+    transition: .3s;
+}
+
+
+
+/* آیکن */
+
+.quick-image {
+    width: 85px;
+    height: 85px;
+}
+
+
+
+/* م/* ==========================
+      Quick Access V3
+========================== */
+
+.quick-access {
+    margin-top: 20px;
+    margin-bottom: 50px;
+}
+
+
+    /* قاب اصلی */
+
+    .quick-access .container {
+        width: calc(100% - 40px);
+        max-width: none;
+        margin-left: 20px;
+        margin-right: 20px;
+        background: #fbf7f2;
+        border-radius: 24px;
+        box-shadow: 0 12px 35px rgba(0,0,0,.08);
+        padding: 0;
+        overflow: hidden;
+    }
+
+
+
+    /* حذف فاصله بوت استرپ */
+
+    .quick-access .row {
+        margin: 0;
+    }
+
+
+    .quick-access .col-lg {
+        padding: 0;
+    }
+
+
+
+/* آیتم ها */
+
+.quick-item {
+    height: 175px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    background: #fbf7f2;
+    position: relative;
+    text-decoration: none;
+    color: #242424;
+    transition: .3s;
+}
+
+
+
+    /* جلوگیری از آبی شدن لینک */
+
+    .quick-item,
+    .quick-item:hover,
+    .quick-item:visited {
+        color: #242424;
+        text-decoration: none;
+    }
+
+
+
+        /* خط طلایی بین آیتم ها */
+
+        .quick-item::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 25%;
+            height: 50%;
+            width: 2px;
+            background: #c9a15b;
+        }
+
+
+
+/* حذف خط آخر */
+
+.quick-access .col-lg:last-child
+.quick-item::after {
+    display: none;
+}
+
+
+
+/* هاور */
+
+.quick-item:hover {
+    background: white;
+}
+
+
+
+/* آیکن */
+
+.quick-image {
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
+    transition: .3s;
+}
+
+
+
+.quick-item:hover .quick-image {
+    transform: scale(1.1);
+}
+
+
+
+/* متن */
+
+.quick-text {
+    text-align: right;
+}
+
+
+
+    .quick-text h6 {
+        margin: 0 0 10px;
+        font-size: 21px;
+        font-weight: 700;
+        color: #242424;
+    }
+
+
+
+    .quick-text small {
+        font-size: 16px;
+        color: #777;
+    }
+
+
+
+/* فاصله با دسته بندی اصلی */
+
+.categories-section {
+    margin-top: 0;
+}
+
+
+
+/* موبایل */
+
+@media(max-width:992px) {
+
+
+    .quick-access .container {
+        width: calc(100% - 30px);
+        margin-left: 15px;
+        margin-right: 15px;
+    }
+
+
+
+    .quick-item {
+        height: 140px;
+        border-radius: 15px;
+        margin-bottom: 10px;
+    }
+
+
+        .quick-item::after {
+            display: none;
+        }
+}
+/*==========================
+ Categories Banner
+===========================*/
+
+
+.categories-section {
+    margin-top: -25px;
+}
+
+
+.category-container {
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+
+
+.section-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+
+.category-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #252525;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+
+    /* ستاره طلایی کنار عنوان */
+
+    .category-title span {
+        width: 10px;
+        height: 10px;
+        background: #c7a16b;
+        display: inline-block;
+        transform: rotate(45deg);
+        border-radius: 2px;
+    }
+
+
+
+/* بنرها */
+
+
+.category-banner {
+    display: block;
+    position: relative;
+    height: 245px;
+    border-radius: 18px;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,.08);
+    transition: .3s;
+}
+
+
+    .category-banner:hover {
+        transform: translateY(-3px);
+    }
+
+
+
+
+    .category-banner::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient( rgba(0,0,0,.03), rgba(0,0,0,.18) );
+    }
+
+
+
+/* تصاویر */
+
+
+.market-banner {
+    background-image: url("/images/categories/marketplace.png");
+}
+
+
+.books-banner {
+    background-image: url("/images/categories/books.png");
+}
+
+
+.services-banner {
+    background-image: url("/images/categories/services.png");
+}
+
+
+
+/* دکمه */
+
+
+.category-btn {
+    position: absolute;
+    left: 25px;
+    bottom: 22px;
+    padding: 9px 24px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,.8);
+    color: white;
+    font-weight: 600;
+    background: rgba(255,255,255,.12);
+    backdrop-filter: blur(8px);
+    transition: .3s;
+}
+
+
+
+.category-banner:hover .category-btn {
+    background: #c7a16b;
+    border-color: #c7a16b;
+}
+/*==========================================
+            HERO VERSION 3
+==========================================*/
+
+.hero-banner {
+    position: relative;
+    width: 100%;
+    height:460px;
+    margin: 25px auto 35px;
+    border-radius: 30px;
+    overflow: hidden;
+    background-image: url("/images/banner.png");
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 18px 45px rgba(0,0,0,.10);
+}
+
+    /* فقط کمی تیره شود */
+
+    .hero-banner::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0,0,0,.05);
+    }
+
+/*==========================*/
+
+.hero-actions {
+    position: absolute;
+    right: 45px;
+    bottom: 38px;
+    display: flex;
+    gap: 15px;
+    z-index: 100;
+}
+
+/*==========================*/
+
+.hero-btn {
+    padding: 13px 34px;
+    border-radius: 50px;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 15px;
+    transition: .30s;
+}
+
+/*==========================*/
+
+.hero-btn-fill {
+    background: #d9bb83;
+    color: #222;
+    border: 2px solid #d9bb83;
+}
+
+    .hero-btn-fill:hover {
+        background: #c8a868;
+        border-color: #c8a868;
+        color: #111;
+    }
+
+/*==========================*/
+
+.hero-btn-outline {
+    background: transparent;
+    border: 2px solid #1F2A44;
+    color: #1F2A44;
+}
+
+    .hero-btn-outline:hover {
+        background: #1F2A44;
+        color: white;
+    }
+/*==========================
+      HEADER V2
+==========================*/
+
+.main-header {
+    background: #121722;
+    padding: 18px 0;
+    box-shadow: 0 10px 35px rgba(0,0,0,.18);
+
+    
+        margin-bottom: 0;
+    
+}
+
+.header-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    white-space: nowrap;
+}
+
+.logo-icon {
+    font-size: 42px;
+    color: #d9b77d;
+}
+
+.logo-text h3 {
+    font-family: "Vazirmatn", sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.logo-text small {
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.main-menu {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    white-space: nowrap;
+}
+
+    .main-menu a {
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+        transition: .3s;
+        position: relative;
+    }
+
+        .main-menu a:hover {
+            color: #d9b77d;
+        }
+
+        .main-menu a::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: #d9b77d;
+            transition: .3s;
+        }
+
+        .main-menu a:hover::after {
+            width: 100%;
+        }
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.search-btn {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,.2);
+    background: transparent;
+    color: white;
+}
+
+    .search-btn:hover {
+        background: #d9b77d;
+        color: black;
+    }
+
+.header-btn {
+    padding: 10px 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.btn-gold {
+    background: #d9b77d;
+    color: black;
+}
+
+.btn-dark2 {
+    border: 1px solid #fff;
+    color: white;
+}
+
+    .btn-dark2:hover {
+        background: white;
+        color: black;
+    }
+
+.btn-add {
+    background: white;
+    color: #111;
+}
+
+    .btn-add:hover {
+        background: #d9b77d;
+    }
+
+.user-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.user-btn {
+    background: none;
+    border: none;
+
+}
+/*================ HEADER ================*/
+
+body {
+    background: #F6F2EC;
+}
+
+.main-header {
+    padding: 18px 0;
+    background: #111722;
+}
+
+.header-wrapper {
+    height: 74px;
+    border-radius: 22px;
+    background: #151d29;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 25px;
+}
+
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: white;
+}
+
+.logo-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 18px;
+    background: #d8b98b;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    color: #fff;
+}
+
+.logo-title {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.logo-area small {
+    color: #cfcfcf;
+}
+
+.main-menu {
+    display: flex;
+    gap: 34px;
+}
+
+    .main-menu a {
+        color: #ddd;
+        text-decoration: none;
+        transition: .3s;
+        font-weight: 500;
+    }
+
+        .main-menu a:hover {
+            color: #D7B17D;
+        }
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.circle-btn {
+    width: 45px;
+    height: 45px;
+    border-radius: 14px;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,.18);
+    color: white;
+}
+
+.btn-darkglass {
+    border-radius: 14px;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,.15);
+    color: white;
+    padding: 10px 20px;
+}
+
+.btn-gold {
+    background: #D7B17D;
+    color: #111;
+    border-radius: 14px;
+    padding: 10px 20px;
+}
+
+.profile-btn {
+    width: 48px;
+    height: 48px;
+    border: none;
+    overflow: hidden;
+    border-radius: 50%;
+    background: none;
+}
+
+    .profile-btn img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+/*================ HERO =================*/
+
+.hero {
+    height: 500px;
+    margin-top: -10px;
+    background: url('/images/banner.png') center center no-repeat;
+    background-size: cover;
+    border-radius: 0 0 35px 35px;
+    overflow: hidden;
+    position: relative;
+}
+
+.hero-overlay {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,.18);
+}
+
+
+
+/* دکمه ثبت آگهی */
+
+.hero-btn-primary {
+    background: #d9b17d;
+    color: #222;
+    text-decoration: none;
+    padding: 13px 34px;
+    border-radius: 14px;
+    font-weight: 700;
+    transition: .25s;
+}
+
+    .hero-btn-primary:hover {
+        background: #cda56d;
+        color: #222;
+    }
+
+/* دکمه چگونه کار میکند */
+
+.hero-btn-secondary {
+    background: #24364F;
+    color: #fff;
+    border: 0;
+    text-decoration: none;
+    padding: 13px 34px;
+    border-radius: 14px;
+    font-weight: 700;
+    transition: .25s;
+}
+
+    .hero-btn-secondary:hover {
+        background: #1d2d43;
+        color: #fff;
+    }
+/* FIX HERO BUTTON POSITION */
+
+.hero {
+    position: relative;
+    height: 500px;
+}
+
+
+.hero-overlay {
+    height: 100%;
+    position: relative;
+}
+
+
+.hero-buttons {
+    position: absolute;
+    bottom: 35px;
+    right: 130px;
+    display: flex;
+    gap: 15px;
+    z-index: 10;
+}
+
+
+.hero-btn-primary {
+    background: #D7B17D;
+    color: #222;
+    padding: 12px 35px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+
+.hero-btn-secondary {
+    background: #24364F;
+    color: white;
+    padding: 12px 35px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: bold;
+}
+/* ================================
+   HOME MARKETPLACE SECTION
+================================ */
+
+/*====================================================
+            Latest Advertisement Section
+====================================================*/
+
+.home-section {
+    margin: 60px 20px;
+}
+
+/* ستون آگهی ها */
+
+.ads-wrapper {
+    background: #ffffff;
+    border-radius: 28px;
+    padding: 30px;
+    box-shadow: 0 12px 35px rgba(0,0,0,.06);
+    height: 100%;
+}
+
+/* تیتر */
+
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+    .section-title h2 {
+        margin: 0;
+        font-size: 28px;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+    }
+
+        .section-title h2::before {
+            content: "◆";
+            color: #d2a55b;
+            font-size: 24px;
+            margin-left: 12px;
+        }
+
+/* دکمه */
+
+.show-all-btn {
+    background: #f7f3ec;
+    color: #444;
+    text-decoration: none;
+    border-radius: 30px;
+    padding: 10px 22px;
+    font-weight: 700;
+    transition: .3s;
+    border: none;
+}
+
+    .show-all-btn:hover {
+        background: #d2a55b;
+        color: white;
+    }
+
+/*=========================
+      GRID
+=========================*/
+
+.ads-grid {
+    display: grid;
+    grid-template-columns: repeat(5,1fr);
+    gap: 18px;
+}
+
+@media(max-width:1400px) {
+
+    .ads-grid {
+        grid-template-columns: repeat(4,1fr);
+    }
+}
+
+@media(max-width:1200px) {
+
+    .ads-grid {
+        grid-template-columns: repeat(3,1fr);
+    }
+}
+
+@media(max-width:768px) {
+
+    .ads-grid {
+        grid-template-columns: repeat(1,1fr);
+    }
+}
+
+/*====================================================
+        Popular Store
+====================================================*/
+
+.store-wrapper {
+    background: white;
+    border-radius: 28px;
+    padding: 28px;
+    box-shadow: 0 12px 35px rgba(0,0,0,.07);
+    height: 100%;
+}
+
+
+
+/*====================================================
+        FOOTER
+====================================================*/
+
+.footer {
+    position: relative;
+    background: #081a34;
+    color: #fff;
+    margin-top: 70px;
+    overflow: hidden;
+    border-radius: 32px 32px 0 0;
+    box-shadow: 0 -8px 30px rgba(0,0,0,.12);
+}
+
+
+    .footer .container {
+        position: relative;
+        z-index: 2;
+        padding: 55px 0 25px;
+    }
+
+
+
+/*====================================================
+        DECORATIVE SHAPES
+====================================================*/
+
+.shape {
+    position: absolute;
+    pointer-events: none;
+}
+
+
+.shape-left {
+    width: 280px;
+    height: 280px;
+    left: -140px;
+    bottom: -140px;
+    border-radius: 50%;
+    border: 1px solid rgba(214,174,115,.12);
+}
+
+
+.shape-right {
+    width: 260px;
+    height: 260px;
+    right: -120px;
+    top: -120px;
+    border-radius: 50%;
+    border: 1px solid rgba(214,174,115,.12);
+}
+
+
+
+/*====================================================
+        MAIN CONTENT
+====================================================*/
+
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 1.45fr .9fr .9fr .8fr;
+    gap: 40px;
+    align-items: start;
+}
+
+
+
+/*====================================================
+        ABOUT
+====================================================*/
+
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+
+.logo-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 18px;
+    background: #D6AE73;
+    color: #081a34;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 26px;
+    box-shadow: 0 8px 25px rgba(214,174,115,.25);
+}
+
+
+
+.footer-logo h2 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 800;
+}
+
+
+.footer-logo span {
+    color: #d5d9df;
+    font-size: 13px;
+}
+
+
+
+.footer-text {
+    color: #e6e8ed;
+    line-height: 2;
+    font-size: 14px;
+    max-width: 390px;
+    margin: 15px 0 25px;
+}
+
+
+
+/*====================================================
+        FEATURES
+====================================================*/
+
+
+.footer-features {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    border: 1px solid rgba(214,174,115,.25);
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+
+
+.feature-item {
+    padding: 15px 5px;
+    text-align: center;
+    border-left: 1px solid rgba(255,255,255,.08);
+    transition: .3s;
+}
+
+
+
+    .feature-item:last-child {
+        border-left: none;
+    }
+
+
+
+    .feature-item i {
+        display: block;
+        color: #D6AE73;
+        font-size: 22px;
+        margin-bottom: 8px;
+    }
+
+
+
+    .feature-item span {
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+
+
+    .feature-item:hover {
+        background: rgba(214,174,115,.08);
+    }
+
+
+
+/*====================================================
+        TITLES
+====================================================*/
+
+
+.link-column h3,
+.footer-social h3 {
+    position: relative;
+    color: #D6AE73;
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 25px;
+}
+
+
+
+    .link-column h3::after,
+    .footer-social h3::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        bottom: -8px;
+        width: 28px;
+        height: 2px;
+        background: #D6AE73;
+        border-radius: 20px;
+    }
+
+
+
+/*====================================================
+        LIST
+====================================================*/
+
+
+.link-column ul,
+.footer-social ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+
+
+.link-column li,
+.footer-social li {
+    margin-bottom: 12px;
+}
+
+
+
+.link-column a,
+.footer-social a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #e5e7eb;
+    text-decoration: none;
+    font-size: 14px;
+    padding: 6px 8px;
+    border-radius: 10px;
+    transition: .3s;
+}
+
+
+
+    .link-column a i,
+    .footer-social a i {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: rgba(214,174,115,.12);
+        color: #D6AE73;
+        font-size: 14px;
+        transition: .3s;
+    }
+
+
+
+    .link-column a:hover,
+    .footer-social a:hover {
+        background: rgba(255,255,255,.05);
+        transform: translateX(-4px);
+    }
+
+
+        .link-column a:hover i,
+        .footer-social a:hover i {
+            background: #D6AE73;
+            color: #081a34;
+        }
+
+
+
+/*====================================================
+        SOCIAL
+====================================================*/
+
+
+.footer-social ul {
+    margin-top: 5px;
+}
+
+
+
+/*====================================================
+        DIVIDER
+====================================================*/
+
+
+.footer hr {
+    margin: 40px 0 20px;
+    border: none;
+    height: 1px;
+    background: rgba(255,255,255,.12);
+}
+
+
+
+/*====================================================
+        COPYRIGHT
+====================================================*/
+
+
+.footer-bottom {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+
+.copyright {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: #d5d9df;
+    font-size: 13px;
+    text-align: center;
+}
+
+
+
+    .copyright i {
+        color: #D6AE73;
+        font-size: 15px;
+    }
+
+
+
+    .copyright span {
+        color: #D6AE73;
+        font-weight: 700;
+    }
+
+
+
+    .copyright small {
+        color: #b8c1ce;
+        font-size: 12px;
+    }
+
+
+
+.footer-rules {
+    color: #D6AE73;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+
+    .footer-rules:hover {
+        color: white;
+    }
+
+
+
+/*====================================================
+        RESPONSIVE
+====================================================*/
+
+
+@media(max-width:1100px) {
+
+
+    .footer-content {
+        grid-template-columns: 1fr 1fr;
+        gap: 35px;
+    }
+
+
+    .footer-about {
+        grid-column: span 2;
+    }
+}
+
+
+
+@media(max-width:768px) {
+
+
+    .footer {
+        border-radius: 25px 25px 0 0;
+    }
+
+
+        .footer .container {
+            padding: 45px 20px 25px;
+        }
+
+
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+
+
+    .footer-about {
+        grid-column: auto;
+        text-align: center;
+    }
+
+
+    .footer-logo {
+        justify-content: center;
+    }
+
+
+    .footer-text {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+
+    .footer-features {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+
+    .link-column h3::after,
+    .footer-social h3::after {
+        right: 50%;
+        transform: translateX(50%);
+    }
+
+
+    .link-column,
+    .footer-social {
+        text-align: center;
+    }
+
+
+
+        .link-column a,
+        .footer-social a {
+            justify-content: center;
+        }
+}
+
+
+
+@media(max-width:480px) {
+
+
+    .footer-features {
+        grid-template-columns: 1fr;
+    }
+
+
+    .feature-item {
+        border-left: none;
+        border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+
+        .feature-item:last-child {
+            border-bottom: none;
+        }
+
+
+
+    .copyright {
+        flex-direction: column;
+        font-size: 12px;
+    }
+}
+
+/*==========================
+    Section Title
+==========================*/
+/* ================================
+   Latest Advertisements Header
+================================ */
+
+.section-title {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding: 0;
+    direction: rtl;
+}
+
+    .section-title h2 {
+        margin: 0;
+        padding: 0;
+        font-size: 30px;
+        font-weight: 800;
+        color: #222;
+        text-align: right;
+        flex: 0 0 auto;
+    }
+
+    .section-title .show-all-btn {
+        margin-right: auto;
+        margin-left: 0;
+        flex: 0 0 auto;
+    }
+
+/* =======================
+      Universities
+==========================*/
+
+.university-scroll {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+    padding-bottom: 10px;
+}
+
+.university-list {
+    display: flex;
+    gap: 20px;
+    width: max-content;
+}
+
+.university-card {
+    width: 180px;
+    height: 120px;
+    background: #fff;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,.06);
+    transition: .35s;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+    .university-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 18px 40px rgba(0,0,0,.12);
+    }
+
+    .university-card img {
+        width: 52px;
+        height: 52px;
+        object-fit: contain;
+        margin-bottom: 12px;
+    }
+
+    .university-card span {
+        font-weight: 700;
+        color: #333;
+        font-size: 15px;
+    }
+
+/*=========================
+    User Menu Premium
+=========================*/
+
+.dropdown {
+    position: relative;
+}
+
+.user-btn {
+    border: none;
+    background: transparent;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+    .user-btn::after {
+        display: none !important;
+    }
+
+.user-avatar {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #c7a45b;
+    transition: .35s;
+    box-shadow: 0 8px 20px rgba(0,0,0,.18);
+}
+
+    .user-avatar:hover {
+        transform: scale(1.08);
+        border-color: #e0bf79;
+    }
+
+.dropdown-menu {
+    border: none;
+    min-width: 250px;
+    padding: 12px;
+    border-radius: 18px;
+    background: #152238;
+    box-shadow: 0 25px 45px rgba(0,0,0,.25);
+    animation: menuFade .25s ease;
+}
+
+@keyframes menuFade {
+
+    from {
+        opacity: 0;
+        transform: translateY(-12px) scale(.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    color: #f6f3ea;
+    font-size: 15px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+    .dropdown-item i {
+        width: 22px;
+        text-align: center;
+        color: #c7a45b;
+        font-size: 17px;
+    }
+
+    .dropdown-item:hover {
+        background: #233654;
+        color: white;
+        transform: translateX(-4px);
+    }
+
+.dropdown-divider {
+    border-color: rgba(255,255,255,.08);
+    margin: 10px 0;
+}
+/*=========================
+    هدر سرچ
+=========================*/
+.search-form {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    width: 280px;
+}
+
+.search-input {
+    border: none;
+    outline: none;
+    flex: 1;
+    padding: 10px 14px;
+    background: transparent;
+}
+
+.search-btn {
+    border: none;
+    background: #c6a36d;
+    color: #fff;
+    width: 48px;
+    height: 44px;
+}
+
+/*=========================
+        HEADER SEARCH
+==========================*/
+
+.header-search {
+    display: flex;
+    align-items: center;
+    width: 280px;
+    height: 46px;
+    background: #1b2433;
+    border: 1px solid rgba(217,183,125,.18);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+    .header-search:hover {
+        border-color: #d9b77d;
+    }
+
+    .header-search:focus-within {
+        border-color: #d9b77d;
+        box-shadow: 0 0 0 3px rgba(217,183,125,.15);
+    }
+
+.header-search-input {
+    flex: 1;
+    height: 100%;
+    border: none;
+    background: transparent;
+    color: #fff;
+    padding: 0 16px;
+    font-size: 14px;
+    font-weight: 500;
+    outline: none;
+}
+
+    .header-search-input::placeholder {
+        color: #9aa3b5;
+    }
+
+.header-search-btn {
+    width: 48px;
+    height: 46px;
+    border: none;
+    background: #243044;
+    color: #d9b77d;
+    transition: .3s;
+}
+
+    .header-search-btn:hover {
+        background: #d9b77d;
+        color: #111;
+    }
+
+.popular-store-banner {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 24px;
+}
+/*=====================================
+      Home Latest Advertisements
+=====================================*/
+
+.home-ads-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(5,1fr);
+
+    gap:18px;
+
+    align-items:start;
+
+}
+
+.home-ads-item{
+
+    min-width:0;
+
+}
+
+.home-ads-item .advertisement-card{
+
+    height:100%;
+
+}
+
+
+/*--------------------------
+      Large Laptop
+--------------------------*/
+
+@media(max-width:1600px){
+
+    .home-ads-grid{
+
+        grid-template-columns:repeat(4,1fr);
+
+    }
+
+}
+
+
+/*--------------------------
+      Laptop
+--------------------------*/
+
+@media(max-width:1200px){
+
+    .home-ads-grid{
+
+        grid-template-columns:repeat(3,1fr);
+
+    }
+
+}
+
+
+/*--------------------------
+      Tablet
+--------------------------*/
+
+@media(max-width:992px){
+
+    .home-ads-grid{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+}
+
+
+/*--------------------------
+      Mobile
+--------------------------*/
+
+@media(max-width:576px){
+
+    .home-ads-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+/* =====================================================
+   STUDENT MARKET - UNIVERSITIES FINAL OVERRIDE
+   اختصاصی فقط برای بخش دانشگاه‌های همکار
+===================================================== */
+
+
+/* کل بخش دانشگاه‌ها */
+
+div.universities-section {
+    width: 100% !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    margin-top: 35px !important;
+    margin-bottom: 35px !important;
+}
+
+
+    /* =====================================================
+   عنوان دانشگاه‌های همکار
+===================================================== */
+
+    div.universities-section
+    div.universities-section-title {
+        width: 100% !important;
+        display: flex !important;
+        justify-content: flex-start !important;
+        align-items: center !important;
+        direction: rtl !important;
+        text-align: right !important;
+        margin: 0 0 22px 0 !important;
+        padding: 0 !important;
+        background: transparent !important;
+        background-color: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+
+        /* خود H2 */
+
+        div.universities-section
+        div.universities-section-title
+        h2 {
+            margin: 0 !important;
+            padding: 0 !important;
+            direction: rtl !important;
+            text-align: right !important;
+            font-size: 28px !important;
+            font-weight: 800 !important;
+            color: #222 !important;
+            background: transparent !important;
+            background-color: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: flex-start !important;
+            gap: 10px !important;
+            width: auto !important;
+        }
+
+
+        /* =====================================================
+   ستاره طلایی
+===================================================== */
+
+        div.universities-section
+        div.universities-section-title
+        .title-star {
+            display: inline-block !important;
+            width: 9px !important;
+            height: 9px !important;
+            min-width: 9px !important;
+            min-height: 9px !important;
+            background: #d7a65a !important;
+            border-radius: 2px !important;
+            transform: rotate(45deg) !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+
+    /* =====================================================
+   اسکرول دانشگاه‌ها
+===================================================== */
+
+    div.universities-section
+    div.university-scroll {
+        width: 100% !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        background: transparent !important;
+        background-color: transparent !important;
+        padding: 0 0 12px 0 !important;
+        margin: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+
+    /* =====================================================
+   لیست کارت‌ها
+===================================================== */
+
+    div.universities-section
+    div.university-list {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        gap: 14px !important;
+        width: max-content !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: transparent !important;
+        border: none !important;
+    }
+
+
+    /* =====================================================
+   کارت دانشگاه
+   فعلاً ظاهر کارت قبلی حفظ شده
+===================================================== */
+
+    div.universities-section
+    a.university-card {
+        width: 180px !important;
+        height: 120px !important;
+        flex: 0 0 180px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        align-items: center !important;
+        background: #fff !important;
+        background-color: #fff !important;
+        border-radius: 18px !important;
+        padding: 10px !important;
+        margin: 0 !important;
+        box-sizing: border-box !important;
+        text-decoration: none !important;
+        color: #333 !important;
+        border: none !important;
+        box-shadow: 0 10px 30px rgba(0,0,0,.06) !important;
+        transition: .35s !important;
+        cursor: pointer !important;
+        overflow: hidden !important;
+    }
+
+
+        /* هاور */
+
+        div.universities-section
+        a.university-card:hover {
+            transform: translateY(-6px) !important;
+            color: #333 !important;
+            box-shadow: 0 18px 40px rgba(0,0,0,.12) !important;
+        }
+
+
+        /* =====================================================
+   تصویر دانشگاه
+===================================================== */
+
+        div.universities-section
+        a.university-card
+        img {
+            width: 52px !important;
+            height: 52px !important;
+            object-fit: contain !important;
+            display: block !important;
+            margin: 0 0 12px 0 !important;
+            padding: 0 !important;
+        }
+
+
+        /* =====================================================
+   نام دانشگاه
+===================================================== */
+
+        div.universities-section
+        a.university-card
+        span {
+            display: block !important;
+            width: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            text-align: center !important;
+            color: #333 !important;
+            font-size: 15px !important;
+            font-weight: 700 !important;
+            line-height: 1.7 !important;
+            white-space: normal !important;
+        }
+
+
+/* =====================================================
+   موبایل
+===================================================== */
+
+@media (max-width: 768px) {
+
+    div.universities-section
+    div.universities-section-title
+    h2 {
+        font-size: 23px !important;
+    }
+
+
+    div.universities-section
+    a.university-card {
+        width: 145px !important;
+        height: 120px !important;
+        flex-basis: 145px !important;
+    }
+
+
+        div.universities-section
+        a.university-card
+        img {
+            width: 45px !important;
+            height: 45px !important;
+            margin-bottom: 9px !important;
+        }
+
+
+        div.universities-section
+        a.university-card
+        span {
+            font-size: 13px !important;
+        }
+}
+/* =========================================================
+   PARTNERS UNIVERSITIES - UNIQUE STYLE
+   ========================================================= */
+
+.universities-section {
+    width: 100%;
+    margin-top: 35px;
+    margin-bottom: 45px;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+    /* عنوان اختصاصی */
+    .universities-section .universities-section-title {
+        width: 100%;
+        display: flex !important;
+        justify-content: flex-start !important;
+        align-items: center !important;
+        margin-bottom: 22px;
+        padding: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+
+        /* خود عنوان */
+        .universities-section .universities-section-title h2 {
+            margin: 0 !important;
+            padding: 0 !important;
+            display: flex !important;
+            flex-direction: row-reverse !important;
+            align-items: center !important;
+            justify-content: flex-start !important;
+            font-size: 25px !important;
+            font-weight: 800 !important;
+            color: #222 !important;
+            background: transparent !important;
+            box-shadow: none !important;
+        }
+
+        /* ستاره قبل از نوشته در حالت RTL */
+        .universities-section .universities-section-title .title-star {
+            display: inline-block !important;
+            width: 9px !important;
+            height: 9px !important;
+            background: #d7a65a !important;
+            margin-left: 11px !important;
+            margin-right: 0 !important;
+            transform: rotate(45deg) !important;
+            flex-shrink: 0;
+        }
+
+    /* نوار اسکرول */
+    .universities-section .university-scroll {
+        width: 100% !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        padding: 5px 2px 15px !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        scrollbar-width: thin;
+    }
+
+    /* لیست کارت‌ها */
+    .universities-section .university-list {
+        display: flex !important;
+        gap: 14px !important;
+        width: max-content !important;
+        background: transparent !important;
+    }
+
+    /* =========================================================
+   کارت دانشگاه
+   ========================================================= */
+
+    .universities-section .university-card {
+        width: 145px !important;
+        min-width: 145px !important;
+        height: 110px !important;
+        min-height: 110px !important;
+        padding: 12px !important;
+        background: #fff !important;
+        border-radius: 18px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        align-items: center !important;
+        text-decoration: none !important;
+        box-shadow: 0 5px 18px rgba(0,0,0,.06) !important;
+        transition: all .25s ease !important;
+        flex-shrink: 0 !important;
+    }
+
+        /* هاور */
+        .universities-section .university-card:hover {
+            transform: translateY(-4px) !important;
+            box-shadow: 0 10px 25px rgba(0,0,0,.11) !important;
+        }
+
+        /* تصویر دانشگاه */
+        .universities-section .university-card img {
+            width: 42px !important;
+            height: 42px !important;
+            object-fit: contain !important;
+            margin: 0 0 8px 0 !important;
+        }
+
+        /* نام دانشگاه */
+        .universities-section .university-card span {
+            display: block !important;
+            width: 100% !important;
+            text-align: center !important;
+            font-size: 13px !important;
+            font-weight: 700 !important;
+            line-height: 1.7 !important;
+            color: #333 !important;
+            white-space: normal !important;
+        }
+
+/* =========================================================
+   موبایل
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    .universities-section {
+        margin-top: 25px;
+        margin-bottom: 35px;
+    }
+
+        .universities-section .universities-section-title h2 {
+            font-size: 22px !important;
+        }
+
+        .universities-section .university-card {
+            width: 125px !important;
+            min-width: 125px !important;
+            height: 100px !important;
+            min-height: 100px !important;
+            border-radius: 16px !important;
+        }
+
+            .universities-section .university-card img {
+                width: 36px !important;
+                height: 36px !important;
+                margin-bottom: 6px !important;
+            }
+
+            .universities-section .university-card span {
+                font-size: 12px !important;
+            }
+}
+```css
+/* ==========================================================
+   SM HOME POPULAR STORE
+   اختصاصی فقط برای بنر فروشگاه صفحه اصلی
+   هیچ کلاس عمومی استفاده نشده است
+========================================================== */
+.sm-home-popular-store {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 28px;
+    line-height: 0;
+}
+
+.sm-home-popular-store-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.sm-home-popular-store-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 28px;
+}
+
+
+/* ==========================================================
+   دسکتاپ
+========================================================== */
+
+@media (min-width: 992px) {
+
+    .sm-home-popular-store {
+        height: 100%;
+    }
+
+    .sm-home-popular-store-link {
+        height: 100%;
+    }
+
+    .sm-home-popular-store-img {
+        height: 100%;
+    }
+}
+
+
+/* ==========================================================
+   موبایل
+========================================================== */
+
+@media (max-width: 991px) {
+
+    .sm-home-popular-store {
+        margin-top: 20px;
+        height: 360px;
+    }
+
+    .sm-home-popular-store-link {
+        height: 360px;
+    }
+
+    .sm-home-popular-store-img {
+        height: 360px;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .sm-home-popular-store {
+        height: 280px;
+        border-radius: 20px;
+    }
+
+    .sm-home-popular-store-link {
+        height: 280px;
+    }
+
+    .sm-home-popular-store-img {
+        height: 280px;
+        border-radius: 20px;
+    }
+}
+
+```
+```css
+/* ==========================================================
+   هم‌ارتفاع شدن دو ستون صفحه اصلی
+========================================================== */
+
+@media (min-width: 992px) {
+
+    .home-section > .container-fluid > .row {
+        align-items: stretch;
+    }
+
+    .home-section > .container-fluid > .row > .col-lg-3 {
+        display: flex;
+        align-items: stretch;
+    }
+
+    .home-section > .container-fluid > .row > .col-lg-3
+    .sm-home-popular-store {
+        flex: 1 1 auto;
+    }
+
+}
+```
+/* =========================================================
+    STUDENT MARKET - PARTNER TITLE POSITION
+    عنوان کنار بخش دانشگاه‌ها، سمت راست
+    ========================================================= */
+div.sm-partner-heading {
+    all: unset !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    direction: rtl !important;
+    text-align: right !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+    position: relative !important;
+    margin: 0 0 20px auto !important;
+    padding: 0 !important;
+    float: right !important;
+    clear: both !important;
+    white-space: nowrap !important;
+}
+
+
+/* متن */
+
+div.sm-partner-heading
+span.sm-partner-heading-text {
+    display: inline-block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 25px !important;
+    font-weight: 800 !important;
+    line-height: 1.5 !important;
+    color: #222 !important;
+    white-space: nowrap !important;
+}
+
+
+/* ستاره طلایی */
+
+div.sm-partner-heading
+span.sm-partner-heading-star {
+    display: inline-block !important;
+    width: 9px !important;
+    height: 9px !important;
+    min-width: 9px !important;
+    min-height: 9px !important;
+    margin: 0 0 0 13px !important;
+    padding: 0 !important;
+    background: #d7a65a !important;
+    border-radius: 2px !important;
+    transform: rotate(45deg) !important;
+    flex: 0 0 9px !important;
+}
+
+
+/* جلوگیری از چسبیدن بخش دانشگاه‌ها به عنوان */
+
+div.sm-partner-heading + div.university-scroll {
+    clear: both !important;
+}
+
+
+/* موبایل */
+
+@media (max-width: 768px) {
+
+    div.sm-partner-heading {
+        margin-bottom: 16px !important;
+    }
+
+        div.sm-partner-heading
+        span.sm-partner-heading-text {
+            font-size: 22px !important;
+        }
+
+        div.sm-partner-heading
+        span.sm-partner-heading-star {
+            width: 8px !important;
+            height: 8px !important;
+            min-width: 8px !important;
+            min-height: 8px !important;
+            flex-basis: 8px !important;
+            margin-left: 11px !important;
+        }
+}

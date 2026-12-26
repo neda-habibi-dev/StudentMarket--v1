@@ -1,0 +1,704 @@
+﻿@model IEnumerable<StudentMarket.Models.Advertisement>
+
+@{
+    ViewData["Title"] = "همه آگهی‌ها";
+}
+
+
+@if (!string.IsNullOrEmpty(ViewBag.SelectedUniversity))
+{
+
+    <section class="university-filter-banner">
+
+        <div class="university-message">
+
+            <i class="fa-solid fa-building-columns"></i>
+
+            <span>
+                در حال مشاهده آگهی‌های دانشگاه
+            </span>
+
+            <strong>
+                @ViewBag.SelectedUniversity
+            </strong>
+
+        </div>
+
+    </section>
+
+}
+
+<section class="ads-page">
+
+
+    <!--================ HERO =================-->
+
+    <section class="ads-hero">
+
+
+        <div class="container">
+
+
+            <div class="row align-items-center">
+
+
+                <div class="col-lg-7">
+
+
+                    <span class="hero-badge">
+
+                        Student Market
+
+                    </span>
+
+
+                    <h1>
+
+                        بازار هوشمند خرید، فروش و خدمات دانشجویی
+
+                    </h1>
+
+
+                    <p>
+
+                        خرید و فروش کالا، کتاب، جزوه و خدمات مخصوص دانشجویان
+
+                    </p>
+
+
+                    <div class="hero-buttons">
+
+
+                        <a asp-controller="Advertisements"
+                           asp-action="SelectType"
+                           class="btn btn-gold">
+
+                            ثبت آگهی
+
+                        </a>
+
+
+
+                        <a href="#adsList"
+                           class="btn btn-light">
+
+                            مشاهده آگهی‌ها
+
+                        </a>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+
+                <div class="col-lg-5">
+
+
+                    <div class="hero-stats">
+
+
+                        <div class="stat-box">
+
+                            <h3>@ViewBag.TotalAds</h3>
+                            <span>
+                                آگهی فعال
+                            </span>
+
+                        </div>
+
+
+
+                        <div class="stat-box">
+
+                            <h3>
+                                3
+                            </h3>
+
+                            <span>
+                                دسته‌بندی
+                            </span>
+
+                        </div>
+
+
+
+
+                        <div class="stat-box">
+
+
+                            <h3>
+                                @ViewBag.UniversityCount
+                            </h3>
+
+
+                            <span>
+                                دانشگاه
+                            </span>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+
+
+
+    <!--================ SEARCH =================-->
+
+
+
+    <div class="container">
+
+
+        <form method="get"
+              class="ads-search-box mt-5">
+
+
+            <div class="row g-3 align-items-end">
+
+
+
+                <div class="col-lg-3">
+
+
+                    <label class="form-label">
+
+                        جستجو
+
+                    </label>
+
+
+                    <input class="form-control"
+                           name="search"
+                           value="@ViewBag.Search"
+                           placeholder="عنوان آگهی را وارد کنید" />
+
+
+                </div>
+
+
+
+
+
+                <div class="col-lg-2">
+
+
+                    <label class="form-label">
+
+                        دسته‌بندی
+
+                    </label>
+
+
+                    <select class="form-select"
+                            name="categoryId">
+
+
+                        <option value="">
+                            همه دسته‌ها
+                        </option>
+
+
+                        <option value="1">
+                            بازارچه
+                        </option>
+
+
+                        <option value="3">
+                            جزوه و کتاب
+                        </option>
+
+
+                        <option value="5">
+                            خدمات
+                        </option>
+
+
+                    </select>
+
+
+                </div>
+
+
+
+
+
+
+                <div class="col-lg-2">
+
+
+                    <label class="form-label">
+
+                        دانشگاه
+
+                    </label>
+
+
+                    <select class="form-select"
+                            name="universityId">
+
+
+                        <option value="">
+                            همه دانشگاه‌ها
+                        </option>
+
+
+                        @foreach (var item in ViewBag.Universities)
+                        {
+
+                            <option value="@item.Id">
+
+                                @item.Name
+
+                            </option>
+
+                        }
+
+
+                    </select>
+
+
+                </div>
+
+
+
+
+
+
+
+                <div class="col-lg-1">
+
+
+                    <label class="form-label">
+
+                        از قیمت
+
+                    </label>
+
+
+                    <input class="form-control"
+                           name="minPrice"
+                           placeholder="حداقل" />
+
+
+                </div>
+
+
+
+
+
+
+                <div class="col-lg-1">
+
+
+                    <label class="form-label">
+
+                        تا قیمت
+
+                    </label>
+
+
+                    <input class="form-control"
+                           name="maxPrice"
+                           placeholder="حداکثر" />
+
+
+                </div>
+
+
+
+
+
+
+                <div class="col-lg-2">
+
+
+                    <label class="form-label">
+
+                        مرتب سازی
+
+                    </label>
+
+
+                    <select class="form-select"
+                            name="sort">
+
+
+                        <option value="new"
+                                selected="@(ViewBag.Sort == "new" ? "selected" : null)">
+                            جدیدترین
+                        </option>
+
+
+                        <option value="cheap"
+                                selected="@(ViewBag.Sort == "cheap" ? "selected" : null)">
+                            ارزان‌ترین
+                        </option>
+
+
+                        <option value="expensive"
+                                selected="@(ViewBag.Sort == "expensive" ? "selected" : null)">
+                            گران‌ترین
+                        </option>
+
+
+                    </select>
+
+
+                </div>
+
+
+
+
+
+
+
+                <div class="col-lg-1">
+
+
+                    <button type="submit"
+                            class="btn btn-search w-100">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                    </button>
+
+
+            </div>
+
+
+
+        </form>
+
+
+    </div>
+
+
+
+
+
+
+
+    <!--================ CATEGORY =================-->
+
+
+
+    <div class="container mt-4">
+
+
+        <div class="ads-category-shortcuts">
+
+
+            <a asp-action="Index"
+               class="active">
+
+                همه
+
+            </a>
+
+
+
+            <a asp-action="Index"
+               asp-route-categoryId="1">
+
+                بازارچه
+
+            </a>
+
+
+
+
+            <a asp-action="Index"
+               asp-route-categoryId="3">
+
+                جزوه و کتاب
+
+            </a>
+
+
+
+
+            <a asp-action="Index"
+               asp-route-categoryId="5">
+
+                خدمات
+
+            </a>
+
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+
+
+
+    <!--================ TITLE =================-->
+
+
+
+    <div class="container mt-5"
+         id="adsList">
+
+
+        <div class="section-title">
+
+
+            <div>
+
+
+                <h2>
+
+                    آخرین آگهی‌ها
+
+                </h2>
+
+
+                <span>
+
+                    @Model.Count() نتیجه
+
+                </span>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+
+
+
+    <!--================ ADS =================-->
+
+
+
+    <div class="container">
+
+
+        @if (!Model.Any())
+        {
+
+
+            <div class="empty-box">
+
+
+                <i class="fa-solid fa-box-open"></i>
+
+
+                <h3>
+
+                    هنوز آگهی ثبت نشده است
+
+                </h3>
+
+
+            </div>
+
+
+        }
+        else
+        {
+
+
+            <div class="row g-4">
+
+
+                @foreach (var item in Model)
+                {
+
+
+                    <div class="col-xxl-3 col-xl-3 col-lg-4 col-md-6">
+
+
+                        <partial name="Partials/_AdvertisementCard"
+                                 model="item" />
+
+
+                    </div>
+
+
+                }
+
+
+            </div>
+
+
+        }
+
+
+    </div>
+
+
+
+
+
+
+
+    <!--================ PAGINATION =================-->
+
+
+
+    <div class="container mt-5">
+
+        <nav class="d-flex justify-content-center">
+
+            <ul class="pagination">
+
+
+                @if (ViewBag.CurrentPage > 1)
+                {
+                    <li class="page-item">
+
+                        <a class="page-link"
+                           asp-route-page="@(ViewBag.CurrentPage - 1)"
+                           asp-route-search="@ViewBag.Search"
+                           asp-route-categoryId="@ViewBag.CategoryId"
+                           asp-route-universityId="@ViewBag.UniversityId"
+                           asp-route-minPrice="@ViewBag.MinPrice"
+                           asp-route-maxPrice="@ViewBag.MaxPrice"
+                           asp-route-sort="@ViewBag.Sort">
+
+                            قبلی
+
+                        </a>
+
+                    </li>
+                }
+
+
+
+                @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                {
+
+                    <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+
+                        <a class="page-link"
+                           asp-route-page="@i"
+                           asp-route-search="@ViewBag.Search"
+                           asp-route-categoryId="@ViewBag.CategoryId"
+                           asp-route-universityId="@ViewBag.UniversityId"
+                           asp-route-minPrice="@ViewBag.MinPrice"
+                           asp-route-maxPrice="@ViewBag.MaxPrice"
+                           asp-route-sort="@ViewBag.Sort">
+
+                            @i
+
+                        </a>
+
+                    </li>
+
+                }
+
+
+
+                @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+                {
+
+                    <li class="page-item">
+
+                        <a class="page-link"
+                           asp-route-page="@(ViewBag.CurrentPage + 1)"
+                           asp-route-search="@ViewBag.Search"
+                           asp-route-categoryId="@ViewBag.CategoryId"
+                           asp-route-universityId="@ViewBag.UniversityId"
+                           asp-route-minPrice="@ViewBag.MinPrice"
+                           asp-route-maxPrice="@ViewBag.MaxPrice"
+                           asp-route-sort="@ViewBag.Sort">
+
+                            بعدی
+
+                        </a>
+
+                    </li>
+
+                }
+
+
+            </ul>
+
+        </nav>
+
+    </div>
+
+
+
+
+
+
+
+    <!--================ CTA =================-->
+
+
+
+    <section class="ads-bottom">
+
+
+        <div class="container">
+
+
+            <h3>
+
+                چیزی برای فروش یا ارائه خدمت داری؟
+
+            </h3>
+
+
+
+            <p>
+
+                همین حالا آگهی خودت را ثبت کن.
+
+            </p>
+
+
+
+            <a asp-controller="Advertisements"
+               asp-action="SelectType"
+               class="btn btn-gold">
+
+
+                ثبت آگهی جدید
+
+
+            </a>
+
+
+
+        </div>
+
+
+    </section>
+
+
+
+</section>

@@ -1,0 +1,165 @@
+﻿@model List<StudentMarket.Models.Advertisement>
+
+@{
+    ViewData["Title"] = "نتایج جستجو";
+}
+
+
+<div class="search-result-page">
+
+
+    <div class="search-result-header">
+
+        <h3>
+            نتیجه جستجو برای:
+
+            <span>
+                @ViewBag.SearchText
+            </span>
+
+        </h3>
+
+        <p>
+            @Model.Count نتیجه پیدا شد
+        </p>
+
+    </div>
+
+
+
+    @if (Model.Count == 0)
+    {
+
+        <div class="no-result">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <h4>
+                نتیجه‌ای پیدا نشد
+            </h4>
+
+            <p>
+                عبارت دیگری را امتحان کنید.
+            </p>
+
+        </div>
+
+    }
+    else
+    {
+
+        <div class="search-grid">
+
+
+            @foreach (var item in Model)
+            {
+
+                <a asp-controller="Advertisements"
+                   asp-action="Details"
+                   asp-route-id="@item.Id"
+                   class="search-card">
+
+
+                    <div class="search-image">
+
+
+                        <div class="search-image">
+
+                            @{
+                                var image = item.Images?
+                                    .OrderBy(x => x.Id)
+                                    .FirstOrDefault();
+
+                                var imagePath = image?.ImagePath;
+
+                                if (string.IsNullOrWhiteSpace(imagePath))
+                                {
+                                    imagePath = item.ImagePath;
+                                }
+
+                                if (!string.IsNullOrWhiteSpace(imagePath) &&
+                                    !imagePath.StartsWith("/"))
+                                {
+                                    imagePath = "/" + imagePath;
+                                }
+                            }
+
+                            @if (!string.IsNullOrWhiteSpace(imagePath))
+                            {
+                                <img src="@imagePath"
+                                     alt="@item.Title"
+                                     loading="lazy" />
+                            }
+                            else
+                            {
+                                <img src="/images/no-image.png"
+                                     alt="بدون تصویر" />
+                            }
+
+                        </div>
+                        
+
+
+                    </div>
+
+
+
+                    <div class="search-info">
+
+
+                        <h5>
+                            @item.Title
+                        </h5>
+
+
+                        <p>
+                            @item.Description
+                        </p>
+
+
+                        <div class="search-meta">
+
+
+                            <span>
+
+                                <i class="fa-solid fa-layer-group"></i>
+
+                                @item.Category?.Name
+
+                            </span>
+
+
+                            <span>
+
+                                <i class="fa-solid fa-user"></i>
+
+                                @item.User?.FirstName
+
+                            </span>
+
+
+                        </div>
+
+
+                        <strong>
+
+                            @item.Price.ToString("N0")
+                            تومان
+
+                        </strong>
+
+
+                    </div>
+
+
+                </a>
+
+            }
+
+
+        </div>
+
+    }
+
+
+</div>

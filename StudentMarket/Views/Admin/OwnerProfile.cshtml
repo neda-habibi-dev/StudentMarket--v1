@@ -1,0 +1,400 @@
+﻿@model StudentMarket.Models.ApplicationUser
+
+@{
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
+    ViewData["Title"] = "پروفایل مالک سایت";
+}
+
+<div class="owner-profile-page">
+
+    ```
+    <div class="owner-profile-header">
+
+        <div>
+
+            <h1>
+                پروفایل مالک سایت
+            </h1>
+
+            <p>
+                مدیریت اطلاعات حساب مالک دانشجو مارکت
+            </p>
+
+        </div>
+
+        <div class="owner-badge">
+
+            <i class="fa-solid fa-crown"></i>
+
+            مالک سایت
+
+        </div>
+
+    </div>
+
+
+    <div class="owner-profile-card">
+
+
+        <!-- تصویر -->
+
+        <div class="owner-avatar-section">
+
+            <div class="owner-avatar-wrapper">
+
+                <img src="@(string.IsNullOrEmpty(Model.ProfileImage)
+                                                          ? "/images/default-user.jpg"
+                                                          : Model.ProfileImage)"
+                     class="owner-avatar"
+                     alt="@Model.FullName" />
+
+            </div>
+
+
+            <div class="owner-status">
+
+                <i class="fa-solid fa-circle-check"></i>
+
+                حساب مالک سایت
+
+            </div>
+
+
+            <p class="owner-description">
+
+                این حساب، حساب اصلی مالک و مدیر ارشد
+                دانشجو مارکت است.
+
+            </p>
+
+        </div>
+
+
+
+        <!-- فرم -->
+
+        <div class="owner-form-section">
+
+            <form asp-action="OwnerProfile"
+                  method="post"
+                  enctype="multipart/form-data">
+
+                @Html.AntiForgeryToken()
+
+
+                <!-- نام -->
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label>
+                            نام
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-user"></i>
+
+                            <input type="text"
+                                   name="FirstName"
+                                   value="@Model.FirstName"
+                                   required />
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="form-group">
+
+                        <label>
+                            نام خانوادگی
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-user"></i>
+
+                            <input type="text"
+                                   name="LastName"
+                                   value="@Model.LastName"
+                                   required />
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- موبایل -->
+
+                <div class="form-group">
+
+                    <label>
+                        شماره موبایل
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="fa-solid fa-phone"></i>
+
+                        <input type="text"
+                               name="PhoneNumber"
+                               value="@Model.PhoneNumber"
+                               required />
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ایمیل -->
+
+                <div class="form-group">
+
+                    <label>
+                        ایمیل
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                        <input type="email"
+                               name="Email"
+                               value="@Model.Email"
+                               required />
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- رمز جدید -->
+
+                <div class="form-group">
+
+                    <label>
+                        رمز عبور جدید
+                    </label>
+
+                    <div class="input-wrapper password-wrapper">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        <input type="password"
+                               name="NewPassword"
+                               id="ownerPassword"
+                               placeholder="اگر نمی‌خواهید تغییر کند خالی بگذارید" />
+
+                        <!-- دکمه نمایش / مخفی کردن رمز -->
+
+                        <button type="button"
+                                class="password-toggle"
+                                id="toggleOwnerPassword"
+                                aria-label="نمایش رمز عبور">
+
+                            <i class="fa-solid fa-eye"></i>
+
+                        </button>
+
+                    </div>
+
+                    <small>
+                        در صورت عدم تغییر رمز، این قسمت را خالی بگذارید.
+                    </small>
+
+                </div>
+
+
+
+                <!-- تصویر جدید -->
+
+                <div class="form-group">
+
+                    <label>
+                        تصویر پروفایل
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="fa-solid fa-image"></i>
+
+                        <input type="file"
+                               name="ProfileImage"
+                               accept="image/*" />
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- وضعیت -->
+
+                <div class="owner-info-box">
+
+                    <div>
+
+                        <i class="fa-solid fa-crown"></i>
+
+                        <span>
+                            سطح دسترسی
+                        </span>
+
+                        <strong>
+                            مالک سایت
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                        <span>
+                            وضعیت حساب
+                        </span>
+
+                        <strong>
+                            فعال
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- دکمه -->
+
+                <div class="owner-form-actions">
+
+                    <button type="submit"
+                            class="owner-save-btn">
+
+                        <i class="fa-solid fa-floppy-disk"></i>
+
+                        ذخیره تغییرات
+
+                    </button>
+
+
+                    <a asp-controller="Admin"
+                       asp-action="Index"
+                       class="owner-back-btn">
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                        بازگشت به پنل مدیریت
+
+                    </a>
+
+                </div>
+
+
+            </form>
+
+        </div>
+
+    </div>
+    ```
+
+</div>
+
+<!-- ================================================= -->
+<!-- نمایش / مخفی کردن رمز عبور -->
+<!-- ================================================= -->
+
+<script>
+
+    const passwordInput =
+        document.getElementById("ownerPassword");
+
+    const passwordToggle =
+        document.getElementById("toggleOwnerPassword");
+
+    if (passwordInput && passwordToggle) {
+
+        passwordToggle.addEventListener("click", function () {
+
+            if (passwordInput.type === "password") {
+
+                passwordInput.type = "text";
+
+                passwordToggle.innerHTML =
+                    '<i class="fa-solid fa-eye-slash"></i>';
+
+                passwordToggle.setAttribute(
+                    "aria-label",
+                    "مخفی کردن رمز عبور"
+                );
+
+            }
+            else {
+
+                passwordInput.type = "password";
+
+                passwordToggle.innerHTML =
+                    '<i class="fa-solid fa-eye"></i>';
+
+                passwordToggle.setAttribute(
+                    "aria-label",
+                    "نمایش رمز عبور"
+                );
+            }
+
+        });
+
+    }
+
+</script>
+
+<!-- ================================================= -->
+<!-- CSS مربوط به چشم رمز -->
+<!-- ================================================= -->
+
+<style>
+
+    .password-wrapper {
+        position: relative;
+    }
+
+        .password-wrapper input {
+            padding-left: 48px;
+        }
+
+    .password-toggle {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        border: none;
+        background: transparent;
+        color: #777;
+        cursor: pointer;
+        font-size: 17px;
+        width: 35px;
+        height: 35px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 5;
+    }
+
+        .password-toggle:hover {
+            color: #a27b00;
+        }
+
+        .password-toggle:focus {
+            outline: none;
+        }
+
+</style>

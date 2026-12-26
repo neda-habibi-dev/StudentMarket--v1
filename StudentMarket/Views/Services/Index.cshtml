@@ -1,0 +1,471 @@
+﻿
+@model IEnumerable<StudentMarket.Models.Advertisement>
+
+@{
+    ViewData["Title"] = "خدمات دانشجویی";
+}
+
+<div class="services-page">
+
+    <!-- =====================================================
+         HERO
+    ====================================================== -->
+
+    <section class="services-hero">
+
+        <div class="container">
+
+            <div class="services-hero-content">
+
+                <span class="services-hero-badge">
+
+                    <i class="fa-solid fa-screwdriver-wrench"></i>
+
+                    خدمات دانشجویی
+
+                </span>
+
+                <h1>
+                    خدمات
+                </h1>
+
+                <p>
+                    خدمات آموزشی، طراحی، برنامه نویسی، تایپ، ترجمه و...
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         CATEGORY SECTION
+    ====================================================== -->
+
+    <section class="services-categories">
+
+        <div class="container">
+
+            <div class="services-category-title">
+
+                <h2>
+                    دسته بندی خدمات
+                </h2>
+
+                <p>
+                    خدمت مورد نظر خود را انتخاب کنید
+                </p>
+
+            </div>
+
+
+            <div class="services-category-container">
+
+                <div class="row g-4">
+
+                    <!-- فناوری و برنامه نویسی -->
+
+                    <div class="col-6 col-md-4">
+
+                        <a asp-action="Index"
+                           asp-route-serviceCategory="فناوری و برنامه نویسی"
+                           class="services-category-box">
+
+                            <i class="fa-solid fa-code"></i>
+
+                            <span>
+                                فناوری و برنامه نویسی
+                            </span>
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- طراحی و تولید محتوا -->
+
+                    <div class="col-6 col-md-4">
+
+                        <a asp-action="Index"
+                           asp-route-serviceCategory="طراحی و تولید محتوا"
+                           class="services-category-box">
+
+                            <i class="fa-solid fa-palette"></i>
+
+                            <span>
+                                طراحی و تولید محتوا
+                            </span>
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- آموزش و مشاوره -->
+
+                    <div class="col-6 col-md-4">
+
+                        <a asp-action="Index"
+                           asp-route-serviceCategory="آموزش و مشاوره"
+                           class="services-category-box">
+
+                            <i class="fa-solid fa-graduation-cap"></i>
+
+                            <span>
+                                آموزش و مشاوره
+                            </span>
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- ترجمه و تایپ -->
+
+                    <div class="col-6 col-md-4">
+
+                        <a asp-action="Index"
+                           asp-route-serviceCategory="ترجمه و تایپ"
+                           class="services-category-box">
+
+                            <i class="fa-solid fa-language"></i>
+
+                            <span>
+                                ترجمه و تایپ
+                            </span>
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- سایر خدمات -->
+
+                    <div class="col-6 col-md-4">
+
+                        <a asp-action="Index"
+                           asp-route-serviceCategory="سایر خدمات"
+                           class="services-category-box">
+
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+
+                            <span>
+                                سایر خدمات
+                            </span>
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- همه خدمات -->
+
+                    <div class="col-6 col-md-4">
+
+                        <a asp-action="Index"
+                           class="services-category-box">
+
+                            <i class="fa-solid fa-layer-group"></i>
+
+                            <span>
+                                همه خدمات
+                            </span>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         FILTER + ADS
+    ====================================================== -->
+
+    <section class="services-content">
+
+        <div class="container">
+
+            <div class="row">
+
+
+                <!-- =================================================
+                     FILTER
+                ================================================== -->
+
+                <div class="col-lg-3">
+
+                    <div class="services-filter-box">
+
+                        <h4>
+                            فیلتر خدمات
+                        </h4>
+
+
+                        <form method="get">
+
+
+                            <!-- دانشگاه -->
+
+                            <div class="mb-3">
+
+                                <label>
+                                    دانشگاه
+                                </label>
+
+                                <select class="form-select"
+                                        name="universityId">
+
+                                    <option value="">
+                                        همه دانشگاه‌ها
+                                    </option>
+
+
+                                    @if (ViewBag.Universities != null)
+                                    {
+
+                                        foreach (var item in ViewBag.Universities)
+                                        {
+
+                                            <option value="@item.Id"
+                                                    selected="@(ViewBag.UniversityId == item.Id)">
+
+                                                @item.Name
+
+                                            </option>
+
+                                        }
+
+                                    }
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- حداقل قیمت -->
+
+                            <div class="mb-3">
+
+                                <label>
+                                    حداقل قیمت
+                                </label>
+
+                                <input class="form-control"
+                                       name="minPrice"
+                                       value="@ViewBag.MinPrice" />
+
+                            </div>
+
+
+                            <!-- حداکثر قیمت -->
+
+                            <div class="mb-3">
+
+                                <label>
+                                    حداکثر قیمت
+                                </label>
+
+                                <input class="form-control"
+                                       name="maxPrice"
+                                       value="@ViewBag.MaxPrice" />
+
+                            </div>
+
+
+                            <!-- جستجو -->
+
+                            <div class="mb-3">
+
+                                <label>
+                                    جستجو
+                                </label>
+
+                                <input class="form-control"
+                                       name="search"
+                                       value="@ViewBag.Search" />
+
+                            </div>
+
+
+                            <!-- دکمه -->
+
+                            <button type="submit"
+                                    class="btn btn-dark w-100">
+
+                                اعمال فیلتر
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     ADS
+                ================================================== -->
+
+                <div class="col-lg-9">
+
+                    <div class="services-ads-area">
+
+                        <div class="row g-4">
+
+
+                            @if (Model != null && Model.Any())
+                            {
+
+                                foreach (var item in Model)
+                                {
+
+                                    <div class="col-md-6 col-xl-4">
+
+                                        <partial name="Partials/_AdvertisementCard"
+                                                 model="item" />
+
+                                    </div>
+
+                                }
+
+                            }
+                            else
+                            {
+
+                                <div class="col-12">
+
+                                    <div class="services-empty text-center">
+
+                                        <i class="fa-solid fa-screwdriver-wrench fa-3x"></i>
+
+                                        <h4>
+                                            هنوز خدماتی ثبت نشده است
+                                        </h4>
+
+                                    </div>
+
+                                </div>
+
+                            }
+
+
+                        </div>
+
+
+                        <!-- =================================================
+                             PAGINATION
+                        ================================================== -->
+                        @if (ViewBag.TotalPages > 1)
+                        {
+
+                            <div class="services-pagination-wrapper">
+
+                                <nav>
+
+                                    <ul class="services-pagination">
+
+
+                                        <!-- قبلی -->
+                                        @if (ViewBag.CurrentPage > 1)
+                                        {
+
+                                            <li>
+
+                                                <a asp-action="Index"
+                                                   asp-route-page="@(ViewBag.CurrentPage - 1)"
+                                                   asp-route-search="@ViewBag.Search"
+                                                   asp-route-universityId="@ViewBag.UniversityId"
+                                                   asp-route-serviceCategory="@ViewBag.ServiceCategory"
+                                                   asp-route-fieldOfStudy="@ViewBag.FieldOfStudy"
+                                                   asp-route-bookType="@ViewBag.BookType"
+                                                   asp-route-minPrice="@ViewBag.MinPrice"
+                                                   asp-route-maxPrice="@ViewBag.MaxPrice">
+
+                                                    <i class="fa-solid fa-angle-right"></i>
+
+                                                </a>
+
+                                            </li>
+
+                                        }
+
+
+                                        <!-- شماره صفحات -->
+                                        @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                                        {
+
+                                            <li class="@(i == ViewBag.CurrentPage ? "active" : "")">
+
+                                                <a asp-action="Index"
+                                                   asp-route-page="@i"
+                                                   asp-route-search="@ViewBag.Search"
+                                                   asp-route-universityId="@ViewBag.UniversityId"
+                                                   asp-route-serviceCategory="@ViewBag.ServiceCategory"
+                                                   asp-route-fieldOfStudy="@ViewBag.FieldOfStudy"
+                                                   asp-route-bookType="@ViewBag.BookType"
+                                                   asp-route-minPrice="@ViewBag.MinPrice"
+                                                   asp-route-maxPrice="@ViewBag.MaxPrice">
+
+                                                    @i
+
+                                                </a>
+
+                                            </li>
+
+                                        }
+
+
+                                        <!-- بعدی -->
+                                        @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+                                        {
+
+                                            <li>
+
+                                                <a asp-action="Index"
+                                                   asp-route-page="@(ViewBag.CurrentPage + 1)"
+                                                   asp-route-search="@ViewBag.Search"
+                                                   asp-route-universityId="@ViewBag.UniversityId"
+                                                   asp-route-serviceCategory="@ViewBag.ServiceCategory"
+                                                   asp-route-fieldOfStudy="@ViewBag.FieldOfStudy"
+                                                   asp-route-bookType="@ViewBag.BookType"
+                                                   asp-route-minPrice="@ViewBag.MinPrice"
+                                                   asp-route-maxPrice="@ViewBag.MaxPrice">
+
+                                                    <i class="fa-solid fa-angle-left"></i>
+
+                                                </a>
+
+                                            </li>
+
+                                        }
+
+                                    </ul>
+
+                                </nav>
+
+                            </div>
+
+                        }
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+```

@@ -1,0 +1,143 @@
+﻿@model StudentMarket.Models.Advertisement
+
+<div class="profile-ad-card">
+
+    ```
+    <!-- تصویر آگهی -->
+
+    <div class="profile-ad-image">
+
+        @if (!string.IsNullOrEmpty(Model.ImagePath))
+        {
+            <img src="@Model.ImagePath"
+                 alt="@Model.Title" />
+        }
+        else
+        {
+            <img src="/images/no-image.png"
+                 alt="بدون تصویر" />
+        }
+
+    </div>
+
+
+
+    <!-- محتوای آگهی -->
+
+    <div class="profile-ad-content">
+
+
+        <!-- دسته بندی -->
+
+        <div class="profile-ad-top">
+
+            <span class="profile-ad-category">
+
+                <i class="fa-solid fa-tag"></i>
+
+                @(Model.Category?.Name ?? "بدون دسته بندی")
+
+            </span>
+
+        </div>
+
+
+
+        <!-- عنوان -->
+
+        <h3 class="profile-ad-title">
+
+            @Model.Title
+
+        </h3>
+
+
+
+        <!-- توضیحات -->
+
+        <p class="profile-ad-description">
+
+            @(string.IsNullOrEmpty(Model.Description)
+                ? "توضیحاتی برای این آگهی ثبت نشده است."
+                : (Model.Description.Length > 100
+                    ? Model.Description.Substring(0, 100) + "..."
+                    : Model.Description))
+
+        </p>
+
+
+
+        <!-- قیمت -->
+
+        <div class="profile-ad-price">
+
+            <span>
+
+                قیمت
+
+            </span>
+
+            <strong>
+
+                @Model.Price.ToString("N0")
+
+                <small>تومان</small>
+
+            </strong>
+
+        </div>
+
+
+
+    </div>
+
+
+
+    <!-- عملیات -->
+
+    <div class="profile-ad-footer">
+
+
+        <a asp-controller="Advertisements"
+           asp-action="Details"
+           asp-route-id="@Model.Id"
+           class="profile-ad-action view">
+
+            <i class="fa-solid fa-eye"></i>
+
+            مشاهده
+
+        </a>
+
+
+
+        <a asp-controller="Advertisements"
+           asp-action="Edit"
+           asp-route-id="@Model.Id"
+           class="profile-ad-action edit">
+
+            <i class="fa-solid fa-pen"></i>
+
+            ویرایش
+
+        </a>
+
+
+
+        <a asp-controller="Advertisements"
+           asp-action="Delete"
+           asp-route-id="@Model.Id"
+           class="profile-ad-action delete"
+           onclick="return confirm('آیا از حذف این آگهی مطمئن هستید؟');">
+
+            <i class="fa-solid fa-trash"></i>
+
+            حذف
+
+        </a>
+
+
+    </div>
+    ```
+
+</div>

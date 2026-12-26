@@ -1,0 +1,68 @@
+﻿@model IEnumerable<StudentMarket.Models.Favorite>
+
+@{
+    ViewData["Title"] = "علاقه‌مندی‌ها";
+}
+
+<div class="favorites-page">
+
+    <div class="container">
+
+        <div class="favorites-header d-flex justify-content-between align-items-center">
+
+            <h2 class="favorites-title">
+
+                <i class="fa-solid fa-heart"></i>
+
+                علاقه‌مندی‌های من
+
+            </h2>
+
+            <span class="favorites-count">
+
+                @Model.Count() آگهی
+
+            </span>
+
+        </div>
+
+    @if (!Model.Any())
+    {
+            <div class="empty-favorites">
+            <i class="fa-regular fa-heart display-1 text-muted"></i>
+
+            <h4 class="mt-4">
+
+                هنوز هیچ آگهی را ذخیره نکرده‌اید.
+
+            </h4>
+
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="btn btn-primary mt-3">
+
+                مشاهده آگهی‌ها
+
+            </a>
+
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+
+            @foreach (var item in Model)
+            {
+                <div class="col-lg-4 col-md-6">
+
+                    @await Html.PartialAsync(
+                        "~/Views/Shared/Partials/_AdvertisementCard.cshtml",
+                        item.Advertisement)
+
+                </div>
+            }
+
+        </div>
+    }
+
+</div>

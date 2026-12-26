@@ -1,0 +1,491 @@
+﻿@model StudentMarket.Models.ContactMessage
+
+
+<div class="contact-page">
+
+
+    <!--================ SUCCESS MESSAGE =================-->
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert-success">
+
+            <i class="fa-solid fa-circle-check"></i>
+
+            @TempData["Success"]
+
+        </div>
+    }
+
+
+
+    <!--================ HEADER =================-->
+
+    <section class="contact-header">
+
+        <div class="contact-title">
+
+            <span>
+                ارتباط با ما
+            </span>
+
+
+            <h1>
+                همیشه در کنار شما هستیم
+            </h1>
+
+
+            <p>
+                سوال، پیشنهاد یا مشکلی دارید؟
+                تیم دانشجو مارکت آماده پاسخگویی و راهنمایی شماست.
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+
+
+    <!--================ MAIN CONTENT =================-->
+
+    <section class="contact-container">
+
+
+
+        <!--================ RIGHT INFO =================-->
+
+        <div class="contact-info">
+
+
+
+            <div class="contact-card">
+
+                <div class="contact-icon">
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                </div>
+
+
+                <div>
+
+                    <h3>
+                        ایمیل پشتیبانی
+                    </h3>
+
+
+                    <p>
+                        info@studentmarket.ir
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+
+
+
+            <div class="contact-card">
+
+                <div class="contact-icon">
+
+                    <i class="fa-solid fa-headset"></i>
+
+                </div>
+
+
+                <div>
+
+                    <h3>
+                        پشتیبانی آنلاین
+                    </h3>
+
+
+                    <p>
+                        پاسخگویی سریع به سوالات کاربران
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+
+
+
+            <div class="contact-card">
+
+                <div class="contact-icon">
+
+                    <i class="fa-solid fa-graduation-cap"></i>
+
+                </div>
+
+
+                <div>
+
+                    <h3>
+                        مخصوص دانشجویان
+                    </h3>
+
+
+                    <p>
+                        خرید، فروش و خدمات دانشجویی
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+
+
+
+            <!-- FEATURES -->
+
+            <div class="contact-features">
+
+
+                <div class="contact-feature-item">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    <span>
+                        محیط امن
+                    </span>
+
+                </div>
+
+
+
+                <div class="contact-feature-item">
+
+                    <i class="fa-solid fa-bolt"></i>
+
+                    <span>
+                        پاسخ سریع
+                    </span>
+
+                </div>
+
+
+
+                <div class="contact-feature-item">
+
+                    <i class="fa-solid fa-users"></i>
+
+                    <span>
+                        پشتیبانی کاربران
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+
+
+
+
+
+            <!-- SOCIAL -->
+
+            <div class="contact-social">
+
+
+                <h3>
+                    شبکه‌های اجتماعی
+                </h3>
+
+
+
+                <div class="social-icons">
+
+
+                    <a href="#">
+
+                        <i class="fa-brands fa-instagram"></i>
+
+                    </a>
+
+
+
+                    <a href="#">
+
+                        <i class="fa-brands fa-telegram"></i>
+
+                    </a>
+
+
+
+                    <a href="#">
+
+                        <i class="fa-brands fa-whatsapp"></i>
+
+                    </a>
+
+
+                </div>
+
+
+            </div>
+
+
+
+
+        </div>
+
+
+
+
+
+
+
+
+
+        <!--================ FORM =================-->
+
+        <div class="contact-form">
+
+
+            <div class="form-header">
+
+
+                <h2>
+                    ارسال پیام
+                </h2>
+
+
+                <p>
+                    پیام شما توسط تیم پشتیبانی بررسی خواهد شد.
+                </p>
+
+
+            </div>
+
+
+
+
+
+
+            <form asp-action="Contact"
+                  method="post">
+
+
+                @Html.AntiForgeryToken()
+
+
+
+                <div asp-validation-summary="ModelOnly"
+                     class="validation-message">
+                </div>
+
+
+
+
+
+
+                <div class="input-group">
+
+                    <label>
+                        نام و نام خانوادگی
+                    </label>
+
+
+                    <input asp-for="Name"
+                           placeholder="نام خود را وارد کنید" />
+
+
+                    <span asp-validation-for="Name"></span>
+
+                </div>
+
+
+
+
+
+
+
+
+                <div class="input-group">
+
+
+                    <label>
+                        ایمیل
+                    </label>
+
+
+                    <input asp-for="UserEmail"
+                           class="form-control"
+                           readonly
+                           placeholder="ایمیل شما" />
+
+
+                    <span asp-validation-for="UserEmail"></span>
+
+
+                </div>
+
+
+
+
+
+
+
+
+                <div class="input-group">
+
+
+                    <label>
+                        موضوع پیام
+                    </label>
+
+
+                    <input asp-for="Subject"
+                           placeholder="موضوع پیام را وارد کنید" />
+
+
+                    <span asp-validation-for="Subject"></span>
+
+
+                </div>
+
+
+
+
+
+
+
+
+                <div class="input-group">
+
+
+                    <label>
+                        متن پیام
+                    </label>
+
+
+                    <textarea asp-for="Message"
+                              rows="6"
+                              placeholder="پیام خود را بنویسید"></textarea>
+
+
+                    <span asp-validation-for="Message"></span>
+
+
+                </div>
+
+
+
+
+
+
+
+
+
+                <button type="submit">
+
+
+                    <i class="fa-solid fa-paper-plane"></i>
+
+
+                    ارسال پیام
+
+
+                </button>
+
+
+
+            </form>
+
+
+
+        </div>
+
+
+
+
+
+    </section>
+
+
+
+
+
+
+
+    <!--================ BOTTOM CONTACT BOX =================-->
+
+    <section class="contact-bottom">
+
+
+        <div class="bottom-box">
+
+
+            <div>
+
+                <i class="fa-solid fa-clock"></i>
+
+                <h3>
+                    زمان پاسخگویی
+                </h3>
+
+                <p>
+                    شنبه تا پنجشنبه - ساعات کاری
+                </p>
+
+            </div>
+
+
+
+
+
+            <div>
+
+                <i class="fa-solid fa-lock"></i>
+
+                <h3>
+                    اطلاعات امن
+                </h3>
+
+                <p>
+                    اطلاعات شما نزد ما محفوظ است
+                </p>
+
+            </div>
+
+
+
+
+
+            <div>
+
+                <i class="fa-solid fa-comments"></i>
+
+                <h3>
+                    ارتباط آسان
+                </h3>
+
+                <p>
+                    همیشه آماده شنیدن پیشنهادات شما هستیم
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+
+
+
+</div>

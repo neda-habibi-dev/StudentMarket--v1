@@ -1,0 +1,504 @@
+﻿@model IEnumerable<StudentMarket.Models.ContactMessage>
+
+@{
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
+    ViewData["Title"] = "پیام های ارتباط با ما";
+}
+
+
+
+<div class="messages-page">
+
+
+    <!-- Header -->
+
+    <div class="messages-header">
+
+        <div>
+
+            <h1>
+                پیام های ارتباط با ما
+            </h1>
+
+            <p>
+                مدیریت درخواست ها و پیام های ارسال شده توسط کاربران
+            </p>
+
+        </div>
+
+
+        <div class="message-count">
+
+            <i class="fa-solid fa-envelope"></i>
+
+            @Model.Count() پیام
+
+        </div>
+
+
+    </div>
+
+
+
+
+
+
+    <!-- Statistics -->
+
+    <div class="message-stats">
+
+
+        <div class="stat-card">
+
+            <i class="fa-solid fa-envelope"></i>
+
+            <div>
+
+                <span>
+                    کل پیام ها
+                </span>
+
+                <strong>
+                    @Model.Count()
+                </strong>
+
+            </div>
+
+        </div>
+
+
+
+
+
+        <div class="stat-card unread">
+
+            <i class="fa-solid fa-envelope-open"></i>
+
+
+            <div>
+
+                <span>
+                    خوانده نشده
+                </span>
+
+                <strong>
+                    @ViewBag.UnreadMessages
+                </strong>
+
+            </div>
+
+
+        </div>
+
+
+
+    </div>
+
+
+
+
+
+
+
+
+
+    <!-- Search -->
+
+    <form method="get"
+          asp-action="Messages"
+          class="messages-search">
+
+
+        <input type="text"
+               name="search"
+               value="@ViewBag.Search"
+               placeholder="جستجو نام، ایمیل، موضوع پیام..." />
+
+
+        <button>
+
+            <i class="fa-solid fa-search"></i>
+
+            جستجو
+
+        </button>
+
+
+    </form>
+
+
+
+
+
+
+
+
+
+    <!-- Messages Table -->
+
+    <div class="messages-box">
+
+
+        <table class="messages-table">
+
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        فرستنده
+                    </th>
+
+
+                    <th>
+                        موضوع
+                    </th>
+
+
+                    <th>
+                        تاریخ
+                    </th>
+
+
+                    <th>
+                        وضعیت
+                    </th>
+
+
+                    <th>
+                        عملیات
+                    </th>
+
+
+                </tr>
+
+
+            </thead>
+
+
+
+            <tbody>
+
+
+
+                @foreach (var message in Model)
+                {
+
+
+                    <tr class="@(message.IsRead ? "" : "new-message")">
+
+
+                        <td>
+
+
+                            <div class="sender">
+
+
+                                <div class="sender-icon">
+
+                                    <i class="fa-solid fa-user"></i>
+
+                                </div>
+
+
+                                <div>
+
+                                    <strong>
+                                        @message.Name
+                                    </strong>
+
+
+                                    <small>
+                                        @message.UserEmail
+                                    </small>
+
+
+                                </div>
+
+
+                            </div>
+
+
+                        </td>
+
+
+
+
+
+
+                        <td>
+
+                            <strong>
+
+                                @message.Subject
+
+                            </strong>
+
+
+                            <br>
+
+
+                            <button class="show-message"
+                                    data-message="@message.Message"
+                                    data-title="@message.Subject">
+
+                                <i class="fa-solid fa-eye"></i>
+
+                                مشاهده
+
+                            </button>
+
+
+                        </td>
+
+
+
+
+
+
+
+                        <td>
+
+                            @message.CreatedAt.ToString("yyyy/MM/dd")
+
+                            <br>
+
+                            <small>
+
+                                @message.CreatedAt.ToString("HH:mm")
+
+                            </small>
+
+
+                        </td>
+
+
+
+
+
+
+
+                        <td>
+
+
+                            @if (message.IsRead)
+                            {
+
+                                <span class="status read">
+
+                                    <i class="fa-solid fa-check"></i>
+
+                                    خوانده شده
+
+                                </span>
+
+                            }
+                            else
+                            {
+
+                                <span class="status unread">
+
+                                    <i class="fa-solid fa-envelope"></i>
+
+                                    جدید
+
+                                </span>
+
+
+                            }
+
+
+
+                        </td>
+
+
+
+
+
+
+
+                        <td>
+
+
+                            <div class="message-actions">
+
+
+                                @if (!message.IsRead)
+                                {
+
+                                    <a asp-action="ReadMessage"
+                                       asp-route-id="@message.Id"
+                                       class="read-btn">
+
+
+                                        <i class="fa-solid fa-check"></i>
+
+                                        خواندم
+
+
+                                    </a>
+
+
+                                }
+
+
+
+
+                                <a asp-action="DeleteMessage"
+                                   asp-route-id="@message.Id"
+                                   onclick="return confirm('حذف شود؟')"
+                                   class="delete-btn">
+
+
+                                    <i class="fa-solid fa-trash"></i>
+
+                                    حذف
+
+
+                                </a>
+
+
+
+                            </div>
+
+
+                        </td>
+
+
+
+                    </tr>
+
+
+                }
+
+
+
+            </tbody>
+
+
+        </table>
+
+
+    </div>
+
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- Message Modal -->
+
+
+<div id="messageModal"
+     class="message-modal">
+
+
+    <div class="modal-content">
+
+
+        <span class="close-modal">
+            ×
+        </span>
+
+
+
+        <h3 id="modalTitle"></h3>
+
+
+
+        <p id="modalText"></p>
+
+
+
+    </div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<script>
+
+
+    const buttons =
+    document.querySelectorAll(".show-message");
+
+
+    const modal =
+    document.getElementById("messageModal");
+
+
+    const title =
+    document.getElementById("modalTitle");
+
+
+    const text =
+    document.getElementById("modalText");
+
+
+
+    buttons.forEach(btn=>{
+
+
+    btn.onclick=function(){
+
+
+    title.innerText =
+    this.dataset.title;
+
+
+    text.innerText =
+    this.dataset.message;
+
+
+    modal.style.display="flex";
+
+
+    }
+
+
+    });
+
+
+
+
+
+    document.querySelector(".close-modal")
+    .onclick=function(){
+
+    modal.style.display="none";
+
+    }
+
+
+
+    window.onclick=function(e){
+
+    if(e.target==modal)
+
+    modal.style.display="none";
+
+    }
+
+
+
+</script>

@@ -1,0 +1,170 @@
+﻿@model StudentMarket.Models.Conversation
+@using System.Security.Claims
+
+@{
+    int currentUser =
+        int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
+
+    var otherUser =
+        Model.SellerId == currentUser
+            ? Model.Buyer
+            : Model.Seller;
+}
+
+<div class="conversation-header">
+
+    <div class="conversation-user">
+
+        <div class="avatar-wrapper">
+
+            <img src="@(otherUser?.ProfileImage ?? "/images/default-user.jpg")"
+                 class="conversation-avatar" />
+
+            @{
+                bool online =
+                    otherUser != null &&
+                    (DateTime.Now - otherUser.LastSeen).TotalSeconds < 10;
+            }
+
+            @if (online)
+            {
+                <span class="online-dot"></span>
+            }
+
+        </div>
+
+        <div class="conversation-user-info">
+
+            <h5>@otherUser?.FullName</h5>
+
+            @if (online)
+            {
+                <div class="user-status online">
+
+                    آنلاین
+
+                </div>
+            }
+            else
+            {
+                <div class="user-status offline">
+
+                    آخرین بازدید
+                    @otherUser?.LastSeen.ToString("HH:mm")
+
+                </div>
+            }
+
+            <div class="conversation-ad">
+
+                @if (Model.Advertisement != null)
+                {
+                    <span>
+
+                        درباره آگهی
+
+                        <strong>
+
+                            @Model.Advertisement.Title
+
+                        </strong>
+
+                    </span>
+                }
+                else
+                {
+                    <span class="text-danger">
+
+                        این آگهی حذف شده است.
+
+                    </span>
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="conversation-body" id="messagesContainer">
+
+    @foreach (var item in Model.Messages.OrderBy(x => x.CreatedAt))
+    {
+        if (item.SenderId == currentUser)
+        {
+            <div class="message-row sent">
+
+                <div class="message-bubble sent-bubble">
+
+                    <div>@item.Text</div>
+
+                    <small>
+
+                        @item.CreatedAt.ToString("HH:mm")
+
+                        @if (item.SenderId == currentUser)
+                        {
+                            if (item.IsRead)
+                            {
+                                <i class="fa-solid fa-check-double text-primary"></i>
+                            }
+                            else
+                            {
+                                <i class="fa-solid fa-check"></i>
+                            }
+                        }
+
+                    </small>
+
+                </div>
+
+            </div>
+        }
+        else
+        {
+            <div class="message-row received">
+
+                <div class="message-bubble received-bubble">
+
+                    <div>@item.Text</div>
+
+                    <small>
+                        @item.CreatedAt.ToString("HH:mm")
+                    </small>
+
+                </div>
+
+            </div>
+        }
+    }
+
+</div>
+
+
+<div class="conversation-footer">
+
+    <form asp-controller="Chats"
+          asp-action="SendMessage"
+          method="post">
+
+        <input type="hidden"
+               name="conversationId"
+               value="@Model.Id" />
+
+        <textarea name="text"
+                  class="message-input"
+                  rows="2"
+                  placeholder="پیام خود را بنویسید..."></textarea>
+
+        <button type="submit"
+                class="send-btn">
+
+            <i class="fa-solid fa-paper-plane"></i>
+
+        </button>
+
+    </form>
+
+</div>

@@ -1,0 +1,395 @@
+﻿@model StudentMarket.Models.ViewModels.EditProfileViewModel
+
+@{
+    ViewData["Title"] = "ویرایش پروفایل";
+}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-xl-9 col-lg-10">
+
+            <div class="register-card shadow-lg">
+
+                <div class="register-header text-center">
+
+                    <h2>
+                        ویرایش پروفایل
+                    </h2>
+
+                    <p class="text-muted mb-0">
+                        اطلاعات حساب کاربری خود را به‌روزرسانی کنید
+                    </p>
+
+                </div>
+
+
+                <div class="register-body">
+
+                    <form asp-action="EditProfile"
+                          method="post"
+                          enctype="multipart/form-data">
+
+                        @Html.AntiForgeryToken()
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="alert alert-danger"></div>
+
+
+                        <input asp-for="Id"
+                               type="hidden" />
+
+                        <input asp-for="ProfileImage"
+                               type="hidden" />
+
+
+                        <!-- تصویر -->
+
+                        <div class="text-center mb-5">
+
+                            <img id="previewImage"
+                                 src="@(string.IsNullOrWhiteSpace(Model.ProfileImage)
+                                                                      ? "/images/default-user.png"
+                                                                      : Model.ProfileImage)"
+                                 class="register-avatar"
+                                 alt="@Model.FirstName @Model.LastName" />
+
+
+                            <div>
+
+                                <label asp-for="NewProfileImage"
+                                       class="btn btn-outline-success mt-3 px-4">
+
+                                    <i class="fa-solid fa-camera"></i>
+
+                                    تغییر تصویر
+
+                                </label>
+
+                                <input asp-for="NewProfileImage"
+                                       type="file"
+                                       class="form-control d-none"
+                                       accept="image/*"
+                                       onchange="previewFile(event)" />
+
+                            </div>
+
+
+                            <span asp-validation-for="NewProfileImage"
+                                  class="text-danger small">
+                            </span>
+
+                        </div>
+
+
+
+                        <div class="row g-4">
+
+
+                            <!-- نام -->
+
+                            <div class="col-md-6">
+
+                                <label asp-for="FirstName"
+                                       class="form-label">
+
+                                    نام
+
+                                </label>
+
+                                <input asp-for="FirstName"
+                                       class="form-control modern-input" />
+
+                                <span asp-validation-for="FirstName"
+                                      class="text-danger small">
+                                </span>
+
+                            </div>
+
+
+
+                            <!-- نام خانوادگی -->
+
+                            <div class="col-md-6">
+
+                                <label asp-for="LastName"
+                                       class="form-label">
+
+                                    نام خانوادگی
+
+                                </label>
+
+                                <input asp-for="LastName"
+                                       class="form-control modern-input" />
+
+                                <span asp-validation-for="LastName"
+                                      class="text-danger small">
+                                </span>
+
+                            </div>
+
+
+
+                            <!-- ایمیل -->
+
+                            <div class="col-md-12">
+
+                                <label asp-for="Email"
+                                       class="form-label">
+
+                                    ایمیل
+
+                                </label>
+
+                                <input asp-for="Email"
+                                       type="email"
+                                       class="form-control modern-input" />
+
+                                <span asp-validation-for="Email"
+                                      class="text-danger small">
+                                </span>
+
+                            </div>
+
+
+
+                            <!-- موبایل -->
+
+                            <div class="col-md-12">
+
+                                <label asp-for="PhoneNumber"
+                                       class="form-label">
+
+                                    شماره موبایل
+
+                                </label>
+
+                                <input asp-for="PhoneNumber"
+                                       class="form-control modern-input" />
+
+                                <span asp-validation-for="PhoneNumber"
+                                      class="text-danger small">
+                                </span>
+
+                            </div>
+
+
+
+                            <!-- مقطع -->
+
+                            <div class="col-md-6">
+
+                                <label asp-for="Degree"
+                                       class="form-label">
+
+                                    مقطع
+
+                                </label>
+
+                                <select asp-for="Degree"
+                                        class="form-select">
+
+                                    <option value="">
+                                        انتخاب مقطع
+                                    </option>
+
+                                    <option value="کاردانی">
+                                        کاردانی
+                                    </option>
+
+                                    <option value="کارشناسی">
+                                        کارشناسی
+                                    </option>
+
+                                    <option value="کارشناسی ارشد">
+                                        کارشناسی ارشد
+                                    </option>
+
+                                    <option value="دکتری">
+                                        دکتری
+                                    </option>
+
+                                </select>
+
+                                <span asp-validation-for="Degree"
+                                      class="text-danger small">
+                                </span>
+
+                            </div>
+
+
+
+                            <!-- ترم -->
+
+                            <div class="col-md-6">
+
+                                <label asp-for="Semester"
+                                       class="form-label">
+
+                                    ترم
+
+                                </label>
+
+                                <select asp-for="Semester"
+                                        class="form-select">
+
+                                    <option value="">
+                                        انتخاب ترم
+                                    </option>
+
+                                    @for (int i = 1; i <= 8; i++)
+                                    {
+                                        <option value="@i">
+                                            @i
+                                        </option>
+                                    }
+
+                                </select>
+
+                                <span asp-validation-for="Semester"
+                                      class="text-danger small">
+                                </span>
+
+                            </div>
+
+
+
+                            <!-- دانشگاه -->
+
+                            <div class="col-md-6">
+
+                                <label asp-for="UniversityId"
+                                       class="form-label">
+
+                                    دانشگاه
+
+                                </label>
+
+                                <select asp-for="UniversityId"
+                                        asp-items="ViewBag.Universities"
+                                        class="form-select">
+
+                                    <option value="">
+                                        انتخاب دانشگاه
+                                    </option>
+
+                                </select>
+
+                                <span asp-validation-for="UniversityId"
+                                      class="text-danger small">
+                                </span>
+
+                            </div>
+
+
+
+                            <!-- شماره دانشجویی -->
+
+                            <div class="col-md-6">
+
+                                <label asp-for="StudentNumber"
+                                       class="form-label">
+
+                                    شماره دانشجویی
+
+                                </label>
+
+                                <input asp-for="StudentNumber"
+                                       class="form-control modern-input" />
+
+                                <span asp-validation-for="StudentNumber"
+                                      class="text-danger small">
+                                </span>
+
+                            </div>
+
+
+
+                            <!-- رشته -->
+
+                            <div class="col-md-12">
+
+                                <label asp-for="FieldOfStudy"
+                                       class="form-label">
+
+                                    رشته تحصیلی
+
+                                </label>
+
+                                <input asp-for="FieldOfStudy"
+                                       class="form-control modern-input" />
+
+                                <span asp-validation-for="FieldOfStudy"
+                                      class="text-danger small">
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- دکمه -->
+
+                        <div class="d-flex gap-3 mt-5">
+
+                            <button type="submit"
+                                    class="btn register-btn flex-grow-1">
+
+                                <i class="fa-solid fa-floppy-disk"></i>
+
+                                ذخیره تغییرات
+
+                            </button>
+
+
+                            <a asp-action="Index"
+                               class="btn btn-outline-secondary">
+
+                                انصراف
+
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+
+        function previewFile(event) {
+
+            const input = event.target;
+
+            if (!input.files || !input.files[0])
+                return;
+
+            const reader = new FileReader();
+
+            reader.onload = function () {
+
+                document.getElementById("previewImage").src =
+                    reader.result;
+
+            };
+
+            reader.readAsDataURL(input.files[0]);
+        }
+
+    </script>
+}

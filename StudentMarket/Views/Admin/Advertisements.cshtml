@@ -1,0 +1,435 @@
+﻿@model IEnumerable<StudentMarket.Models.Advertisement>
+
+@{
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
+}
+
+
+<section class="admin-page">
+
+
+    <!-- Header -->
+
+    <div class="page-header">
+
+        <div>
+
+            <h1>
+                مدیریت آگهی ها
+            </h1>
+
+            <p>
+                مشاهده و نظارت بر آگهی های ثبت شده دانشجویان
+            </p>
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- Search -->
+
+    <div class="search-box">
+
+
+        <form method="get"
+              asp-action="Advertisements">
+
+
+            <div class="search-wrapper">
+
+
+                <i class="fa-solid fa-search"></i>
+
+
+                <input type="text"
+                       name="search"
+                       value="@ViewBag.Search"
+                       placeholder="جستجو بر اساس عنوان، توضیحات یا نام دانشجو..." />
+
+
+                <button type="submit">
+
+                    جستجو
+
+                </button>
+
+
+            </div>
+
+
+        </form>
+
+
+    </div>
+
+
+
+
+
+
+
+
+    <!-- Advertisement Cards -->
+
+
+    <div class="advertisement-grid">
+
+
+        @if (Model.Any())
+        {
+
+
+            foreach (var item in Model)
+            {
+
+
+                <div class="advertisement-card">
+
+
+
+                    <!-- Image -->
+
+
+                    <div class="advertisement-image">
+
+
+                        @if (item.Images != null &&
+                            item.Images.Any())
+                        {
+
+                            <img src="@item.Images.First().ImagePath"
+                                 alt="@item.Title" />
+
+                        }
+
+                        else
+                        {
+
+                            <div class="no-image">
+
+                                <i class="fa-solid fa-image"></i>
+
+                                بدون تصویر
+
+                            </div>
+
+                        }
+
+
+                    </div>
+
+
+
+
+
+
+
+                    <!-- Content -->
+
+
+                    <div class="advertisement-content">
+
+
+                        <div class="advertisement-title">
+
+
+                            <h3>
+
+                                @item.Title
+
+                            </h3>
+
+
+
+                            <span>
+
+                                @item.Category?.Name
+
+                            </span>
+
+
+                        </div>
+
+
+
+
+
+
+                        <div class="info-row">
+
+                            <i class="fa-solid fa-user"></i>
+
+                            <span>
+
+                                @item.User?.FullName
+
+                            </span>
+
+                        </div>
+
+
+
+
+
+                        <div class="info-row">
+
+
+                            <i class="fa-solid fa-building-columns"></i>
+
+
+                            <span>
+
+                                @item.User?.University?.Name
+
+                            </span>
+
+
+                        </div>
+
+
+
+
+
+
+
+
+                        <div class="info-row">
+
+
+                            <i class="fa-solid fa-money-bill"></i>
+
+
+                            <strong>
+
+                                @item.Price.ToString("N0")
+
+                                تومان
+
+                            </strong>
+
+
+                        </div>
+
+
+
+
+
+
+
+
+
+                        <div class="description">
+
+
+                            @item.Description
+
+
+                        </div>
+
+
+
+
+
+
+
+
+
+                        <!-- Extra Information -->
+
+
+                        <div class="extra-info">
+
+
+
+                            @if (!string.IsNullOrEmpty(item.ProductCategory))
+                            {
+
+                                <span>
+
+                                    کالا:
+                                    @item.ProductCategory
+
+                                </span>
+
+                            }
+
+
+
+
+                            @if (!string.IsNullOrEmpty(item.ServiceCategory))
+                            {
+
+                                <span>
+
+                                    خدمت:
+                                    @item.ServiceCategory
+
+                                </span>
+
+                            }
+
+
+
+
+                            @if (!string.IsNullOrEmpty(item.FieldOfStudy))
+                            {
+
+                                <span>
+
+                                    رشته:
+                                    @item.FieldOfStudy
+
+                                </span>
+
+                            }
+
+
+
+                            @if (!string.IsNullOrEmpty(item.CourseName))
+                            {
+
+                                <span>
+
+                                    درس:
+                                    @item.CourseName
+
+                                </span>
+
+                            }
+
+
+
+                        </div>
+
+
+
+
+
+
+
+
+
+                        <div class="advertisement-footer">
+
+
+                            <small>
+
+                                ثبت:
+                                @item.CreatedAt.ToString("yyyy/MM/dd")
+
+                            </small>
+
+
+
+                            <a asp-action="DeleteAdvertisement"
+                               asp-route-id="@item.Id"
+                               class="delete-btn"
+                               onclick="return confirm('آیا از حذف این آگهی مطمئن هستید؟')">
+
+
+                                <i class="fa-solid fa-trash"></i>
+
+                                حذف
+
+
+                            </a>
+
+
+                        </div>
+
+
+
+
+                    </div>
+
+
+
+                </div>
+
+
+
+            }
+
+
+        }
+
+        else
+        {
+
+            <div class="empty-box">
+
+
+                <i class="fa-solid fa-box-open"></i>
+
+
+                <h3>
+                    آگهی وجود ندارد
+                </h3>
+
+
+            </div>
+
+
+        }
+
+
+
+    </div>
+
+
+
+
+
+
+
+
+    <!-- Pagination -->
+    @if (ViewBag.TotalPages > 1)
+    {
+
+
+        <nav class="pagination-area">
+
+
+            <ul>
+
+
+                @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                {
+
+
+                    <li class="@(i == ViewBag.CurrentPage ? "active" : "")">
+
+
+                        <a asp-action="Advertisements"
+                           asp-route-page="@i"
+                           asp-route-search="@ViewBag.Search">
+
+
+                            @i
+
+
+                        </a>
+
+
+                    </li>
+
+
+                }
+
+
+            </ul>
+
+
+        </nav>
+
+
+    }
+
+
+
+</section>

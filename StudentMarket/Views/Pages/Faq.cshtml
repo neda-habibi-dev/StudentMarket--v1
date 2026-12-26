@@ -1,0 +1,249 @@
+﻿@{
+    ViewData["Title"] = "پرسش‌های متداول";
+}
+
+
+<section class="page-header">
+
+    <div class="container">
+
+        <div class="page-header-content">
+
+            <i class="fa-solid fa-circle-question"></i>
+
+            <h1>
+                پرسش‌های متداول
+            </h1>
+
+            <p>
+                پاسخ سوالات رایج درباره استفاده از دانشجو مارکت
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<section class="faq-section">
+
+    <div class="container">
+
+        <div class="faq-wrapper">
+
+
+            <div class="faq-item">
+
+                <button class="faq-title">
+
+                    <span>
+                        دانشجو مارکت چیست؟
+                    </span>
+
+                    <i class="fa-solid fa-chevron-down"></i>
+
+                </button>
+
+
+                <div class="faq-content">
+
+                    <p>
+
+                        دانشجو مارکت یک بازار آنلاین دانشجویی است که
+                        امکان خرید، فروش کالا، کتاب، جزوه و ارائه خدمات
+                        مختلف بین دانشجویان را فراهم می‌کند.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+
+            <div class="faq-item">
+
+                <button class="faq-title">
+
+                    <span>
+                        چگونه می‌توانم آگهی ثبت کنم؟
+                    </span>
+
+                    <i class="fa-solid fa-chevron-down"></i>
+
+                </button>
+
+
+                <div class="faq-content">
+
+                    <p>
+
+                        ابتدا وارد حساب کاربری خود شوید، سپس از بخش
+                        ثبت آگهی نوع آگهی را انتخاب کرده و اطلاعات محصول
+                        یا خدمات خود را وارد کنید.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+
+            <div class="faq-item">
+
+                <button class="faq-title">
+
+                    <span>
+                        آیا ثبت آگهی هزینه دارد؟
+                    </span>
+
+                    <i class="fa-solid fa-chevron-down"></i>
+
+                </button>
+
+
+                <div class="faq-content">
+
+                    <p>
+
+                        ثبت آگهی در دانشجو مارکت طبق قوانین سایت انجام
+                        می‌شود و در صورت وجود خدمات ویژه، هزینه آن قبل
+                        از ثبت نهایی نمایش داده خواهد شد.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+
+            <div class="faq-item">
+
+                <button class="faq-title">
+
+                    <span>
+                        چگونه با فروشنده یا ارائه دهنده خدمات ارتباط بگیرم؟
+                    </span>
+
+                    <i class="fa-solid fa-chevron-down"></i>
+
+                </button>
+
+
+                <div class="faq-content">
+
+                    <p>
+
+                        در صفحه هر آگهی اطلاعات تماس یا روش ارتباطی
+                        تعریف شده توسط صاحب آگهی نمایش داده می‌شود.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+
+            <div class="faq-item">
+
+                <button class="faq-title">
+
+                    <span>
+                        آیا امکان گزارش آگهی نامناسب وجود دارد؟
+                    </span>
+
+                    <i class="fa-solid fa-chevron-down"></i>
+
+                </button>
+
+
+                <div class="faq-content">
+
+                    <p>
+
+                        بله. کاربران می‌توانند آگهی‌های نامناسب را
+                        گزارش کنند تا توسط تیم پشتیبانی بررسی شوند.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+        </div>
+
+
+        <div class="faq-contact-box">
+
+
+            <div>
+
+                <i class="fa-solid fa-headset"></i>
+
+            </div>
+
+
+            <div>
+
+                <h3>
+                    سوال دیگری دارید؟
+                </h3>
+
+                <p>
+                    اگر پاسخ سوال خود را پیدا نکردید، از طریق صفحه ارتباط با ما در تماس باشید.
+                </p>
+
+            </div>
+
+
+            <a asp-controller="Pages"
+               asp-action="Contact">
+
+                ارتباط با ما
+
+            </a>
+
+
+        </div>
+
+
+
+    </div>
+
+</section>
+
+
+
+
+<script>
+
+    document.querySelectorAll(".faq-title")
+        .forEach(button => {
+
+            button.addEventListener("click", () => {
+
+
+                const item =
+                    button.parentElement;
+
+
+                item.classList.toggle("active");
+
+
+            });
+
+        });
+
+
+</script>

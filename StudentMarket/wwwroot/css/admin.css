@@ -1,0 +1,416 @@
+﻿
+/* ===============================
+   Student Market Admin Panel
+   Main Layout CSS
+================================ */
+
+
+/* ---------- Reset ---------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Tahoma, Arial, sans-serif;
+}
+
+
+body {
+    direction: rtl;
+    background: #172235;
+    color: #F5F2EB;
+    min-height: 100vh;
+}
+
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+
+/* ===============================
+   Main Layout
+================================ */
+
+
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+    background: #172235;
+}
+
+
+
+
+/* ===============================
+   Sidebar
+================================ */
+
+
+.admin-sidebar {
+    width: 270px;
+    background: #0f1725;
+    border-left: 1px solid rgba(185,154,103,.25);
+    display: flex;
+    flex-direction: column;
+    padding: 25px 18px;
+    position: fixed;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 100;
+}
+
+
+
+
+/* Logo */
+
+
+.admin-logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+
+
+.logo-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 16px;
+    background: #B99A67;
+    color: #172235;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+}
+
+
+
+.admin-logo h3 {
+    font-size: 18px;
+    color: #F5F2EB;
+}
+
+
+
+.admin-logo span {
+    color: #B99A67;
+    font-size: 13px;
+}
+
+
+
+
+
+/* ===============================
+   Menu
+================================ */
+
+
+.sidebar-menu {
+    margin-top: 35px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+
+
+    .sidebar-menu a {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 14px 18px;
+        border-radius: 14px;
+        color: #d8d8d8;
+        transition: .3s;
+        font-size: 15px;
+    }
+
+
+
+        .sidebar-menu a i {
+            width: 22px;
+            text-align: center;
+            font-size: 17px;
+        }
+
+
+
+
+        .sidebar-menu a:hover {
+            background: #31473F;
+            color: #F5F2EB;
+            transform: translateX(-5px);
+        }
+
+
+
+
+
+        .sidebar-menu a.active {
+            background: #B99A67;
+            color: #172235;
+            font-weight: bold;
+        }
+
+
+
+
+
+
+/* Footer Sidebar */
+
+
+.sidebar-footer {
+    margin-top: auto;
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,.08);
+    color: #aaa;
+    font-size: 13px;
+}
+
+
+
+
+
+/* ===============================
+   Main Area
+================================ */
+
+
+.admin-main {
+    width: calc(100% - 270px);
+    margin-right: 270px;
+    min-height: 100vh;
+}
+
+
+
+
+
+
+/* ===============================
+   Header
+================================ */
+
+
+
+.admin-header {
+    height: 90px;
+    background: #172235;
+    border-bottom: 1px solid rgba(185,154,103,.25);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+}
+
+
+
+
+
+    .admin-header h2 {
+        font-size: 25px;
+        color: #F5F2EB;
+    }
+
+
+
+    .admin-header p {
+        margin-top: 8px;
+        color: #bcbcbc;
+        font-size: 14px;
+    }
+
+
+
+
+
+
+
+/* ===============================
+   Profile
+================================ */
+
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #1e2c42;
+    padding: 10px 18px;
+    border-radius: 15px;
+}
+
+
+
+
+.profile-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #B99A67;
+    color: #172235;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+
+.admin-profile strong {
+    display: block;
+    color: #F5F2EB;
+    font-size: 14px;
+}
+
+
+
+.admin-profile small {
+    color: #B99A67;
+}
+
+
+
+
+
+
+
+/* ===============================
+   Body
+================================ */
+
+
+.admin-body {
+    padding: 35px;
+    background: linear-gradient( 135deg, #172235, #1c293d );
+    min-height: calc(100vh - 90px);
+}
+
+
+
+
+
+
+/* ===============================
+   Success Message
+================================ */
+
+
+.admin-success {
+    background: #31473F;
+    color: #F5F2EB;
+    padding: 15px 20px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    border-right: 5px solid #B99A67;
+}
+
+
+
+
+
+
+
+
+/* ===============================
+   Scrollbar
+================================ */
+
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+
+::-webkit-scrollbar-track {
+    background: #172235;
+}
+
+
+
+::-webkit-scrollbar-thumb {
+    background: #B99A67;
+    border-radius: 20px;
+}
+
+
+
+
+
+
+
+
+/* ===============================
+   Responsive
+================================ */
+
+
+
+@media(max-width:992px) {
+
+
+    .admin-sidebar {
+        width: 220px;
+    }
+
+
+    .admin-main {
+        width: calc(100% - 220px);
+        margin-right: 220px;
+    }
+}
+
+
+
+
+
+
+
+@media(max-width:768px) {
+
+
+    .admin-sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+
+
+    .admin-layout {
+        display: block;
+    }
+
+
+
+    .admin-main {
+        width: 100%;
+        margin-right: 0;
+    }
+
+
+
+    .admin-header {
+        height: auto;
+        padding: 20px;
+        flex-direction: column;
+        gap: 20px;
+        align-items: flex-start;
+    }
+
+
+
+    .admin-body {
+        padding: 20px;
+    }
+}

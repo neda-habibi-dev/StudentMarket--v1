@@ -1,0 +1,101 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using StudentMarket.Data;
+
+namespace StudentMarket.Controllers
+{
+    public class ServicesController : Controller
+    {
+        private readonly ApplicationDbContext _context;
+
+        public ServicesController(ApplicationDbContext context)
+        {
+            _context = context;
+        }
+
+        public IActionResult Index(
+            string? search,
+            int? universityId,
+            string? serviceCategory,
+            decimal? minPrice,
+            decimal? maxPrice,
+            int page = 1)
+        {
+            int pageSize = 3;
+
+            var query = _context.Advertisements
+                .Include(a => a.Category)
+                .Include(a => a.User)
+                .Include(a => a.Images)
+                .Where(a => a.CategoryId == 5)
+                .AsQueryable();
+
+            // جستجو
+            if (!string.IsNullOrWhiteSpace(search))
+            {
+                query = query.Where(a =>
+                    a.Title.Contains(search) ||
+                    a.Description.Contains(search));
+            }
+
+            // دانشگاه
+            if (universityId.HasValue)
+            {
+                query = query.Where(a =>
+                    a.User != null &&
+                    a.User.UniversityId == universityId.Value);
+            }
+
+            // دسته خدمت
+            if (!string.IsNullOrWhiteSpace(serviceCategory))
+            {
+                serviceCategory = serviceCategory.Trim();
+
+                query = query.Where(a =>
+                    a.ServiceCategory != null &&
+                    a.ServiceCategory.Trim() == serviceCategory);
+            }
+
+            // قیمت
+            if (minPrice.HasValue)
+                query = query.Where(a => a.Price >= minPrice.Value);
+
+            if (maxPrice.HasValue)
+                query = query.Where(a => a.Price <= maxPrice.Value);
+
+            // مرتب سازی
+            query = query.OrderByDescending(a => a.CreatedAt);
+
+            int totalItems = query.Count();
+            int totalPages = (int)Math.Ceiling(totalItems / (double)pageSize);
+
+            var result = query
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToList();
+
+            ViewBag.CurrentPage = page;
+            ViewBag.TotalPages = totalPages;
+
+            ViewBag.Universities = _context.Universities
+                .OrderBy(x => x.Name)
+                .ToList();
+
+            ViewBag.ServiceCategories = _context.Advertisements
+                .Where(a => a.CategoryId == 5 &&
+                            !string.IsNullOrEmpty(a.ServiceCategory))
+                .Select(a => a.ServiceCategory)
+                .Distinct()
+                .OrderBy(x => x)
+                .ToList();
+
+            ViewBag.Search = search;
+            ViewBag.UniversityId = universityId;
+            ViewBag.ServiceCategory = serviceCategory;
+            ViewBag.MinPrice = minPrice;
+            ViewBag.MaxPrice = maxPrice;
+
+            return View(result);
+        }
+    }
+}

@@ -1,0 +1,608 @@
+﻿@model IEnumerable<StudentMarket.Models.University>
+
+@{
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
+
+    ViewData["Title"] = "مدیریت دانشگاه ها";
+
+
+    var requests =
+        ViewBag.UniversityRequests
+        as List<StudentMarket.Models.UniversityRequest>
+        ?? new List<StudentMarket.Models.UniversityRequest>();
+
+}
+
+
+
+<div class="admin-universities">
+
+
+
+    <!-- HEADER -->
+
+    <div class="page-header">
+
+
+        <div>
+
+            <h1>
+                مدیریت دانشگاه ها
+            </h1>
+
+
+            <p>
+                مدیریت دانشگاه های همکار و درخواست های همکاری
+            </p>
+
+
+        </div>
+
+
+
+        <div class="header-count">
+
+            <i class="fa-solid fa-building-columns"></i>
+
+            @ViewBag.UniversityCount دانشگاه
+
+        </div>
+
+
+    </div>
+
+
+
+
+
+
+
+
+
+    <!-- STATS -->
+
+    <div class="university-stats">
+
+
+        <div class="stat-card">
+
+            <i class="fa-solid fa-building"></i>
+
+            <div>
+
+                <span>
+                    کل دانشگاه ها
+                </span>
+
+
+                <strong>
+                    @ViewBag.UniversityCount
+                </strong>
+
+
+            </div>
+
+        </div>
+
+
+
+
+
+        <div class="stat-card green">
+
+            <i class="fa-solid fa-circle-check"></i>
+
+            <div>
+
+                <span>
+                    فعال
+                </span>
+
+
+                <strong>
+                    @ViewBag.ActiveCount
+                </strong>
+
+
+            </div>
+
+        </div>
+
+
+
+
+
+        <div class="stat-card gold">
+
+            <i class="fa-solid fa-envelope"></i>
+
+
+            <div>
+
+                <span>
+                    درخواست جدید
+                </span>
+
+
+                <strong>
+                    @requests.Count(x => !x.IsApproved)
+                </strong>
+
+
+            </div>
+
+
+        </div>
+
+
+
+    </div>
+
+
+
+
+
+
+
+
+
+    <!-- UNIVERSITY LIST -->
+
+
+    <div class="admin-section">
+
+
+        <div class="section-header">
+
+            <h2>
+                دانشگاه های ثبت شده
+            </h2>
+
+
+        </div>
+
+
+
+
+
+        <div class="university-grid">
+
+
+            @foreach (var item in Model)
+            {
+
+
+                <div class="uni-card">
+
+
+                    <div class="uni-logo">
+
+
+                        <img src="@(string.IsNullOrEmpty(item.Logo)
+                             ? "/images/universities/default.png"
+                             : item.Logo)" />
+
+
+                    </div>
+
+
+
+                    <h3>
+                        @item.Name
+                    </h3>
+
+
+
+                    <p>
+
+                        <i class="fa-solid fa-location-dot"></i>
+
+                        @(item.City ?? "نامشخص")
+
+                    </p>
+
+
+
+
+                    <span class="badge @(item.IsActive ? "active" : "disable")">
+
+                        @(item.IsActive ? "فعال" : "غیرفعال")
+
+                    </span>
+
+
+
+
+                    <div class="actions">
+
+
+                        <a asp-action="ToggleUniversity"
+                           asp-route-id="@item.Id"
+                           class="btn-status">
+
+                            تغییر وضعیت
+
+                        </a>
+
+
+
+                        <a asp-action="DeleteUniversity"
+                           asp-route-id="@item.Id"
+                           onclick="return confirm('حذف شود؟')"
+                           class="btn-delete">
+
+                            حذف
+
+                        </a>
+
+
+                    </div>
+
+
+
+                </div>
+
+
+
+            }
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- REQUESTS -->
+
+
+
+    <div class="admin-section">
+
+
+        <div class="section-header">
+
+
+            <h2>
+                درخواست های همکاری
+            </h2>
+
+
+        </div>
+
+
+
+
+
+        @if (requests.Any())
+        {
+
+
+            <div class="requests">
+
+
+                @foreach (var r in requests)
+                {
+
+
+                    <div class="request-card">
+
+
+                        <div>
+
+                            <h3>
+
+                                @r.UniversityName
+
+                            </h3>
+
+
+                            <p>
+
+                                نماینده:
+                                @r.RepresentativeName
+
+                            </p>
+
+
+                            <p>
+
+                                <i class="fa-solid fa-phone"></i>
+
+                                @r.Phone
+
+                            </p>
+
+
+                            <p>
+
+                                @r.Email
+
+                            </p>
+
+
+                        </div>
+
+
+
+                        <div class="request-actions">
+
+
+                            @if (!r.IsApproved)
+                            {
+
+
+                                <button class="btn-add"
+                                        onclick="openUniversityModal(
+                                    '@r.Id',
+                                    '@r.UniversityName',
+                                    '@r.RepresentativeName',
+                                    '@r.Phone',
+                                    '@r.Email',
+                                    '@r.Description')">
+
+
+                                    <i class="fa-solid fa-plus"></i>
+
+                                    افزودن دانشگاه
+
+
+                                </button>
+
+
+                            }
+
+
+
+                            <a asp-action="DeleteUniversityRequest"
+                               asp-route-id="@r.Id"
+                               class="btn-delete">
+
+                                حذف
+
+                            </a>
+
+
+
+                        </div>
+
+
+
+                    </div>
+
+
+                }
+
+
+
+            </div>
+
+
+        }
+        else
+        {
+
+
+            <div class="empty">
+
+                درخواست جدیدی وجود ندارد
+
+            </div>
+
+
+        }
+
+
+
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- MODAL -->
+
+
+    <div id="universityModal"
+         class="modal">
+
+
+
+        <div class="modal-box">
+
+
+            <span onclick="closeUniversityModal()"
+                  class="close">
+
+                ×
+            </span>
+
+
+
+            <h2>
+                افزودن دانشگاه
+            </h2>
+
+
+
+
+
+            <form asp-action="CreateUniversityFromRequest"
+                  method="post">
+
+
+
+                <input type="hidden"
+                       id="requestId"
+                       name="requestId" />
+
+
+
+
+
+                <input type="text"
+                       id="uniName"
+                       name="Name"
+                       placeholder="نام دانشگاه"
+                       required />
+
+
+
+
+
+                <input type="text"
+                       id="representative"
+                       name="Description"
+                       placeholder="توضیحات درخواست" />
+
+
+
+
+
+                <input type="text"
+                       name="City"
+                       placeholder="شهر" />
+
+
+
+
+
+                <input type="text"
+                       name="Province"
+                       placeholder="استان" />
+
+
+
+
+
+                <input type="text"
+                       name="Logo"
+                       placeholder="آدرس لوگو" />
+
+
+
+
+
+                <input type="text"
+                       name="Website"
+                       placeholder="سایت دانشگاه" />
+
+
+
+
+
+                <input type="number"
+                       name="DisplayOrder"
+                       placeholder="ترتیب نمایش" />
+
+
+
+
+
+
+                <button type="submit">
+
+
+                    <i class="fa-solid fa-save"></i>
+
+
+                    ثبت دانشگاه
+
+
+                </button>
+
+
+
+            </form>
+
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+<script>
+
+
+    function openUniversityModal(
+    id,
+    name,
+    rep,
+    phone,
+    email,
+    desc)
+    {
+
+
+    document.getElementById("universityModal")
+    .style.display="flex";
+
+
+    document.getElementById("requestId")
+    .value=id;
+
+
+    document.getElementById("uniName")
+    .value=name;
+
+
+    document.getElementById("representative")
+    .value=
+    "نماینده: "+rep+
+    " | "+phone+
+    " | "+email+
+    "\n"+
+    desc;
+
+
+
+    }
+
+
+
+    function closeUniversityModal()
+    {
+
+    document.getElementById("universityModal")
+    .style.display="none";
+
+    }
+
+
+
+</script>

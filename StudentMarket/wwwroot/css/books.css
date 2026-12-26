@@ -1,0 +1,641 @@
+﻿/* =========================================================
+   STUDENT BOOKS PAGE
+   NAVY + GOLD THEME
+   کاملاً اختصاصی برای صفحه جزوه و کتاب
+========================================================= */
+
+.student-books-page {
+    direction: rtl;
+    width: 100%;
+    background: #f7f8fb;
+    color: #162a49;
+}
+
+
+    /* =========================================================
+   HERO
+========================================================= */
+
+    .student-books-page .student-books-hero {
+        min-height: 450px;
+        display: flex;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+        background-image: url('/images/books-banner.jpg');
+        background-size: cover;
+        background-position: center;
+        border-radius: 0 0 45px 45px;
+    }
+
+
+        /* حذف Overlay */
+
+        .student-books-page .student-books-hero::after {
+            display: none !important;
+            content: none !important;
+        }
+
+
+    /* محتوای Hero */
+
+    .student-books-page .student-books-hero-content {
+        position: absolute;
+        left: 8%;
+        right: auto;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 2;
+        text-align: left;
+        width: 45%;
+    }
+
+
+    /* Badge */
+
+    .student-books-page .student-books-hero-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        background: #ffffff;
+        color: #b28a35;
+        border: 1px solid #dfc985;
+        border-radius: 30px;
+        padding: 10px 22px;
+        font-size: 15px;
+        font-weight: 800;
+        box-shadow: 0 8px 25px rgba(0,0,0,.08);
+    }
+
+
+        /* Icon Badge */
+
+        .student-books-page .student-books-hero-badge i {
+            color: #b28a35;
+        }
+
+
+    /* عنوان Hero */
+
+    .student-books-page .student-books-hero-content h1 {
+        margin-top: 25px;
+        margin-bottom: 12px;
+        color: #ffffff;
+        font-size: 44px;
+        font-weight: 900;
+        line-height: 1.4;
+    }
+
+
+    /* توضیح Hero */
+
+    .student-books-page .student-books-hero-content p {
+        margin: 0;
+        color: #e4e7ee;
+        font-size: 18px;
+        font-weight: 500;
+        line-height: 1.8;
+    }
+
+
+    /* =========================================================
+   CATEGORIES
+========================================================= */
+
+    .student-books-page .student-books-categories {
+        background: #faf9f5;
+        padding: 50px 0;
+    }
+
+
+    /* عنوان دسته بندی */
+
+    .student-books-page .student-books-category-title h2 {
+        margin: 0 0 10px;
+        color: #10233f;
+        font-size: 30px;
+        font-weight: 900;
+    }
+
+
+    /* توضیح دسته بندی */
+
+    .student-books-page .student-books-category-title p {
+        margin: 0;
+        color: #777;
+        font-size: 16px;
+    }
+
+
+    /* =========================================================
+   CATEGORY STRIP
+========================================================= */
+
+    .student-books-page .student-books-categories .row.g-4 {
+        position: relative;
+        background: #ffffff;
+        border-radius: 30px;
+        padding: 22px;
+        border-top: 4px solid #c6a75e;
+        box-shadow: 0 12px 35px rgba(0,0,0,.07);
+    }
+
+
+    /* =========================================================
+   CATEGORY BOX
+========================================================= */
+
+    .student-books-page .student-books-category-box {
+        width: 100%;
+        height: 140px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        text-decoration: none;
+        background: linear-gradient( 145deg, #fffdf8, #f5ecd8 );
+        border-radius: 22px;
+        border: 1px solid #ead9ae;
+        transition: .3s ease;
+        box-sizing: border-box;
+    }
+
+
+        /* Icon */
+
+        .student-books-page .student-books-category-box i {
+            margin-bottom: 15px;
+            font-size: 38px;
+            color: #b28a35;
+            transition: .3s ease;
+        }
+
+
+        /* Text */
+
+        .student-books-page .student-books-category-box span {
+            color: #162a49;
+            font-size: 15px;
+            font-weight: 900;
+            text-align: center;
+        }
+
+
+        /* Hover */
+
+        .student-books-page .student-books-category-box:hover {
+            transform: translateY(-7px);
+            border-color: #c6a75e;
+            box-shadow: 0 15px 30px rgba(16,35,63,.15);
+        }
+
+
+            /* Hover Icon */
+
+            .student-books-page .student-books-category-box:hover i {
+                color: #8d6b25;
+                transform: scale(1.08);
+            }
+
+
+    /* =========================================================
+   CONTENT
+========================================================= */
+
+    .student-books-page .student-books-content {
+        background: #f7f8fb;
+        padding: 60px 0 70px;
+    }
+
+
+    /* =========================================================
+   FILTER
+========================================================= */
+
+    .student-books-page .student-books-filter-box {
+        background: #ffffff;
+        border-radius: 28px;
+        padding: 30px;
+        border: 1px solid #dde3ed;
+        box-shadow: 0 10px 30px rgba(0,0,0,.06);
+        position: sticky;
+        top: 20px;
+    }
+
+
+        /* Filter title */
+
+        .student-books-page .student-books-filter-box h4 {
+            margin: 0 0 22px;
+            padding-bottom: 18px;
+            color: #10233f;
+            font-size: 20px;
+            font-weight: 900;
+            border-bottom: 1px solid #d8c28a;
+        }
+
+
+        /* Labels */
+
+        .student-books-page .student-books-filter-box label {
+            display: block;
+            margin-bottom: 8px;
+            color: #394861;
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+
+        /* =========================================================
+   FILTER INPUTS
+========================================================= */
+
+        .student-books-page .student-books-filter-box .form-control,
+        .student-books-page .student-books-filter-box .form-select {
+            width: 100%;
+            border-radius: 14px;
+            border: 1px solid #d9dee8;
+            padding: 12px;
+            background: #fbfcfe;
+            color: #394861;
+            transition: .25s ease;
+            box-shadow: none;
+        }
+
+
+            /* Focus */
+
+            .student-books-page .student-books-filter-box .form-control:focus,
+            .student-books-page .student-books-filter-box .form-select:focus {
+                border-color: #c6a75e;
+                background: #ffffff;
+                box-shadow: 0 0 0 3px rgba(198,167,94,.15);
+                outline: none;
+            }
+
+
+        /* =========================================================
+   FILTER BUTTON
+========================================================= */
+
+        .student-books-page .student-books-filter-box button {
+            width: 100%;
+            background: linear-gradient( 135deg, #142b4c, #08182f );
+            border: none;
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 13px;
+            font-size: 15px;
+            font-weight: 800;
+            transition: .3s ease;
+        }
+
+
+            /* Button Hover */
+
+            .student-books-page .student-books-filter-box button:hover {
+                transform: translateY(-3px);
+                background: linear-gradient( 135deg, #1d3b63, #0b1e39 );
+                box-shadow: 0 10px 25px rgba(16,35,63,.18);
+            }
+
+
+    /* =========================================================
+   ADVERTISEMENT AREA
+========================================================= */
+
+    .student-books-page .student-books-content .row.g-4 {
+        position: relative;
+    }
+
+
+    /* فقط کارت‌های تبلیغاتی همین صفحه */
+
+    .student-books-page .student-books-content .card {
+        background: #ffffff;
+        border-radius: 22px;
+        border: none;
+        box-shadow: 0 8px 25px rgba(0,0,0,.07);
+        transition: .3s ease;
+    }
+
+
+        /* Hover کارت */
+
+        .student-books-page .student-books-content .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 35px rgba(0,0,0,.12);
+        }
+
+
+    /* =========================================================
+   EMPTY STATE
+========================================================= */
+
+    .student-books-page .student-books-empty-box {
+        background: #ffffff;
+        border: 1px dashed #c6a75e;
+        border-radius: 25px;
+        padding: 60px 30px;
+        box-shadow: 0 8px 25px rgba(0,0,0,.04);
+    }
+
+
+        /* Empty Icon */
+
+        .student-books-page .student-books-empty-box i {
+            display: block;
+            margin-bottom: 20px;
+            color: #b28a35;
+            font-size: 48px;
+        }
+
+
+        /* Empty title */
+
+        .student-books-page .student-books-empty-box h4 {
+            margin: 0;
+            color: #394861;
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+
+    /* =========================================================
+   PAGINATION
+========================================================= */
+
+    .student-books-page .student-books-pagination-wrapper {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        margin-top: 45px;
+    }
+
+
+    /* Pagination */
+
+    .student-books-page .student-books-pagination {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+
+        /* Pagination links */
+
+        .student-books-page .student-books-pagination li a {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            border-radius: 12px;
+            background: #ffffff;
+            color: #444;
+            border: 1px solid #ddd;
+            transition: .3s ease;
+            font-size: 14px;
+            font-weight: 700;
+            box-shadow: 0 5px 18px rgba(0,0,0,.05);
+        }
+
+
+            /* Hover */
+
+            .student-books-page .student-books-pagination li a:hover {
+                background: #d4af37;
+                color: #ffffff;
+                border-color: #d4af37;
+                transform: translateY(-2px);
+            }
+
+
+        /* Active */
+
+        .student-books-page .student-books-pagination li.active a {
+            background: #1d3557;
+            color: #ffffff;
+            border-color: #1d3557;
+            box-shadow: 0 7px 20px rgba(29,53,87,.18);
+        }
+
+
+        /* First / Last */
+
+        .student-books-page .student-books-pagination li:first-child a,
+        .student-books-page .student-books-pagination li:last-child a {
+            width: 48px;
+        }
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 992px) {
+
+    /* Hero */
+
+    .student-books-page .student-books-hero {
+        min-height: 330px;
+    }
+
+
+    .student-books-page .student-books-hero-content h1 {
+        font-size: 38px;
+    }
+
+
+    /* Filter */
+
+    .student-books-page .student-books-filter-box {
+        position: static;
+        margin-bottom: 30px;
+    }
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 768px) {
+
+    /* Hero */
+
+    .student-books-page .student-books-hero {
+        min-height: 300px;
+        border-radius: 0 0 25px 25px;
+    }
+
+
+    .student-books-page .student-books-hero-content h1 {
+        margin-top: 20px;
+        font-size: 30px;
+    }
+
+
+    .student-books-page .student-books-hero-content p {
+        font-size: 15px;
+        padding: 0 15px;
+    }
+
+
+    .student-books-page .student-books-hero-badge {
+        padding: 9px 18px;
+        font-size: 13px;
+    }
+
+
+    /* Categories */
+
+    .student-books-page .student-books-categories {
+        padding: 35px 0;
+    }
+
+
+    .student-books-page .student-books-category-title h2 {
+        font-size: 25px;
+    }
+
+
+    .student-books-page .student-books-category-title p {
+        font-size: 14px;
+    }
+
+
+    .student-books-page .student-books-categories .row.g-4 {
+        padding: 16px;
+        border-radius: 24px;
+        gap: 14px;
+    }
+
+
+    .student-books-page .student-books-category-box {
+        height: 130px;
+        border-radius: 18px;
+    }
+
+
+        .student-books-page .student-books-category-box i {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+
+    /* Content */
+
+    .student-books-page .student-books-content {
+        padding: 35px 0 50px;
+    }
+
+
+    /* Filter */
+
+    .student-books-page .student-books-filter-box {
+        padding: 24px;
+        border-radius: 22px;
+    }
+
+
+    /* Pagination */
+
+    .student-books-page .student-books-pagination {
+        gap: 7px;
+    }
+
+
+        .student-books-page .student-books-pagination li a {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+        }
+
+
+        .student-books-page .student-books-pagination li:first-child a,
+        .student-books-page .student-books-pagination li:last-child a {
+            width: 44px;
+        }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 576px) {
+
+    .student-books-page .student-books-hero {
+        min-height: 280px;
+    }
+
+
+    .student-books-page .student-books-hero-content h1 {
+        font-size: 25px;
+    }
+
+
+    .student-books-page .student-books-hero-content p {
+        font-size: 14px;
+        line-height: 1.9;
+    }
+
+
+    .student-books-page .student-books-hero-badge {
+        font-size: 12px;
+        padding: 8px 15px;
+    }
+
+
+    /* Category boxes */
+
+    .student-books-page .student-books-category-box {
+        height: 120px;
+        border-radius: 16px;
+    }
+
+
+        .student-books-page .student-books-category-box i {
+            font-size: 28px;
+            margin-bottom: 9px;
+        }
+
+
+        .student-books-page .student-books-category-box span {
+            font-size: 13px;
+        }
+
+
+    /* Empty */
+
+    .student-books-page .student-books-empty-box {
+        padding: 45px 20px;
+    }
+
+
+    /* Pagination */
+
+    .student-books-page .student-books-pagination {
+        gap: 5px;
+    }
+
+
+        .student-books-page .student-books-pagination li a {
+            width: 35px;
+            height: 35px;
+            font-size: 13px;
+        }
+
+
+        .student-books-page .student-books-pagination li:first-child a,
+        .student-books-page .student-books-pagination li:last-child a {
+            width: 40px;
+        }
+}

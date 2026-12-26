@@ -1,0 +1,12 @@
+.vs/
+**/bin/
+**/obj/
+**/*.db
+**/*.db-shm
+**/*.db-wal
+**/*.db-journal
+**/appsettings.*.local.json
+**/secrets.json
+*.user
+Thumbs.db
+.DS_Store

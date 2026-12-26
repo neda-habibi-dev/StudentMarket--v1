@@ -1,0 +1,420 @@
+﻿@model IEnumerable<StudentMarket.Models.Advertisement>
+
+@{
+    ViewData["Title"] = "بازارچه";
+}
+
+<section class="market-hero">
+
+    <div class="container">
+
+        <div class="hero-content">
+
+            <span class="hero-badge">
+
+                <i class="fa-solid fa-store"></i>
+
+                بازارچه دانشجویی
+
+            </span>
+
+            <h1>
+
+                خرید و فروش کالاهای دانشجویی
+
+            </h1>
+
+            <p>
+
+                لپ تاپ، موبایل، ماشین حساب، لوازم خوابگاه، کتاب و ...
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="market-categories">
+
+    <div class="container">
+
+
+        <div class="category-title text-center mb-4">
+
+            <h2>
+                دسته بندی بازارچه
+            </h2>
+
+            <p>
+                کالای مورد نظر خود را انتخاب کنید
+            </p>
+
+        </div>
+
+
+
+        <div class="row g-4">
+
+
+            @foreach (var cat in ViewBag.MarketCategories)
+            {
+
+
+                <div class="col-6 col-md-4 col-lg-2">
+
+
+                    <a asp-action="Index"
+                       asp-route-productCategory="@cat"
+                       class="category-box">
+
+
+                        @if (cat == "کالای دیجیتال")
+                        {
+                            <i class="fa-solid fa-laptop"></i>
+                        }
+
+                        else if (cat == "پوشاک و کفش")
+                        {
+                            <i class="fa-solid fa-shirt"></i>
+                        }
+
+                        else if (cat == "لوازم خوابگاه")
+                        {
+                            <i class="fa-solid fa-bed"></i>
+                        }
+
+                        else if (cat == "لوازم شخصی")
+                        {
+                            <i class="fa-solid fa-user"></i>
+                        }
+
+                        else if (cat == "وسایل ورزشی")
+                        {
+                            <i class="fa-solid fa-dumbbell"></i>
+                        }
+
+                        else
+                        {
+                            <i class="fa-solid fa-box"></i>
+                        }
+
+
+
+                        <span>
+
+                            @cat
+
+                        </span>
+
+
+                    </a>
+
+
+                </div>
+
+
+            }
+
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<section class="market-page">
+
+    <div class="container">
+
+        <div class="row">
+
+            <div class="col-lg-3">
+
+                <div class="filter-box">
+
+                    <h4>
+
+                        فیلترها
+
+                    </h4>
+
+                    <form method="get">
+
+                        <div class="mb-3">
+
+                            <label>
+
+                                دانشگاه
+
+                            </label>
+
+                            <select
+                                class="form-select"
+                                name="universityId">
+
+                                <option value="">
+
+                                    همه دانشگاه ها
+
+                                </option>
+
+                                @foreach(var u in ViewBag.Universities)
+                                {
+                                    if(ViewBag.UniversityId!=null &&
+                                    (int)ViewBag.UniversityId==u.Id)
+                                    {
+                                        <option
+                                            value="@u.Id"
+                                            selected>
+
+                                            @u.Name
+
+                                        </option>
+                                    }
+                                    else
+                                    {
+                                        <option value="@u.Id">
+
+                                            @u.Name
+
+                                        </option>
+                                    }
+                                }
+
+                            </select>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label>
+
+                                وضعیت کالا
+
+                            </label>
+
+                            <select
+                                class="form-select"
+                                name="condition">
+
+                                <option value="">
+
+                                    همه
+
+                                </option>
+
+                                @if(ViewBag.Condition=="نو")
+                                {
+                                    <option selected>نو</option>
+                                }
+                                else
+                                {
+                                    <option>نو</option>
+                                }
+
+                                @if(ViewBag.Condition=="دست دوم")
+                                {
+                                    <option selected>دست دوم</option>
+                                }
+                                else
+                                {
+                                    <option>دست دوم</option>
+                                }
+
+                            </select>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label>
+
+                                حداقل قیمت
+
+                            </label>
+
+                            <input
+                                class="form-control"
+                                name="minPrice"
+                                value="@ViewBag.MinPrice" />
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label>
+
+                                حداکثر قیمت
+
+                            </label>
+
+                            <input
+                                class="form-control"
+                                name="maxPrice"
+                                value="@ViewBag.MaxPrice" />
+
+                        </div>
+
+                        <input
+                            type="hidden"
+                            name="search"
+                            value="@ViewBag.Search"/>
+
+                        <input
+                            type="hidden"
+                            name="sort"
+                            value="@ViewBag.Sort"/>
+
+                        <button
+                            class="btn btn-dark w-100">
+
+                            اعمال فیلتر
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-9">
+
+                <div class="row g-4">
+
+                    @if(Model.Any())
+                    {
+                        @foreach(var item in Model)
+                        {
+                            <div class="col-md-6 col-xl-4">
+
+                                <partial
+                                    name="Partials/_AdvertisementCard"
+                                    model="item"/>
+
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="col-12">
+
+                            <div class="alert alert-warning text-center p-5">
+
+                                <i class="fa-solid fa-box-open fa-3x mb-3"></i>
+
+                                <h4>
+
+                                    هیچ کالایی پیدا نشد
+
+                                </h4>
+
+                            </div>
+
+                        </div>
+                    }
+                    @if (ViewBag.TotalPages > 1)
+                    {
+                        <nav class="mt-5">
+
+                            <ul class="pagination justify-content-center">
+
+
+                                @if (ViewBag.CurrentPage > 1)
+                                {
+                                    <li class="page-item">
+
+                                        <a class="page-link"
+                                           asp-action="Index"
+                                           asp-route-page="@(ViewBag.CurrentPage - 1)"
+                                           asp-route-search="@ViewBag.Search"
+                                           asp-route-universityId="@ViewBag.UniversityId"
+                                           asp-route-condition="@ViewBag.Condition"
+                                           asp-route-productCategory="@ViewBag.ProductCategory"
+                                           asp-route-minPrice="@ViewBag.MinPrice"
+                                           asp-route-maxPrice="@ViewBag.MaxPrice"
+                                           asp-route-sort="@ViewBag.Sort">
+
+                                            قبلی
+
+                                        </a>
+
+                                    </li>
+                                }
+
+
+
+
+                                @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                                {
+
+                                    <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+
+
+                                        <a class="page-link"
+                                           asp-action="Index"
+                                           asp-route-page="@i"
+                                           asp-route-search="@ViewBag.Search"
+                                           asp-route-universityId="@ViewBag.UniversityId"
+                                           asp-route-condition="@ViewBag.Condition"
+                                           asp-route-productCategory="@ViewBag.ProductCategory"
+                                           asp-route-minPrice="@ViewBag.MinPrice"
+                                           asp-route-maxPrice="@ViewBag.MaxPrice"
+                                           asp-route-sort="@ViewBag.Sort">
+
+                                            @i
+
+                                        </a>
+
+
+                                    </li>
+
+                                }
+
+
+
+
+                                @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+                                {
+                                    <li class="page-item">
+
+
+                                        <a class="page-link"
+                                           asp-action="Index"
+                                           asp-route-page="@(ViewBag.CurrentPage + 1)"
+                                           asp-route-search="@ViewBag.Search"
+                                           asp-route-universityId="@ViewBag.UniversityId"
+                                           asp-route-condition="@ViewBag.Condition"
+                                           asp-route-productCategory="@ViewBag.ProductCategory"
+                                           asp-route-minPrice="@ViewBag.MinPrice"
+                                           asp-route-maxPrice="@ViewBag.MaxPrice"
+                                           asp-route-sort="@ViewBag.Sort">
+
+                                            بعدی
+
+                                        </a>
+
+
+                                    </li>
+                                }
+
+
+                            </ul>
+
+                        </nav>
+                    }
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

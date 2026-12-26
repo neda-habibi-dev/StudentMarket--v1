@@ -1,0 +1,270 @@
+﻿/* =========================
+   صفحه جزئیات آگهی
+========================= */
+
+.advertisement-details-page {
+    background: #f6f7fb;
+    min-height: 100vh;
+    padding-bottom: 40px;
+}
+
+
+/* کارت اصلی */
+
+.details-card {
+    background: #fff;
+    border-radius: 22px;
+    padding: 32px;
+    box-shadow: 0 12px 35px rgba(0,0,0,.08);
+}
+
+
+/* =========================
+   تصاویر
+========================= */
+
+.advertisement-image-box {
+    position: sticky;
+    top: 100px;
+}
+
+.main-ad-image {
+    width: 100%;
+    height: 470px;
+    object-fit: cover;
+    border-radius: 18px;
+    border: 1px solid #e3e3e3;
+}
+
+
+/* تصاویر کوچک */
+
+.thumb-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.thumb-image {
+    width: 85px;
+    height: 85px;
+    object-fit: cover;
+    border-radius: 12px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: .25s;
+}
+
+    .thumb-image:hover {
+        border-color: #b08d3b;
+        transform: translateY(-2px);
+    }
+
+
+/* =========================
+   عنوان
+========================= */
+
+.advertisement-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #132238;
+    margin: 20px 0;
+}
+
+
+/* دسته بندی */
+
+.category-badge {
+    background: #b08d3b;
+    color: white;
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+
+/* قلب */
+
+.favorite-btn {
+    width: 46px;
+    height: 46px;
+    border: none;
+    border-radius: 50%;
+    background: #f3f3f3;
+    transition: .25s;
+}
+
+    .favorite-btn:hover {
+        background: #132238;
+        color: white;
+    }
+
+
+/* قیمت */
+
+.price-box {
+    font-size: 2rem;
+    color: #b08d3b;
+    font-weight: 800;
+    margin-top: 20px;
+}
+
+
+/* خط */
+
+.divider {
+    height: 1px;
+    background: #ececec;
+    margin: 28px 0;
+}
+
+
+/* تیتر بخش */
+
+.section-title {
+    color: #132238;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+
+/* =========================
+   جدول مشخصات
+========================= */
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 14px;
+}
+
+    .details-grid div {
+        background: #fafafa;
+        border: 1px solid #ececec;
+        border-radius: 14px;
+        padding: 15px;
+        color: #444;
+        transition: .2s;
+    }
+
+        .details-grid div:hover {
+            background: #fffdf6;
+            border-color: #d2b166;
+        }
+
+    .details-grid i {
+        color: #b08d3b;
+        margin-left: 8px;
+    }
+
+
+/* =========================
+   توضیحات
+========================= */
+
+.description-text {
+    line-height: 2.2;
+    color: #555;
+    font-size: 1rem;
+}
+
+
+/* =========================
+   فروشنده
+========================= */
+
+.seller-box {
+    margin-top: 25px;
+    background: #132238;
+    color: white;
+    border-radius: 16px;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+    .seller-box i {
+        color: #b08d3b;
+        font-size: 22px;
+    }
+
+
+/* =========================
+   دکمه ها
+========================= */
+
+.action-buttons {
+    margin-top: 30px;
+    display: flex;
+    gap: 15px;
+}
+
+.contact-btn {
+    flex: 1;
+    background: #132238;
+    color: white;
+    border-radius: 14px;
+    padding: 14px;
+    border: none;
+}
+
+    .contact-btn:hover {
+        background: #1d3554;
+        color: white;
+    }
+
+.chat-btn {
+    flex: 1;
+    background: #b08d3b;
+    color: white;
+    border-radius: 14px;
+    padding: 14px;
+    border: none;
+}
+
+    .chat-btn:hover {
+        background: #97752d;
+        color: white;
+    }
+
+
+/* =========================
+   PDF
+========================= */
+
+.btn-primary {
+    background: #132238;
+    border: none;
+}
+
+    .btn-primary:hover {
+        background: #1d3554;
+    }
+
+
+/* =========================
+   موبایل
+========================= */
+
+@media(max-width:992px) {
+
+    .advertisement-image-box {
+        position: static;
+    }
+
+    .main-ad-image {
+        height: 320px;
+    }
+
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+    }
+}

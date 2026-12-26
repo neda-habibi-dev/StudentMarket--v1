@@ -1,0 +1,339 @@
+﻿/*==================================================
+    Student Market
+    Static Pages
+==================================================*/
+
+.page-section {
+    background: #f7f3ea;
+    min-height: 100vh;
+    padding: 60px 0 90px;
+}
+
+/*==============================
+        Header
+==============================*/
+
+.page-header {
+    background: linear-gradient(135deg,#17375E,#0f2743);
+    color: #fff;
+    padding: 60px 50px;
+    border-radius: 30px;
+    margin-bottom: 35px;
+    position: relative;
+    overflow: hidden;
+}
+
+    .page-header::before {
+        content: "";
+        position: absolute;
+        width: 260px;
+        height: 260px;
+        background: rgba(255,255,255,.05);
+        border-radius: 50%;
+        left: -90px;
+        top: -90px;
+    }
+
+    .page-header::after {
+        content: "";
+        position: absolute;
+        width: 180px;
+        height: 180px;
+        border: 1px solid rgba(255,255,255,.08);
+        border-radius: 50%;
+        right: -60px;
+        bottom: -60px;
+    }
+
+    .page-header h1 {
+        font-size: 38px;
+        font-weight: 900;
+        margin-bottom: 15px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .page-header p {
+        margin: 0;
+        color: #d8d8d8;
+        font-size: 17px;
+        line-height: 2;
+        max-width: 700px;
+        position: relative;
+        z-index: 2;
+    }
+
+/*==============================
+        Card
+==============================*/
+
+.page-card {
+    background: #fff;
+    border-radius: 26px;
+    padding: 40px;
+    box-shadow: 0 15px 35px rgba(0,0,0,.06);
+}
+
+    .page-card + .page-card {
+        margin-top: 25px;
+    }
+
+    /*==============================
+        Typography
+==============================*/
+
+    .page-card h2 {
+        color: #17375E;
+        font-size: 28px;
+        font-weight: 800;
+        margin-bottom: 22px;
+    }
+
+    .page-card h3 {
+        color: #17375E;
+        font-size: 22px;
+        font-weight: 700;
+        margin-top: 35px;
+        margin-bottom: 18px;
+    }
+
+    .page-card p {
+        color: #555;
+        line-height: 2.2;
+        margin-bottom: 20px;
+    }
+
+    .page-card strong {
+        color: #17375E;
+    }
+
+/*==============================
+        Lists
+==============================*/
+
+.page-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+    .page-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 15px 0;
+        border-bottom: 1px solid #efefef;
+    }
+
+        .page-list li:last-child {
+            border-bottom: none;
+        }
+
+    .page-list i {
+        color: #B08D57;
+        margin-top: 4px;
+        font-size: 18px;
+    }
+
+/*==============================
+        Info Box
+==============================*/
+
+.info-box {
+    background: #f9f6ef;
+    border-right: 5px solid #B08D57;
+    border-radius: 18px;
+    padding: 22px 24px;
+    margin-top: 30px;
+}
+
+    .info-box h4 {
+        color: #17375E;
+        font-size: 20px;
+        margin-bottom: 12px;
+        font-weight: 700;
+    }
+
+    .info-box p {
+        margin: 0;
+    }
+
+/*==============================
+        Contact Cards
+==============================*/
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 20px;
+}
+
+.contact-item {
+    background: #fafafa;
+    border: 1px solid #ececec;
+    border-radius: 20px;
+    padding: 28px;
+    text-align: center;
+    transition: .3s;
+}
+
+    .contact-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0,0,0,.08);
+    }
+
+    .contact-item i {
+        width: 70px;
+        height: 70px;
+        border-radius: 18px;
+        background: rgba(176,141,87,.12);
+        color: #B08D57;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 28px;
+        margin-bottom: 18px;
+    }
+
+    .contact-item h4 {
+        color: #17375E;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .contact-item p {
+        margin: 0;
+        color: #666;
+    }
+
+/*==============================
+        FAQ
+==============================*/
+
+.faq-item {
+    border: 1px solid #ececec;
+    border-radius: 18px;
+    padding: 25px;
+    margin-bottom: 18px;
+}
+
+    .faq-item h3 {
+        margin: 0 0 15px;
+        color: #17375E;
+        font-size: 20px;
+    }
+
+    .faq-item p {
+        margin: 0;
+    }
+
+/*==============================
+        Rule Box
+==============================*/
+
+.rule-box {
+    display: flex;
+    gap: 18px;
+    padding: 22px;
+    border: 1px solid #ececec;
+    border-radius: 18px;
+    margin-bottom: 18px;
+}
+
+    .rule-box i {
+        width: 55px;
+        height: 55px;
+        background: rgba(176,141,87,.12);
+        color: #B08D57;
+        border-radius: 16px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 22px;
+        flex-shrink: 0;
+    }
+
+    .rule-box h4 {
+        color: #17375E;
+        font-size: 20px;
+        margin-bottom: 8px;
+    }
+
+    .rule-box p {
+        margin: 0;
+    }
+
+/*==============================
+        Buttons
+==============================*/
+
+.page-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #17375E;
+    color: #fff;
+    text-decoration: none;
+    padding: 14px 30px;
+    border-radius: 14px;
+    transition: .3s;
+}
+
+    .page-btn:hover {
+        background: #B08D57;
+        color: #fff;
+    }
+
+/*==============================
+        Responsive
+==============================*/
+
+@media (max-width:992px) {
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-header {
+        padding: 45px 30px;
+    }
+
+    .page-card {
+        padding: 30px;
+    }
+
+    .page-header h1 {
+        font-size: 32px;
+    }
+}
+
+@media (max-width:768px) {
+
+    .page-section {
+        padding: 35px 0 60px;
+    }
+
+    .page-header {
+        border-radius: 22px;
+        text-align: center;
+    }
+
+        .page-header h1 {
+            font-size: 28px;
+        }
+
+    .page-card {
+        border-radius: 20px;
+        padding: 25px;
+    }
+
+    .rule-box {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+    }
+
+    .page-list li {
+        gap: 10px;
+    }
+}

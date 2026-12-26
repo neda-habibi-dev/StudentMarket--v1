@@ -1,0 +1,395 @@
+﻿@model StudentMarket.Models.Advertisement
+
+@{
+    ViewData["Title"] = "ثبت خدمت";
+}
+
+<div class="container-fluid py-5">
+
+    <div class="market-form-card service-theme">
+
+        <div class="market-form-header">
+
+            <h3>
+                <i class="fa-solid fa-screwdriver-wrench me-2"></i>
+                ثبت خدمت دانشجویی
+            </h3>
+
+            <p>
+                مهارت و خدمات خود را به دانشجویان معرفی کنید.
+            </p>
+
+        </div>
+
+        <div class="market-form-body">
+
+            <form id="advertisementForm"
+                  asp-action="@(Model.Id == 0 ? "Create" : "Edit")"
+                  method="post"
+                  enctype="multipart/form-data">
+
+                <input asp-for="Id" type="hidden" />
+                <input asp-for="CategoryId" type="hidden" value="5" />
+
+                <div class="mb-4">
+
+                    <label asp-for="Title" class="form-label">
+
+                        عنوان خدمت
+
+                        <span class="required-star">*</span>
+
+                    </label>
+
+                    <input asp-for="Title"
+                           class="form-control form-control-lg"
+                           placeholder="مثلاً طراحی وب سایت، تدریس خصوصی، ترجمه مقاله ..." />
+
+                    <span asp-validation-for="Title" class="text-danger"></span>
+
+                </div>
+                <div class="row">
+
+                    <div class="col-lg-6 mb-4">
+
+                        <label asp-for="ServiceCategory" class="form-label">
+
+                            دسته خدمت
+
+                            <span class="required-star">*</span>
+
+                        </label>
+
+                        <select asp-for="ServiceCategory"
+                                class="form-select form-select-lg">
+
+                            <option value="">انتخاب دسته خدمت</option>
+
+                            <option value="فناوری و برنامه نویسی">
+                                💻 فناوری و برنامه نویسی
+                            </option>
+
+                            <option value="طراحی و تولید محتوا">
+                                🎨 طراحی و تولید محتوا
+                            </option>
+
+                            <option value="آموزش و مشاوره">
+                                📚 آموزش و مشاوره
+                            </option>
+
+                            <option value="ترجمه و تایپ">
+                                🌍 ترجمه و تایپ
+                            </option>
+
+                            <option value="سایر خدمات">
+                                🛠 سایر خدمات
+                            </option>
+
+                        </select>
+
+                        <span asp-validation-for="ServiceCategory"
+                              class="text-danger"></span>
+
+                    </div>
+
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-6 mb-4">
+
+                        <label asp-for="Price" class="form-label">
+
+                            هزینه خدمت
+
+                            <span class="required-star">*</span>
+
+                        </label>
+
+                        <input asp-for="Price"
+                               class="form-control form-control-lg"
+                               placeholder="مثلاً 450000" />
+
+                    </div>
+
+                </div>
+
+
+                <div class="mb-4">
+
+                    <label asp-for="ServiceDuration"
+                           class="form-label">
+
+                        مدت انجام
+
+                    </label>
+
+                    <select asp-for="ServiceDuration"
+                            class="form-select form-select-lg">
+
+                        <option>کمتر از یک ساعت</option>
+
+                        <option>چند ساعت</option>
+
+                        <option>یک روز</option>
+
+                        <option>۲ تا ۳ روز</option>
+
+                        <option>کمتر از یک هفته</option>
+
+                        <option>بیش از یک هفته</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="mb-4">
+
+                    <label asp-for="Description"
+                           class="form-label">
+
+                        توضیحات کامل
+
+                        <span class="required-star">*</span>
+
+                    </label>
+
+                    <textarea asp-for="Description"
+                              rows="7"
+                              class="form-control"
+                              placeholder="مهارت، سابقه، نحوه انجام کار، زمان تحویل، ابزار مورد استفاده و هر اطلاعاتی که لازم است مشتری بداند را وارد کنید..."></textarea>
+
+                </div>
+
+
+                <div class="mb-5">
+
+                    <label class="form-label fw-bold">
+
+                        تصاویر نمونه کار
+
+                    </label>
+
+                    <div class="upload-box">
+
+                        <i class="fa-solid fa-images upload-icon"></i>
+
+                        <p>
+
+                            نمونه کارهای خود را انتخاب کنید
+
+                        </p>
+
+                        <small>
+
+                            اولین تصویر به عنوان تصویر اصلی نمایش داده می‌شود.
+
+                        </small>
+
+                        <br /><br />
+
+                        <input asp-for="ImageFiles"
+                               id="images"
+                               hidden
+                               type="file"
+                               multiple
+                               accept="image/*" />
+
+                        <button type="button"
+                                class="btn btn-dark"
+                                onclick="document.getElementById('images').click()">
+
+                            انتخاب تصاویر
+
+                        </button>
+
+                    </div>
+
+                    <div class="mt-3">
+
+                        <strong id="selectedImages">
+
+                            هنوز تصویری انتخاب نشده است
+
+                        </strong>
+
+                    </div>
+
+                    <div id="previewContainer"
+                         class="image-preview-list mt-3">
+                    </div>
+
+                </div>
+
+
+                <div class="mb-5">
+
+                    <label asp-for="PdfFile"
+                           class="form-label">
+
+                        نمونه فایل (PDF)
+
+                    </label>
+
+                    <input asp-for="PdfFile"
+                           class="form-control"
+                           accept=".pdf" />
+
+                    <small class="text-muted">
+
+                        اختیاری
+
+                    </small>
+
+                </div>
+
+
+                <div class="d-grid">
+
+                    <button type="submit"
+                            class="btn btn-primary btn-lg">
+
+                        <i class="fa-solid fa-paper-plane"></i>
+
+                        @(Model.Id == 0 ? "انتشار خدمت" : "ذخیره تغییرات")
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+@section Scripts
+{
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+
+        let selectedFiles = [];
+
+        const input = document.getElementById("images");
+        const preview = document.getElementById("previewContainer");
+        const counter = document.getElementById("selectedImages");
+
+        input.addEventListener("change", function () {
+
+            for (let file of this.files) {
+
+                selectedFiles.push(file);
+
+            }
+
+            this.value = "";
+
+            renderImages();
+
+        });
+
+        function renderImages() {
+
+            preview.innerHTML = "";
+
+            if (selectedFiles.length === 0) {
+
+                counter.innerHTML = "هنوز تصویری انتخاب نشده است";
+
+                return;
+
+            }
+
+            counter.innerHTML =
+                selectedFiles.length + " تصویر انتخاب شده است";
+
+            selectedFiles.forEach((file, index) => {
+
+                const reader = new FileReader();
+
+                reader.onload = function (e) {
+
+                    preview.innerHTML +=
+                    `
+                    <div class="preview-item">
+
+                        <img src="${e.target.result}" />
+
+                        <button
+                            type="button"
+                            class="remove-image"
+                            onclick="removeImage(${index})">
+
+                            ×
+
+                        </button>
+
+                        ${index==0 ?
+                        `<span class="main-image-badge">
+                            تصویر اصلی
+                        </span>`
+                        :``}
+
+                    </div>
+                    `;
+
+                }
+
+                reader.readAsDataURL(file);
+
+            });
+
+        }
+
+        function removeImage(index) {
+
+            selectedFiles.splice(index, 1);
+
+            renderImages();
+
+        }
+
+        document
+            .getElementById("advertisementForm")
+            .addEventListener("submit", function () {
+
+                const dt = new DataTransfer();
+
+                selectedFiles.forEach(file => {
+
+                    dt.items.add(file);
+
+                });
+
+                document.getElementById("images").files = dt.files;
+
+            });
+                    document.addEventListener("click", function (e) {
+
+            if (!e.target.classList.contains("existing-remove"))
+                return;
+
+            let id = e.target.dataset.id;
+
+            fetch("/Advertisements/DeleteImage?id=" + id,
+            {
+                method: "POST"
+            })
+            .then(r => r.json())
+            .then(result => {
+
+                if (result) {
+
+                    document.getElementById("old-" + id).remove();
+
+                }
+
+            });
+
+        });
+    </script>
+}

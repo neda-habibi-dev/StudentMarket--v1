@@ -1,0 +1,230 @@
+﻿@model StudentMarket.Models.ApplicationUser
+
+<div class="profile-user-card">
+
+    ```
+    <!-- ==============================
+     تصویر و وضعیت کاربر
+=============================== -->
+
+    <div class="profile-avatar-area">
+
+        <img src="@(string.IsNullOrWhiteSpace(Model.ProfileImage)
+                                  ? "/images/default-user.jpg"
+                                  : Model.ProfileImage)"
+             class="profile-avatar"
+             alt="@Model.FullName" />
+
+        <span class="profile-status">
+
+            <i class="fa-solid fa-circle-check"></i>
+
+            @(Model.IsActive ? "عضو فعال دانشجو مارکت" : "حساب غیرفعال")
+
+        </span>
+
+    </div>
+
+
+    <!-- ==============================
+     نام کاربر
+=============================== -->
+
+    <div class="profile-name">
+
+        <h2>
+            @Model.FullName
+        </h2>
+
+        <p>
+            @(Model.University?.Name ?? "دانشجو")
+        </p>
+
+    </div>
+
+
+    <!-- ==============================
+     اطلاعات واقعی کاربر
+=============================== -->
+
+    <div class="profile-info">
+
+
+        <!-- ایمیل -->
+
+        <div class="profile-row">
+
+            <i class="fa-solid fa-envelope"></i>
+
+            <div>
+
+                <span>
+                    ایمیل
+                </span>
+
+                <strong>
+                    @(string.IsNullOrWhiteSpace(Model.Email)
+                        ? "ثبت نشده"
+                        : Model.Email)
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- شماره موبایل -->
+
+        <div class="profile-row">
+
+            <i class="fa-solid fa-phone"></i>
+
+            <div>
+
+                <span>
+                    شماره تماس
+                </span>
+
+                <strong>
+                    @(string.IsNullOrWhiteSpace(Model.PhoneNumber)
+                        ? "ثبت نشده"
+                        : Model.PhoneNumber)
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- دانشگاه -->
+
+        <div class="profile-row">
+
+            <i class="fa-solid fa-building-columns"></i>
+
+            <div>
+
+                <span>
+                    دانشگاه
+                </span>
+
+                <strong>
+                    @(Model.University?.Name ?? "ثبت نشده")
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- رشته -->
+
+        <div class="profile-row">
+
+            <i class="fa-solid fa-graduation-cap"></i>
+
+            <div>
+
+                <span>
+                    رشته تحصیلی
+                </span>
+
+                <strong>
+                    @(string.IsNullOrWhiteSpace(Model.FieldOfStudy)
+                        ? "ثبت نشده"
+                        : Model.FieldOfStudy)
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- شماره دانشجویی -->
+
+        <div class="profile-row">
+
+            <i class="fa-solid fa-id-card"></i>
+
+            <div>
+
+                <span>
+                    شماره دانشجویی
+                </span>
+
+                <strong>
+                    @(string.IsNullOrWhiteSpace(Model.StudentNumber)
+                        ? "ثبت نشده"
+                        : Model.StudentNumber)
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- مقطع -->
+
+        <div class="profile-row">
+
+            <i class="fa-solid fa-layer-group"></i>
+
+            <div>
+
+                <span>
+                    مقطع تحصیلی
+                </span>
+
+                <strong>
+                    @(string.IsNullOrWhiteSpace(Model.Degree)
+                        ? "ثبت نشده"
+                        : Model.Degree)
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- ترم -->
+
+        <div class="profile-row">
+
+            <i class="fa-solid fa-calendar"></i>
+
+            <div>
+
+                <span>
+                    ترم تحصیلی
+                </span>
+
+                <strong>
+                    @(string.IsNullOrWhiteSpace(Model.Semester)
+                        ? "ثبت نشده"
+                        : Model.Semester)
+                </strong>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- ==============================
+     دکمه ویرایش
+=============================== -->
+
+    <a asp-controller="Profile"
+       asp-action="EditProfile"
+       class="profile-edit-btn">
+
+        <i class="fa-solid fa-user-pen"></i>
+
+        ویرایش پروفایل
+
+    </a>
+    ```
+
+</div>

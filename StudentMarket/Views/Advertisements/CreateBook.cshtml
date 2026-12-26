@@ -1,0 +1,493 @@
+﻿@model StudentMarket.Models.Advertisement
+
+@{
+    ViewData["Title"] = "ثبت آگهی جزوه و کتاب";
+}
+
+<div class="container py-5">
+
+    <div class="market-form-card book-theme">
+        <div class="market-form-header">
+
+            <h3>ثبت آگهی جزوه و کتاب</h3>
+
+            <p>
+                اطلاعات جزوه یا کتاب را کامل وارد کنید.
+            </p>
+
+        </div>
+
+        <div class="market-form-body">
+
+            <form id="advertisementForm"
+                  asp-action="@(Model.Id == 0 ? "Create" : "Edit")"
+                  method="post"
+                  enctype="multipart/form-data">
+
+                <input asp-for="Id" type="hidden" />
+                <input asp-for="CategoryId" type="hidden" value="3" />
+
+                <!-- عنوان -->
+
+                <div class="mb-4">
+
+                    <label asp-for="Title" class="form-label">
+                        عنوان آگهی
+                        <span class="required-star">*</span>
+                    </label>
+
+                    <input asp-for="Title"
+                           class="form-control form-control-lg"
+                           placeholder="مثلاً جزوه ساختمان داده دکتر احمدی" />
+
+                    <span asp-validation-for="Title"
+                          class="text-danger"></span>
+
+                </div>
+
+            
+                <div class="row">
+
+          
+
+                        <label asp-for="Degree" class="form-label">
+                            مقطع
+                            <span class="required-star">*</span>
+                        </label>
+
+                        <select asp-for="Degree"
+                                class="form-select form-select-lg">
+
+                            <option value="کاردانی">کاردانی</option>
+                            <option value="کارشناسی">کارشناسی</option>
+                            <option value="کارشناسی ارشد">کارشناسی ارشد</option>
+                            <option value="دکتری">دکتری</option>
+
+                        </select>
+
+                        <span asp-validation-for="Degree"
+                              class="text-danger"></span>
+
+                    </div>
+
+                
+              
+                <div class="row">
+
+                    <div class="col-md-6 mb-4">
+
+                        <label asp-for="FieldOfStudy" class="form-label">
+                            رشته
+                            <span class="required-star">*</span>
+                        </label>
+
+                        <input asp-for="FieldOfStudy"
+                               class="form-control form-control-lg"
+                               placeholder="مثلاً مهندسی کامپیوتر" />
+
+                        <span asp-validation-for="FieldOfStudy"
+                              class="text-danger"></span>
+
+                    </div>
+
+                    <div class="col-md-6 mb-4">
+
+                        <label asp-for="Semester" class="form-label">
+                            ترم
+                            <span class="required-star">*</span>
+                        </label>
+
+                        <select asp-for="Semester"
+                                class="form-select form-select-lg">
+
+                            <option value="ترم ۱">ترم ۱</option>
+                            <option value="ترم ۲">ترم ۲</option>
+                            <option value="ترم ۳">ترم ۳</option>
+                            <option value="ترم ۴">ترم ۴</option>
+                            <option value="ترم ۵">ترم ۵</option>
+                            <option value="ترم ۶">ترم ۶</option>
+                            <option value="ترم ۷">ترم ۷</option>
+                            <option value="ترم ۸">ترم ۸</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-4">
+
+                        <label asp-for="CourseName" class="form-label">
+                            نام درس
+                            <span class="required-star">*</span>
+                        </label>
+
+                        <input asp-for="CourseName"
+                               class="form-control form-control-lg"
+                               placeholder="مثلاً ساختمان داده" />
+
+                    </div>
+
+                    <div class="col-md-6 mb-4">
+
+                        <label asp-for="ProfessorName" class="form-label">
+                            نام استاد
+                            <span class="required-star">*</span>
+                        </label>
+
+                        <input asp-for="ProfessorName"
+                               class="form-control form-control-lg"
+                               placeholder="مثلاً دکتر احمدی" />
+
+                    </div>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-4">
+
+                        <label asp-for="BookType" class="form-label">
+                            نوع فایل
+                            <span class="required-star">*</span>
+                        </label>
+
+                        <select asp-for="BookType"
+                                id="BookType"
+                                class="form-select form-select-lg">
+
+                            <option value="کتاب چاپی">
+                                کتاب چاپی
+                            </option>
+
+                            <option value="جزوه">
+                                جزوه دانشگاهی
+                            </option>
+
+                            <option value="PDF">
+                                فایل PDF
+                            </option>
+
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 mb-4">
+
+                        <label asp-for="Price" class="form-label">
+                            قیمت
+                            <span class="required-star">*</span>
+                        </label>
+
+                        <input asp-for="Price"
+                               class="form-control form-control-lg" />
+
+                    </div>
+
+                </div>
+
+                <div class="mb-4">
+
+                    <label asp-for="Description" class="form-label">
+                        توضیحات
+                        <span class="required-star">*</span>
+                    </label>
+
+                    <textarea asp-for="Description"
+                              rows="6"
+                              class="form-control"
+                              placeholder="توضیحات کامل آگهی را وارد کنید..."></textarea>
+
+                </div>
+
+                <!-- تصاویر -->
+
+                <div class="mb-5">
+
+                    <label class="form-label fw-bold">
+
+                        تصاویر جلد
+                        <span class="required-star">*</span>
+
+                    </label>
+
+                    <div class="upload-box">
+
+                        <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+
+                        <p>تصاویر جلد را انتخاب کنید</p>
+
+                        <small>تصویر اول به عنوان تصویر کارت آگهی نمایش داده می‌شود.</small>
+
+                        <br><br>
+
+                        <input asp-for="ImageFiles"
+                               id="images"
+                               type="file"
+                               multiple
+                               accept="image/*"
+                               hidden />
+
+                        <button type="button"
+                                class="btn btn-dark"
+                                onclick="document.getElementById('images').click()">
+
+                            انتخاب تصاویر
+
+                        </button>
+
+                    </div>
+
+                    <div class="mt-3">
+
+                        <strong id="selectedImages">
+
+                            هنوز تصویری انتخاب نشده است
+
+                        </strong>
+
+                    </div>
+
+                    <div id="previewContainer"
+                         class="image-preview-list mt-3">
+                    </div>
+                    @if (Model.Images != null && Model.Images.Any())
+                    {
+                        <div class="mb-4">
+
+                            <label class="form-label fw-bold">
+                                تصاویر فعلی
+                            </label>
+
+                            <div class="image-preview-list">
+
+                                @foreach (var image in Model.Images)
+                                {
+                                    <div class="preview-item" id="old-@image.Id">
+
+                                        <img src="@image.ImagePath" />
+
+                                        <button type="button"
+                                                class="remove-image existing-remove"
+                                                data-id="@image.Id">
+
+                                            ×
+
+                                        </button>
+
+                                    </div>
+                                }
+
+                            </div>
+
+                        </div>
+                    }
+                </div>
+
+                <!-- PDF -->
+
+                <div class="mb-5"
+                     id="pdfSection">
+
+                    <label asp-for="PdfFile"
+                           class="form-label">
+
+                        فایل PDF
+
+                    </label>
+
+                    <input asp-for="PdfFile"
+                           class="form-control"
+                           accept=".pdf" />
+
+                    <small class="text-muted">
+
+                        فقط زمانی که نوع فایل «فایل PDF» باشد نمایش داده می‌شود.
+
+                    </small>
+
+                </div>
+<div class="d-grid">
+
+    <button type="submit" class="btn btn-primary btn-lg">
+
+        <i class="fa-solid fa-circle-check"></i>
+
+        @(Model.Id == 0 ? "ثبت آگهی" : "ذخیره تغییرات")
+
+    </button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+
+@section Scripts
+{
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+
+        let selectedFiles = [];
+
+        const input = document.getElementById("images");
+        const preview = document.getElementById("previewContainer");
+        const counter = document.getElementById("selectedImages");
+
+        const pdfSection = document.getElementById("pdfSection");
+        const bookType = document.getElementById("BookType");
+                pdfSection.style.display = "none";
+
+        //----------------------------
+        // نمایش یا مخفی کردن PDF
+        //----------------------------
+                function togglePdf()
+                {
+                    if(bookType.value === "PDF")
+                    {
+                        pdfSection.style.display = "block";
+                    }
+                    else
+                    {
+                        pdfSection.style.display = "none";
+                    }
+                }
+
+        togglePdf();
+
+        bookType.addEventListener("change",togglePdf);
+                document.addEventListener("click", function (e) {
+
+            if (!e.target.classList.contains("existing-remove"))
+                return;
+
+            let id = e.target.dataset.id;
+
+            fetch("/Advertisements/DeleteImage?id=" + id,
+            {
+                method: "POST"
+            })
+            .then(r => r.json())
+            .then(result => {
+
+                if (result) {
+
+                    document.getElementById("old-" + id).remove();
+
+                }
+
+            });
+
+        });
+
+        //----------------------------
+        // انتخاب تصاویر
+        //----------------------------
+
+        input.addEventListener("change",function(){
+
+            for(let file of this.files)
+            {
+                selectedFiles.push(file);
+            }
+
+            this.value="";
+
+            renderImages();
+
+        });
+
+
+        //----------------------------
+        // پیش نمایش
+        //----------------------------
+
+        function renderImages(){
+
+            preview.innerHTML="";
+
+            if(selectedFiles.length===0)
+            {
+                counter.innerHTML="هنوز تصویری انتخاب نشده است";
+                return;
+            }
+
+            counter.innerHTML=
+                selectedFiles.length+" تصویر انتخاب شده است";
+
+            selectedFiles.forEach((file,index)=>{
+
+                const reader=new FileReader();
+
+                reader.onload=function(e){
+
+                    preview.innerHTML+=`
+
+                    <div class="preview-item">
+
+                        <img src="${e.target.result}">
+
+                        <button
+                            type="button"
+                            class="remove-image"
+                            onclick="removeImage(${index})">
+
+                            ×
+
+                        </button>
+
+                    </div>
+
+                    `;
+
+                }
+
+                reader.readAsDataURL(file);
+
+            });
+
+        }
+
+
+        //----------------------------
+        // حذف تصویر
+        //----------------------------
+
+        function removeImage(index){
+
+            selectedFiles.splice(index,1);
+
+            renderImages();
+
+        }
+
+
+        //----------------------------
+        // قبل از ثبت
+        //----------------------------
+
+        document
+        .getElementById("advertisementForm")
+        .addEventListener("submit",function(){
+
+            const dt=new DataTransfer();
+
+            selectedFiles.forEach(file=>{
+
+                dt.items.add(file);
+
+            });
+
+            input.files=dt.files;
+
+        });
+
+    </script>
+}

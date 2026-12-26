@@ -1,0 +1,144 @@
+﻿@model StudentMarket.Models.Advertisement
+@using System.Security.Claims
+
+@{
+    var currentUserId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+}
+
+
+<div class="advertisement-card">
+
+
+    <!-- Image -->
+
+    <div class="card-image">
+
+
+        <img src="@(string.IsNullOrEmpty(Model.ImagePath)
+                                 ? "/images/no-image.png"
+                                 : Model.ImagePath)"
+             alt="@Model.Title" />
+
+
+        <div class="category-badge">
+
+            @Model.Category?.Name
+
+        </div>
+
+
+        <button class="favorite-btn">
+
+            <i class="fa-regular fa-heart"></i>
+
+        </button>
+
+
+    </div>
+
+
+
+    <!-- Body -->
+
+    <div class="card-content">
+
+
+        <h5>
+
+            @Model.Title
+
+        </h5>
+
+
+
+        <p class="description">
+
+            @Model.Description
+
+        </p>
+
+
+
+        <div class="info-item">
+
+            <i class="fa-solid fa-building-columns"></i>
+
+            دانشگاه دانشجو
+
+        </div>
+
+
+
+        <div class="info-item">
+
+            <i class="fa-solid fa-calendar"></i>
+
+            @Model.CreatedAt.ToString("yyyy/MM/dd")
+
+        </div>
+
+
+
+        <div class="price">
+
+            @Model.Price.ToString("N0")
+
+            <span>
+                تومان
+            </span>
+
+        </div>
+
+
+
+
+        <div class="card-actions">
+
+
+            <a asp-controller="Advertisements"
+               asp-action="Details"
+               asp-route-id="@Model.Id"
+               class="view-btn">
+
+                مشاهده آگهی
+
+            </a>
+
+
+
+            @if (currentUserId == Model.UserId.ToString())
+            {
+
+                <div class="owner-actions">
+
+
+                    <a asp-controller="Advertisements"
+                       asp-action="Edit"
+                       asp-route-id="@Model.Id">
+
+                        ✏️
+
+                    </a>
+
+
+                    <a asp-controller="Advertisements"
+                       asp-action="Delete"
+                       asp-route-id="@Model.Id">
+
+                        🗑
+
+                    </a>
+
+
+                </div>
+
+            }
+
+
+        </div>
+
+
+    </div>
+
+
+</div>

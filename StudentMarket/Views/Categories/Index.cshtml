@@ -1,0 +1,42 @@
+﻿@model IEnumerable<StudentMarket.Models.Advertisement>
+
+<h2 class="mb-4">
+    @ViewBag.CategoryName
+</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-warning">
+        هنوز آگهی‌ای در این دسته ثبت نشده است.
+    </div>
+}
+else
+{
+    foreach (var item in Model)
+    {
+        <div class="card mb-3 shadow-sm">
+
+            <div class="card-body">
+
+                <h4>@item.Title</h4>
+
+                <p>@item.Description</p>
+
+                <h5 class="text-success">
+                    @item.Price تومان
+                </h5>
+
+                <a asp-controller="Advertisements"
+                   asp-action="Details"
+                   asp-route-id="@item.Id"
+                   class="btn btn-success">
+
+                    مشاهده آگهی
+
+                </a>
+
+            </div>
+
+        </div>
+    }
+}

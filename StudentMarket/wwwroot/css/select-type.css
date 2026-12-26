@@ -1,0 +1,262 @@
+﻿/*==============================
+      SELECT TYPE
+==============================*/
+
+.select-type-page {
+    padding: 70px 0 15px;
+    margin-bottom: 0;
+}
+
+/*==============================*/
+
+.select-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 22px;
+    border-radius: 40px;
+    background: #f8f9fa;
+    color: #198754;
+    font-weight: 700;
+    box-shadow: 0 8px 18px rgba(0,0,0,.08);
+}
+
+/*==============================*/
+
+.select-title {
+    margin-top: 25px;
+    font-size: 45px;
+    font-weight: 900;
+    color: #22303f;
+}
+
+/*==============================*/
+
+.select-subtitle {
+    color: #6c757d;
+    font-size: 18px;
+    margin-top: 18px;
+}
+
+/*==============================
+        CARD
+==============================*/
+
+.type-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 30px;
+    padding: 45px 35px;
+    text-align: center;
+    transition: .45s;
+    border: 1px solid rgba(0,0,0,.08);
+    box-shadow: 0 18px 35px rgba(0,0,0,.08);
+}
+
+    /*==============================*/
+
+    .type-card::before {
+        content: "";
+        position: absolute;
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        top: -70px;
+        right: -70px;
+        opacity: .18;
+    }
+
+    /*==============================*/
+
+    .type-card::after {
+        content: "";
+        position: absolute;
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        bottom: -45px;
+        left: -45px;
+        opacity: .15;
+    }
+
+    /*==============================*/
+
+    .type-card:hover {
+        transform: translateY(-12px);
+        box-shadow: 0 30px 55px rgba(0,0,0,.18);
+    }
+
+/*==============================*/
+
+.card-icon {
+    width: 95px;
+    height: 95px;
+    border-radius: 25px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    color: #fff;
+    margin-bottom: 28px;
+    box-shadow: 0 15px 25px rgba(0,0,0,.18);
+}
+
+/*==============================*/
+
+.type-card h3 {
+    font-size: 30px;
+    font-weight: 900;
+    margin-bottom: 20px;
+}
+
+/*==============================*/
+
+.type-card p {
+    line-height: 2;
+    min-height: 105px;
+    font-size: 15px;
+}
+
+/*==============================*/
+
+.card-btn {
+    border-radius: 50px;
+    padding: 12px 35px;
+    font-weight: 700;
+    transition: .35s;
+    border: none;
+}
+
+    .card-btn:hover {
+        transform: scale(1.06);
+    }
+
+/*==========================================
+        MARKETPLACE
+==========================================*/
+
+.marketplace-card {
+    background: linear-gradient(140deg,#f8f0d5 0%,#efe2b0 60%,#dcc06b 100%);
+}
+
+    .marketplace-card::before {
+        background: #7c5a00;
+    }
+
+    .marketplace-card::after {
+        background: #c9a227;
+    }
+
+    .marketplace-card h3 {
+        color: #5d4300;
+    }
+
+    .marketplace-card p {
+        color: #6a5730;
+    }
+
+    .marketplace-card .card-icon {
+        background: linear-gradient(145deg,#7c5a00,#a67c00);
+    }
+
+    .marketplace-card .card-btn {
+        background: #6d5200;
+        color: #fff;
+    }
+
+/*==========================================
+            BOOK
+==========================================*/
+
+.book-card {
+    background: linear-gradient(140deg,#eef4ff 0%,#dce9ff 60%,#b8d2ff 100%);
+}
+
+    .book-card::before {
+        background: #0d315d;
+    }
+
+    .book-card::after {
+        background: #2b5da6;
+    }
+
+    .book-card h3 {
+        color: #14345d;
+    }
+
+    .book-card p {
+        color: #4f6282;
+    }
+
+    .book-card .card-icon {
+        background: linear-gradient(145deg,#14345d,#24549a);
+    }
+
+    .book-card .card-btn {
+        background: #14345d;
+        color: #fff;
+    }
+
+/*==========================================
+            SERVICE
+==========================================*/
+
+.service-card {
+    background: linear-gradient(140deg,#ebfaf2 0%,#d6f3e3 55%,#b7e4c7 100%);
+}
+
+    .service-card::before {
+        background: #0b5136;
+    }
+
+    .service-card::after {
+        background: #198754;
+    }
+
+    .service-card h3 {
+        color: #0b5136;
+    }
+
+    .service-card p {
+        color: #4f7464;
+    }
+
+    .service-card .card-icon {
+        background: linear-gradient(145deg,#0b5136,#198754);
+    }
+
+    .service-card .card-btn {
+        background: #0b5136;
+        color: #fff;
+    }
+
+/*==============================*/
+
+.marketplace-card:hover {
+    background: linear-gradient(140deg,#fff6d9,#f3e19a,#d7b44a);
+}
+
+.book-card:hover {
+    background: linear-gradient(140deg,#f7faff,#e8f1ff,#c9defd);
+}
+
+.service-card:hover {
+    background: linear-gradient(140deg,#f2fff7,#dff8e9,#c3edd5);
+}
+
+/*==============================*/
+
+@media(max-width:992px) {
+
+    .type-card {
+        padding: 35px 25px;
+    }
+}
+
+@media(max-width:768px) {
+
+    .select-title {
+        font-size: 30px;
+    }
+}

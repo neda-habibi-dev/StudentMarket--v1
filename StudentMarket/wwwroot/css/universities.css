@@ -1,0 +1,663 @@
+﻿```css
+/* =========================================================
+   Universities Page
+   Clean • Classic • Academic • Responsive
+========================================================= */
+/* =========================
+   Base
+========================= */
+.universities-page {
+    width: 100%;
+    direction: rtl;
+    color: #1e293b;
+    background: #f8fafc;
+    padding-bottom: 70px;
+}
+
+.universities-page *,
+.universities-page *::before,
+.universities-page *::after {
+    box-sizing: border-box;
+}
+
+.universities-page .container {
+    width: min(1400px, calc(100% - 50px));
+    margin: 0 auto;
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+.universities-page .universities-hero {
+    position: relative;
+    width: 100%;
+    height: 330px;
+    overflow: hidden;
+    background: #172554;
+}
+
+    .universities-page .universities-hero img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+    }
+
+
+/* Overlay فقط روی خود بنر */
+
+.universities-page .hero-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+    background: linear-gradient( to bottom, rgba(15, 23, 42, .20), rgba(15, 23, 42, .62) );
+    color: #ffffff;
+}
+
+    .universities-page .hero-overlay h1 {
+        margin: 0 0 14px;
+        font-size: clamp(28px, 3vw, 42px);
+        font-weight: 800;
+        letter-spacing: -.5px;
+        color: #ffffff;
+    }
+
+    .universities-page .hero-overlay p {
+        max-width: 700px;
+        margin: 0;
+        font-size: 16px;
+        line-height: 2;
+        color: #f8fafc;
+    }
+
+
+
+/* =========================================================
+   TITLE
+========================================================= */
+
+.universities-title {
+    text-align: center;
+    padding: 48px 0 28px;
+}
+
+    .universities-title h2 {
+        margin: 0 0 12px;
+        color: #172554;
+        font-size: 27px;
+        font-weight: 800;
+    }
+
+    .universities-title p {
+        margin: 0 auto;
+        max-width: 720px;
+        color: #64748b;
+        font-size: 15px;
+        line-height: 2;
+    }
+
+
+/* =========================================================
+   UNIVERSITY LIST
+========================================================= */
+
+.universities-list {
+    padding: 10px 0 55px;
+}
+
+
+/* =========================================================
+   GRID
+   Desktop = 5 cards per row
+========================================================= */
+
+.universities-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 22px;
+    align-items: stretch;
+}
+
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.university-card {
+    min-width: 250px;
+    min-height: 350px;
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, .06);
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+    .university-card:hover {
+        transform: translateY(-5px);
+        border-color: #cbd5e1;
+        box-shadow: 0 15px 35px rgba(15, 23, 42, .12);
+    }
+
+
+/* =========================================================
+   LOGO AREA
+========================================================= */
+
+.university-logo {
+    width: 100%;
+    height: 150px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+    .university-logo img {
+        width: 105px;
+        height: 105px;
+        object-fit: contain;
+        display: block;
+    }
+
+
+/* =========================================================
+   CARD CONTENT
+========================================================= */
+
+.university-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 18px 17px 17px;
+}
+
+    .university-info h3 {
+        margin: 0;
+        min-height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: #172554;
+        font-size: 16px;
+        font-weight: 800;
+        line-height: 1.8;
+    }
+
+
+/* =========================================================
+   LOCATION
+========================================================= */
+
+.university-location {
+    min-height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin-top: 5px;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+    .university-location i {
+        color: #475569;
+        font-size: 12px;
+    }
+
+    .university-location span {
+        color: #94a3b8;
+    }
+
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.university-buttons {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 9px;
+    margin-top: auto;
+    padding-top: 16px;
+}
+
+    .university-buttons a,
+    .university-buttons .site-btn {
+        width: 100%;
+        min-height: 43px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 9px 12px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1.4;
+        white-space: nowrap;
+        transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
+    }
+
+
+/* =========================================================
+   UNIVERSITY WEBSITE BUTTON
+   Navy
+========================================================= */
+
+.site-btn {
+    color: #ffffff;
+    background: #172554;
+    border: 1px solid #172554;
+}
+
+    .site-btn i {
+        font-size: 13px;
+    }
+
+    .site-btn:hover {
+        background: #1e3a8a;
+        border-color: #1e3a8a;
+        color: #ffffff;
+        transform: translateY(-1px);
+    }
+
+
+/* =========================================================
+   ADS BUTTON
+   Slate
+========================================================= */
+
+.ads-btn {
+    color: #172554;
+    background: #eef2f7;
+    border: 1px solid #d7dee8;
+}
+
+    .ads-btn i {
+        color: #334155;
+        font-size: 13px;
+    }
+
+    .ads-btn:hover {
+        color: #ffffff;
+        background: #334155;
+        border-color: #334155;
+        transform: translateY(-1px);
+    }
+
+        .ads-btn:hover i {
+            color: #ffffff;
+        }
+
+
+/* =========================================================
+   DISABLED WEBSITE
+========================================================= */
+
+.site-btn.disabled {
+    cursor: default;
+    color: #94a3b8;
+    background: #f1f5f9;
+    border-color: #e2e8f0;
+}
+
+    .site-btn.disabled i {
+        color: #94a3b8;
+    }
+
+    .site-btn.disabled:hover {
+        color: #94a3b8;
+        background: #f1f5f9;
+        border-color: #e2e8f0;
+        transform: none;
+    }
+
+
+/* =========================================================
+   COOPERATION SECTION
+========================================================= */
+
+.cooperation-section {
+    padding: 45px 0 20px;
+}
+
+.cooperation-wrapper {
+    display: grid;
+    grid-template-columns: 40% 60%;
+    min-height: 430px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, .06);
+}
+
+
+/* =========================================================
+   COOPERATION IMAGE
+========================================================= */
+
+.cooperation-image {
+    min-height: 430px;
+    background: #e2e8f0;
+}
+
+    .cooperation-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+
+/* =========================================================
+   COOPERATION CONTENT
+========================================================= */
+
+.cooperation-content {
+    padding: 42px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #ffffff;
+}
+
+    .cooperation-content h2 {
+        margin: 0 0 12px;
+        color: #172554;
+        font-size: 25px;
+        font-weight: 800;
+    }
+
+    .cooperation-content > p {
+        margin: 0 0 25px;
+        color: #64748b;
+        font-size: 14px;
+        line-height: 2;
+    }
+
+
+    /* =========================================================
+   FORM
+========================================================= */
+
+    .cooperation-content form {
+        width: 100%;
+    }
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+    .form-grid input,
+    .cooperation-content textarea {
+        width: 100%;
+        border: 1px solid #dbe2ea;
+        background: #f8fafc;
+        color: #1e293b;
+        border-radius: 10px;
+        font-family: inherit;
+        font-size: 14px;
+        outline: none;
+        transition: border-color .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+
+    .form-grid input {
+        height: 48px;
+        padding: 0 14px;
+    }
+
+.cooperation-content textarea {
+    min-height: 125px;
+    resize: vertical;
+    padding: 13px 14px;
+    line-height: 1.9;
+}
+
+    .form-grid input::placeholder,
+    .cooperation-content textarea::placeholder {
+        color: #94a3b8;
+    }
+
+    .form-grid input:focus,
+    .cooperation-content textarea:focus {
+        background: #ffffff;
+        border-color: #64748b;
+        box-shadow: 0 0 0 3px rgba(51, 65, 85, .08);
+    }
+
+
+/* =========================================================
+   SUBMIT BUTTON
+========================================================= */
+
+.cooperation-content button {
+    width: 100%;
+    height: 50px;
+    margin-top: 13px;
+    border: none;
+    border-radius: 11px;
+    background: #172554;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+    .cooperation-content button:hover {
+        background: #1e3a8a;
+        transform: translateY(-1px);
+        box-shadow: 0 8px 18px rgba(23, 37, 84, .18);
+    }
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1200px) {
+
+    .universities-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .university-card {
+        min-height: 345px;
+    }
+}
+
+
+/* =========================================================
+   SMALL TABLET
+========================================================= */
+
+@media (max-width: 950px) {
+
+    .universities-page .container {
+        width: min(100% - 35px, 850px);
+    }
+
+    .universities-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .cooperation-wrapper {
+        grid-template-columns: 1fr;
+    }
+
+    .cooperation-image {
+        height: 260px;
+        min-height: 260px;
+    }
+
+    .cooperation-content {
+        padding: 30px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 680px) {
+
+    .universities-page .container {
+        width: calc(100% - 28px);
+    }
+
+    .universities-hero {
+        height: 250px;
+    }
+
+    .hero-overlay {
+        padding: 20px;
+    }
+
+        .hero-overlay h1 {
+            font-size: 27px;
+        }
+
+        .hero-overlay p {
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+    .universities-title {
+        padding: 35px 0 22px;
+    }
+
+        .universities-title h2 {
+            font-size: 23px;
+        }
+
+    .universities-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .university-card {
+        min-height: 330px;
+        border-radius: 15px;
+    }
+
+    .university-logo {
+        height: 125px;
+        padding: 15px;
+    }
+
+        .university-logo img {
+            width: 85px;
+            height: 85px;
+        }
+
+    .university-info {
+        padding: 14px 12px 13px;
+    }
+
+        .university-info h3 {
+            min-height: 45px;
+            font-size: 14px;
+        }
+
+    .university-location {
+        font-size: 12px;
+    }
+
+    .university-buttons {
+        gap: 7px;
+        padding-top: 12px;
+    }
+
+        .university-buttons a,
+        .university-buttons .site-btn {
+            min-height: 41px;
+            padding: 8px 7px;
+            font-size: 11.5px;
+        }
+
+    .cooperation-section {
+        padding-top: 30px;
+    }
+
+    .cooperation-image {
+        height: 220px;
+        min-height: 220px;
+    }
+
+    .cooperation-content {
+        padding: 25px 20px;
+    }
+
+        .cooperation-content h2 {
+            font-size: 21px;
+        }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =========================================================
+   VERY SMALL MOBILE
+========================================================= */
+
+@media (max-width: 430px) {
+
+    .universities-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .university-card {
+        min-height: 340px;
+    }
+
+    .university-logo {
+        height: 145px;
+    }
+
+        .university-logo img {
+            width: 100px;
+            height: 100px;
+        }
+
+    .university-buttons {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+        .university-buttons a,
+        .university-buttons .site-btn {
+            min-height: 45px;
+            font-size: 11px;
+        }
+}
+
+```

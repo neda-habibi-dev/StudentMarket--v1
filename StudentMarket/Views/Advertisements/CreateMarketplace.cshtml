@@ -1,0 +1,452 @@
+﻿@model StudentMarket.Models.Advertisement
+
+@{
+    ViewData["Title"] = "ثبت آگهی بازارچه";
+}
+
+<div class="container py-5">
+
+    <div class="market-form-card marketplace-theme">
+        <div class="market-form-header">
+
+            <h3>ثبت آگهی بازارچه</h3>
+
+            <p>
+                اطلاعات آگهی را کامل وارد کنید.
+            </p>
+
+        </div>
+
+        <div class="market-form-body">
+            <form id="advertisementForm"
+                  asp-action="@(Model.Id == 0 ? "Create" : "Edit")"
+                  method="post"
+                  enctype="multipart/form-data">
+                <input asp-for="Id" type="hidden" />
+                <input asp-for="CategoryId"
+                       type="hidden"
+                       value="1" />
+
+
+
+                <!-- عنوان -->
+
+                <div class="mb-4">
+
+                    <label asp-for="Title" class="form-label">
+                        عنوان آگهی <span class="required-star">*</span>
+                    </label>
+
+                    <input asp-for="Title"
+                           class="form-control form-control-lg"
+                           placeholder="مثلاً لپ تاپ ایسوس سالم" />
+
+                    <span asp-validation-for="Title"
+                          class="text-danger"></span>
+
+                </div>
+
+
+
+                <!-- دسته -->
+
+                <div class="mb-4">
+
+                    <label asp-for="ProductCategory" class="form-label">
+                        دسته کالا <span class="required-star">*</span>
+                    </label>
+
+                    <select asp-for="ProductCategory"
+                            class="form-select form-select-lg">
+
+                        <option selected>
+                            کالای دیجیتال
+                        </option>
+
+                        <option>
+                            پوشاک و کفش
+                        </option>
+
+                        <option>
+                            لوازم خوابگاه
+                        </option>
+
+                        <option>
+                            لوازم شخصی
+                        </option>
+
+                        <option>
+                            وسایل ورزشی
+                        </option>
+
+                        <option>
+                            سایر
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-4">
+
+                        <label asp-for="Price" class="form-label">
+                            قیمت <span class="required-star">*</span>
+                        </label>
+
+                        <input asp-for="Price"
+                               class="form-control form-control-lg"
+                               placeholder="مثلاً 2500000" />
+                        <span asp-validation-for="Price"
+                              class="text-danger"></span>
+                    </div>
+
+
+                    <div class="col-md-6 mb-4">
+
+                        <label asp-for="ProductCondition" class="form-label">
+                            وضعیت کالا <span class="required-star">*</span>
+                        </label>
+
+                        <select asp-for="ProductCondition"
+                                class="form-select form-select-lg">
+
+                            <option value="در حد نو">در حد نو</option>
+
+                            <option value="نو">نو</option>
+
+                            <option value="کارکرده">کارکرده</option>
+
+                        </select>
+
+                        <span asp-validation-for="ProductCondition"
+                              class="text-danger"></span>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="row">
+
+           
+
+                    <div class="col-md-6 mb-4">
+
+                        <label asp-for="City" class="form-label">
+                            شهر <span class="required-star">*</span>
+                        </label>
+
+                        <input asp-for="City"
+                               class="form-control form-control-lg"
+                               placeholder="مثلاً اصفهان" />
+                    <span asp-validation-for="City"
+                          class="text-danger"></span>
+                    </div>
+
+                </div>
+
+
+
+                <div class="mb-4">
+
+                    <label asp-for="DeliveryMethod"
+                           class="form-label">
+
+                        روش تحویل
+
+                    </label>
+
+                    <select asp-for="DeliveryMethod"
+                            class="form-select form-select-lg">
+
+                        <option selected>
+
+                            حضوری
+
+                        </option>
+
+                        <option>
+
+                            ارسال با پست
+
+                        </option>
+
+                        <option>
+
+                            هر دو
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <div class="mb-4">
+
+                    <label asp-for="Description" class="form-label">
+                        توضیحات <span class="required-star">*</span>
+                    </label>
+
+                    <textarea asp-for="Description"
+                              rows="6"
+                              class="form-control"
+                              placeholder="هر اطلاعاتی که لازم است خریدار بداند را بنویسید..."></textarea>
+                <span asp-validation-for="Description"
+                      class="text-danger"></span>
+                </div>
+
+
+
+                <!-- تصاویر -->
+
+                <div class="mb-5">
+
+                    <label class="form-label fw-bold">
+                        تصاویر کالا <span class="required-star">*</span>
+                    </label>
+
+                    <div class="upload-box" id="uploadBox">
+
+                        <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+
+                        <p class="mb-1">
+
+                            تصاویر را اینجا رها کنید
+
+                        </p>
+
+                        <small>
+
+                            یا روی دکمه زیر کلیک کنید
+
+                        </small>
+
+                        <br><br>
+
+                        <input asp-for="ImageFiles"
+                               id="images"
+                               type="file"
+                               accept="image/*"
+                               multiple
+                               hidden />
+
+                        <button type="button"
+                                class="btn btn-dark"
+                                onclick="document.getElementById('images').click()">
+
+                            انتخاب تصاویر
+
+                        </button>
+
+                    </div>
+
+                    <div class="mt-3">
+
+                        <strong id="selectedImages">
+
+                            هنوز تصویری انتخاب نشده است
+
+                        </strong>
+
+                    </div>
+
+                    <div id="previewContainer"
+                         class="image-preview-list mt-3">
+                    </div>
+                    @if (Model.Images != null && Model.Images.Any())
+                    {
+                        <div class="row mb-4">
+
+                            @foreach (var img in Model.Images)
+                            {
+                                <div class="col-3 mb-3" id="old-@img.Id">
+
+                                    <div class="position-relative">
+
+                                        <img src="@img.ImagePath"
+                                             class="img-thumbnail w-100" />
+
+                                        <button type="button"
+                                                class="btn btn-danger btn-sm existing-remove"
+                                                data-id="@img.Id"
+                                                style="position:absolute;top:5px;right:5px;">
+                                            ×
+                                        </button>
+
+                                    </div>
+
+                                </div>
+                            }
+
+                        </div>
+                    }
+
+            <input type="hidden" id="ImagesData" name="ImagesData" />
+                    <span asp-validation-for="ImageFiles"
+                          class="text-danger"></span>
+                    <div class="d-grid">
+
+                        <button type="submit"
+                                class="btn btn-primary btn-lg">
+
+                            <i class="fa-solid fa-circle-check"></i>
+
+                            @(Model.Id == 0 ? "انتشار آگهی" : "ذخیره تغییرات")
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>   <!-- market-form-body -->
+
+        </div>   <!-- market-form-card -->
+
+    </div>   <!-- container -->>
+
+@section Scripts
+{
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+
+        let selectedFiles = [];
+
+        const input = document.getElementById("images");
+        const preview = document.getElementById("previewContainer");
+        const counter = document.getElementById("selectedImages");
+
+        input.addEventListener("change", function () {
+
+            for (let file of this.files) {
+
+                selectedFiles.push(file);
+
+            }
+
+            this.value = "";
+
+            renderImages();
+
+        });
+
+        function renderImages() {
+
+            preview.innerHTML = "";
+
+            counter.innerHTML =
+                selectedFiles.length + " تصویر انتخاب شده است";
+
+            selectedFiles.forEach((file,index)=>{
+
+                const reader = new FileReader();
+
+                reader.onload = function(e){
+
+                    preview.innerHTML +=
+                    `
+                    <div class="preview-item">
+
+                        <img src="${e.target.result}"/>
+
+                        <button
+                            type="button"
+                            class="remove-image"
+                            onclick="removeImage(${index})">
+
+                            ×
+
+                        </button>
+
+                    </div>
+                    `;
+
+                }
+
+                reader.readAsDataURL(file);
+
+            });
+
+        }
+
+        function removeImage(index){
+
+            selectedFiles.splice(index,1);
+
+            renderImages();
+
+        }
+
+                     document
+                .getElementById("advertisementForm")
+                .addEventListener("submit", function () {
+
+                    const dt = new DataTransfer();
+
+                    selectedFiles.forEach(file => {
+
+                        dt.items.add(file);
+
+                    });
+
+                    document.getElementById("images").files = dt.files;
+
+                });
+                                 function removeOldImage(id)
+                    {
+                        fetch("/Advertisements/DeleteImage/" + id,
+                        {
+                            method:"POST"
+                        })
+                        .then(r=>r.json())
+                        .then(result=>{
+
+                            if(result.success){
+
+                                document
+                                .getElementById("old-"+id)
+                                .remove();
+
+                            }
+
+                        });
+
+                    }
+
+                                        document.addEventListener("click",function(e){
+
+                        if(!e.target.classList.contains("existing-remove"))
+                            return;
+
+                        let id=e.target.dataset.id;
+
+                        fetch("/Advertisements/DeleteImage?id="+id,{
+
+                            method:"POST"
+
+                        })
+                        .then(r=>r.json())
+                        .then(result=>{
+
+                            if(result){
+
+                                e.target.parentElement.remove();
+
+                            }
+
+                        });
+
+                    });
+    </script>
+
+}

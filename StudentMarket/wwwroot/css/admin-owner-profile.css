@@ -1,0 +1,289 @@
+﻿.owner-profile-page {
+    direction: rtl;
+    padding: 30px;
+    background: #F5F2EB;
+    min-height: calc(100vh - 80px);
+}
+
+
+/* Header */
+
+.owner-profile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+    .owner-profile-header h1 {
+        margin: 0;
+        font-size: 28px;
+        font-weight: 800;
+        color: #222;
+    }
+
+    .owner-profile-header p {
+        margin: 8px 0 0;
+        color: #777;
+    }
+
+
+/* Owner Badge */
+
+.owner-badge {
+    background: #222;
+    color: #f5c451;
+    padding: 12px 20px;
+    border-radius: 14px;
+    font-weight: 700;
+}
+
+    .owner-badge i {
+        margin-left: 7px;
+    }
+
+
+/* Card */
+
+.owner-profile-card {
+    background: #fff;
+    border-radius: 24px;
+    padding: 35px;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 45px;
+    box-shadow: 0 10px 35px rgba(0,0,0,.08);
+}
+
+
+/* Avatar */
+
+.owner-avatar-section {
+    text-align: center;
+    border-left: 1px solid #eee;
+    padding-left: 35px;
+}
+
+.owner-avatar-wrapper {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 15px;
+}
+
+.owner-avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid #f5c451;
+}
+
+
+.owner-status {
+    display: inline-block;
+    background: #fff7d6;
+    color: #9b7200;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+    .owner-status i {
+        margin-left: 5px;
+    }
+
+
+.owner-description {
+    color: #777;
+    line-height: 1.9;
+    margin-top: 18px;
+}
+
+
+/* Form */
+
+.owner-form-section {
+    max-width: 800px;
+    width: 100%;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 700;
+        color: #333;
+    }
+
+
+.input-wrapper {
+    position: relative;
+}
+
+    .input-wrapper i {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #777;
+    }
+
+
+    .input-wrapper input {
+        width: 100%;
+        height: 50px;
+        border: 1px solid #ddd;
+        border-radius: 12px;
+        padding: 0 45px 0 15px;
+        outline: none;
+        transition: .2s;
+        font-family: inherit;
+    }
+
+
+        .input-wrapper input:focus {
+            border-color: #c99a00;
+            box-shadow: 0 0 0 3px rgba(201,154,0,.12);
+        }
+
+
+.form-group small {
+    display: block;
+    color: #888;
+    margin-top: 6px;
+}
+
+
+/* Owner Info */
+
+.owner-info-box {
+    background: #f8f8f8;
+    border-radius: 15px;
+    padding: 18px;
+    margin: 25px 0;
+    display: flex;
+    gap: 45px;
+}
+
+
+    .owner-info-box div {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+
+    .owner-info-box i {
+        color: #c99a00;
+    }
+
+
+    .owner-info-box span {
+        color: #777;
+    }
+
+
+    .owner-info-box strong {
+        color: #222;
+    }
+
+
+/* Buttons */
+
+.owner-form-actions {
+    display: flex;
+    gap: 12px;
+}
+
+
+.owner-save-btn,
+.owner-back-btn {
+    border: none;
+    min-height: 50px;
+    padding: 0 25px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+
+.owner-save-btn {
+    background: #198754;
+    color: #fff;
+}
+
+
+.owner-back-btn {
+    background: #eee;
+    color: #333;
+}
+
+
+.owner-save-btn:hover {
+    background: #157347;
+}
+
+
+.owner-back-btn:hover {
+    background: #ddd;
+}
+
+
+/* Mobile */
+
+@media (max-width: 900px) {
+
+    .owner-profile-card {
+        grid-template-columns: 1fr;
+    }
+
+    .owner-avatar-section {
+        border-left: none;
+        border-bottom: 1px solid #eee;
+        padding: 0 0 30px;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .owner-profile-page {
+        padding: 15px;
+    }
+
+    .owner-profile-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .owner-info-box {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .owner-form-actions {
+        flex-direction: column;
+    }
+}

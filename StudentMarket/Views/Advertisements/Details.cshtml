@@ -1,0 +1,232 @@
+﻿@model StudentMarket.Models.Advertisement
+
+@{
+    ViewData["Title"] = "جزئیات آگهی";
+}
+
+<div class="advertisement-details-page">
+
+    <div class="container py-5">
+
+        <div class="details-card">
+
+            <div class="row g-4">
+
+                <!-- تصویر -->
+                <div class="col-lg-5">
+
+                    <div class="advertisement-image-box">
+
+                        @if (Model.Images != null && Model.Images.Any())
+                        {
+                            <img id="mainImage"
+                                 src="@Model.Images.First().ImagePath"
+                                 class="main-ad-image" />
+
+                            <div class="thumb-list mt-3">
+
+                                @foreach (var image in Model.Images)
+                                {
+                                    <img src="@image.ImagePath"
+                                         class="thumb-image"
+                                         onclick="changeImage('@image.ImagePath')" />
+                                }
+
+                            </div>
+                        }
+                        else
+                        {
+                            <img src="/images/no-image.png"
+                                 class="main-ad-image" />
+                        }
+
+                    </div>
+
+                </div>
+
+
+                <!-- اطلاعات -->
+                <div class="col-lg-7">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <span class="category-badge">
+
+                            @Model.Category?.Name
+
+                        </span>
+
+                        <!-- علاقه مندی -->
+                        <button class="favorite-btn">
+
+                            <i class="fa-regular fa-heart"></i>
+
+                        </button>
+
+                    </div>
+
+                    <h1 class="advertisement-title">
+
+                        @Model.Title
+
+                    </h1>
+
+                    <div class="text-muted mb-3">
+
+                        <i class="fa-solid fa-calendar-days"></i>
+
+                        @Model.CreatedAt.ToString("yyyy/MM/dd")
+
+                    </div>
+
+                    <div class="price-box">
+
+                        @Model.Price.ToString("N0") تومان
+
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <h5 class="section-title">
+
+                        مشخصات آگهی
+
+                    </h5>
+
+                    @if (Model.CategoryId == 1)
+                    {
+                        <div class="details-grid">
+
+                            <div><i class="fa-solid fa-box"></i> دسته کالا : @Model.ProductCategory</div>
+
+                            <div><i class="fa-solid fa-circle-check"></i> وضعیت : @Model.ProductCondition</div>
+
+                            <div><i class="fa-solid fa-building-columns"></i> دانشگاه : @Model.University</div>
+
+                            <div><i class="fa-solid fa-location-dot"></i> شهر : @Model.City</div>
+
+                            <div><i class="fa-solid fa-truck"></i> روش تحویل : @Model.DeliveryMethod</div>
+
+                        </div>
+                    }
+
+                    @if (Model.CategoryId == 3)
+                    {
+                        <div class="details-grid">
+
+                            <div><i class="fa-solid fa-building-columns"></i> دانشگاه : @Model.University</div>
+
+                            <div><i class="fa-solid fa-graduation-cap"></i> رشته : @Model.FieldOfStudy</div>
+
+                            <div><i class="fa-solid fa-book"></i> درس : @Model.CourseName</div>
+
+                            <div><i class="fa-solid fa-user"></i> استاد : @Model.ProfessorName</div>
+
+                            <div><i class="fa-solid fa-calendar"></i> ترم : @Model.Semester</div>
+
+                            <div><i class="fa-solid fa-file"></i> نوع : @Model.BookType</div>
+
+                        </div>
+
+                        @if (!string.IsNullOrEmpty(Model.PdfPath))
+                        {
+                            <a href="@Model.PdfPath"
+                               target="_blank"
+                               class="btn btn-primary mt-3">
+
+                                <i class="fa-solid fa-file-pdf"></i>
+
+                                دانلود فایل PDF
+
+                            </a>
+                        }
+                    }
+
+                    @if (Model.CategoryId == 5)
+                    {
+                        <div class="details-grid">
+
+                            <div>
+
+                                <i class="fa-solid fa-briefcase"></i>
+
+                                دسته خدمت : @Model.ServiceCategory
+
+                            </div>
+
+                            <div>
+
+                                <i class="fa-solid fa-clock"></i>
+
+                                مدت انجام : @Model.ServiceDuration
+
+                            </div>
+
+                        </div>
+                    }
+
+                    <div class="divider"></div>
+
+                    <h5 class="section-title">
+
+                        توضیحات آگهی
+
+                    </h5>
+
+                    <p class="description-text">
+
+                        @Model.Description
+
+                    </p>
+
+                    <div class="seller-box">
+
+                        <i class="fa-solid fa-user-large"></i>
+
+                        <span>
+
+                            فروشنده @Model.User?.FullName
+
+
+                        </span>
+
+                    </div>
+
+                    <div class="action-buttons">
+
+                        <button class="btn contact-btn">
+
+                            <i class="fa-solid fa-phone"></i>
+
+                            @Model.User?.FullName 
+                        </button>
+                        <a asp-controller="Chats"
+                           asp-action="Start"
+                           asp-route-advertisementId="@Model.Id"
+                           class="btn chat-btn">
+
+                            <i class="fa-solid fa-comments"></i>
+
+                            شروع گفتگو
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+
+@section Scripts {
+    <script>
+        function changeImage(src){
+            document.getElementById("mainImage").src = src;
+        }
+    </script>
+}

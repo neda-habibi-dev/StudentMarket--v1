@@ -1,0 +1,481 @@
+﻿@model StudentMarket.Models.ViewModels.DashboardViewModel
+
+@{
+    ViewData["Title"] = "پنل کاربری";
+}
+
+<link rel="stylesheet" href="~/css/profile.css" />
+
+<div class="profile-dashboard">
+
+    ```
+    <div class="profile-layout">
+
+
+        <!-- =====================================
+         SIDEBAR
+         کارت کاربر
+    ====================================== -->
+
+        <aside class="profile-sidebar">
+
+            <div class="profile-user-card">
+
+
+                <!-- تصویر کاربر -->
+
+                <div class="profile-avatar-area">
+
+                    <img src="@(string.IsNullOrWhiteSpace(Model.User.ProfileImage)
+                                                          ? "/images/default-user.jpg"
+                                                          : Model.User.ProfileImage)"
+                         class="profile-avatar"
+                         alt="@Model.User.FullName" />
+
+
+                    <span class="profile-status">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                        @(Model.User.IsActive
+                            ? "عضو فعال دانشجو مارکت"
+                            : "حساب غیرفعال")
+
+                    </span>
+
+                </div>
+
+
+
+                <!-- نام -->
+
+                <div class="profile-name">
+
+                    <h2>
+                        @Model.User.FullName
+                    </h2>
+
+                    <p>
+                        @(Model.User.University?.Name ?? "دانشجو")
+                    </p>
+
+                </div>
+
+
+
+                <!-- اطلاعات -->
+
+                <div class="profile-info">
+
+
+                    <!-- ایمیل -->
+
+                    <div class="profile-row">
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                        <div>
+
+                            <span>
+                                ایمیل
+                            </span>
+
+                            <strong>
+                                @(string.IsNullOrWhiteSpace(Model.User.Email)
+                                    ? "ثبت نشده"
+                                    : Model.User.Email)
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- موبایل -->
+
+                    <div class="profile-row">
+
+                        <i class="fa-solid fa-phone"></i>
+
+                        <div>
+
+                            <span>
+                                شماره تماس
+                            </span>
+
+                            <strong>
+                                @(string.IsNullOrWhiteSpace(Model.User.PhoneNumber)
+                                    ? "ثبت نشده"
+                                    : Model.User.PhoneNumber)
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- دانشگاه -->
+
+                    <div class="profile-row">
+
+                        <i class="fa-solid fa-building-columns"></i>
+
+                        <div>
+
+                            <span>
+                                دانشگاه
+                            </span>
+
+                            <strong>
+                                @(Model.User.University?.Name ?? "ثبت نشده")
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- رشته -->
+
+                    <div class="profile-row">
+
+                        <i class="fa-solid fa-graduation-cap"></i>
+
+                        <div>
+
+                            <span>
+                                رشته تحصیلی
+                            </span>
+
+                            <strong>
+                                @(string.IsNullOrWhiteSpace(Model.User.FieldOfStudy)
+                                    ? "ثبت نشده"
+                                    : Model.User.FieldOfStudy)
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- شماره دانشجویی -->
+
+                    <div class="profile-row">
+
+                        <i class="fa-solid fa-id-card"></i>
+
+                        <div>
+
+                            <span>
+                                شماره دانشجویی
+                            </span>
+
+                            <strong>
+                                @(string.IsNullOrWhiteSpace(Model.User.StudentNumber)
+                                    ? "ثبت نشده"
+                                    : Model.User.StudentNumber)
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- مقطع -->
+
+                    <div class="profile-row">
+
+                        <i class="fa-solid fa-layer-group"></i>
+
+                        <div>
+
+                            <span>
+                                مقطع تحصیلی
+                            </span>
+
+                            <strong>
+                                @(string.IsNullOrWhiteSpace(Model.User.Degree)
+                                    ? "ثبت نشده"
+                                    : Model.User.Degree)
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- ترم -->
+
+                    <div class="profile-row">
+
+                        <i class="fa-solid fa-calendar"></i>
+
+                        <div>
+
+                            <span>
+                                ترم تحصیلی
+                            </span>
+
+                            <strong>
+                                @(string.IsNullOrWhiteSpace(Model.User.Semester)
+                                    ? "ثبت نشده"
+                                    : Model.User.Semester)
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- ویرایش -->
+
+                <a asp-controller="Profile"
+                   asp-action="EditProfile"
+                   class="profile-edit-btn">
+
+                    <i class="fa-solid fa-user-pen"></i>
+
+                    ویرایش پروفایل
+
+                </a>
+
+
+            </div>
+
+        </aside>
+
+
+
+        <!-- =====================================
+         MAIN CONTENT
+    ====================================== -->
+
+        <main class="profile-main">
+
+
+            <!-- =================================
+             PAGE HEADER
+        ================================== -->
+
+            <section class="profile-main-header">
+
+                <div>
+
+                    <span class="profile-welcome">
+                        پنل کاربری
+                    </span>
+
+                    <h1>
+                        سلام @Model.User.FirstName عزیز 
+                    </h1>
+
+                    <p>
+                        از این بخش می‌توانید آگهی‌ها و فعالیت‌های خود را مدیریت کنید.
+                    </p>
+
+                </div>
+
+
+                <a asp-controller="Advertisements"
+                   asp-action="SelectType"
+                   class="new-ad-btn">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    ثبت آگهی جدید
+
+                </a>
+
+            </section>
+
+
+
+            <!-- =================================
+             STATISTICS
+        ================================== -->
+
+            <section class="profile-statistics">
+
+
+                <div class="profile-stat-card green">
+
+                    <div class="stat-icon">
+
+                        <i class="fa-solid fa-bullhorn"></i>
+
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            @Model.AdvertisementCount
+                        </strong>
+
+                        <span>
+                            آگهی های من
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="profile-stat-card gold">
+
+                    <div class="stat-icon">
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            @Model.MessageCount
+                          
+                        </strong>
+
+                        <span>
+                            پیام ها
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="profile-stat-card red">
+
+                    <div class="stat-icon">
+
+                        <i class="fa-solid fa-heart"></i>
+
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            @Model.FavoriteCount
+                        </strong>
+
+                        <span>
+                            علاقه مندی ها
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+
+                
+
+
+            </section>
+
+
+
+            <!-- =================================
+             MY ADS
+        ================================== -->
+
+            <section class="profile-section">
+
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2>
+                            آگهی های من
+                        </h2>
+
+                        <p>
+                            مدیریت آگهی های ثبت شده شما
+                        </p>
+
+                    </div>
+
+
+                    <a asp-controller="Advertisements"
+                       asp-action="SelectType"
+                       class="new-ad-btn">
+
+                        <i class="fa-solid fa-plus"></i>
+
+                        ثبت آگهی جدید
+
+                    </a>
+
+                </div>
+
+
+
+                @if (Model.Advertisements != null &&
+                     Model.Advertisements.Any())
+                {
+
+                    <div class="profile-ad-grid">
+
+                        @foreach (var item in Model.Advertisements)
+                        {
+
+                            <partial name="Partials/_AdvertisementCard"
+                                     model="item" />
+
+                        }
+
+                    </div>
+
+                }
+                else
+                {
+
+                    <div class="empty-profile-box">
+
+                        <i class="fa-solid fa-box-open"></i>
+
+                        <h3>
+                            هنوز آگهی ثبت نکرده اید
+                        </h3>
+
+                        <p>
+                            اولین آگهی خود را در دانشجو مارکت ثبت کنید.
+                        </p>
+
+                        <a asp-controller="Advertisements"
+                           asp-action="SelectType">
+
+                            <i class="fa-solid fa-plus"></i>
+
+                            ثبت اولین آگهی
+
+                        </a>
+
+                    </div>
+
+                }
+
+
+            </section>
+
+
+        </main>
+
+
+    </div>
+    ```
+
+</div>

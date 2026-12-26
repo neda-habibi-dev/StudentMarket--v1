@@ -1,0 +1,151 @@
+﻿@{
+    ViewData["Title"] = "انتخاب نوع آگهی";
+}
+
+<section class="select-type-page">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="select-badge">
+
+                <i class="fa-solid fa-circle-plus"></i>
+
+                ثبت آگهی
+
+            </span>
+
+            <h1 class="select-title">
+
+                نوع آگهی خود را انتخاب کنید
+
+            </h1>
+
+            <p class="select-subtitle">
+
+                دسته مناسب را انتخاب کنید تا فرم اختصاصی همان بخش برای شما نمایش داده شود.
+
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <!-- بازارچه -->
+
+            <div class="col-lg-4">
+
+                <div class="type-card marketplace-card">
+
+                    <div class="card-icon">
+
+                        <i class="fa-solid fa-store"></i>
+
+                    </div>
+
+                    <h3>
+
+                        بازارچه
+
+                    </h3>
+
+                    <p>
+
+                        خرید و فروش انواع کالاهای دانشجویی، لپ‌تاپ، موبایل، لوازم خوابگاه، پوشاک و ...
+
+                    </p>
+
+                    <a asp-controller="Advertisements"
+                       asp-action="CreateMarketplace"
+                       class="btn card-btn">
+
+                        ورود به بازارچه
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- جزوه -->
+
+            <div class="col-lg-4">
+
+                <div class="type-card book-card">
+
+                    <div class="card-icon">
+
+                        <i class="fa-solid fa-book-open"></i>
+
+                    </div>
+
+                    <h3>
+
+                        جزوه و کتاب
+
+                    </h3>
+
+                    <p>
+
+                        خرید، فروش و اشتراک‌گذاری کتاب، جزوه، فایل PDF و منابع آموزشی دانشگاهی.
+
+                    </p>
+
+                    <a asp-controller="Advertisements"
+                       asp-action="CreateBook"
+                       class="btn card-btn">
+
+                        ورود به بخش کتاب
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- خدمات -->
+
+            <div class="col-lg-4">
+
+                <div class="type-card service-card">
+
+                    <div class="card-icon">
+
+                        <i class="fa-solid fa-screwdriver-wrench"></i>
+
+                    </div>
+
+                    <h3>
+
+                        خدمات
+
+                    </h3>
+
+                    <p>
+
+                        تدریس خصوصی، طراحی پروژه، تایپ، ترجمه، برنامه‌نویسی و خدمات دانشجویی.
+
+                    </p>
+
+                    <a asp-controller="Advertisements"
+                       asp-action="CreateService"
+                       class="btn card-btn">
+
+                        ورود به خدمات
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+@section Styles
+{
+    <link rel="stylesheet" href="~/css/select-type.css" asp-append-version="true" />
+}

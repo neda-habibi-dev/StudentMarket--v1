@@ -1,0 +1,497 @@
+﻿```css
+/* =========================================================
+   GUIDE PAGE
+   کاملاً مستقل از صفحات دیگر
+   White + Champagne Gold
+   Gold: #B99A67
+   ========================================================= */
+.guide-page {
+    --guide-gold: #B99A67;
+    --guide-gold-light: #d3bd96;
+    --guide-gold-soft: #f3ede3;
+    --guide-white: #ffffff;
+    --guide-bg: #faf9f7;
+    --guide-text: #303030;
+    --guide-muted: #77736d;
+    direction: rtl;
+    width: 100%;
+    background: #ffffff;
+    color: var(--guide-text);
+    font-family: Tahoma, Arial, sans-serif;
+}
+
+
+/* =========================================================
+   RESET فقط داخل صفحه
+   ========================================================= */
+
+.guide-page *,
+.guide-page *::before,
+.guide-page *::after {
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   CONTAINER
+   ========================================================= */
+
+.guide-page .guide-container {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+
+/* =========================================================
+   HERO
+   فقط تصویر - بدون متن
+   ========================================================= */
+
+.guide-page .guide-hero {
+    width: 100%;
+    height: 470px;
+    overflow: hidden;
+    background: #f5f3ef;
+}
+
+
+    .guide-page .guide-hero img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        margin: 0;
+        padding: 0;
+        border: none;
+    }
+
+
+/* =========================================================
+   INTRO
+   ========================================================= */
+
+.guide-page .guide-intro {
+    padding: 70px 0 60px;
+    background: #ffffff;
+}
+
+
+/* =========================================================
+   HEADING
+   ========================================================= */
+
+.guide-page .guide-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+
+.guide-page .guide-label {
+    display: inline-block;
+    padding: 7px 18px;
+    border-radius: 30px;
+    background: var(--guide-gold-soft);
+    border: 1px solid rgba(185,154,103,.35);
+    color: var(--guide-gold);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+.guide-page .guide-heading h1 {
+    margin: 18px 0 12px;
+    color: #33302c;
+    font-size: 32px;
+    font-weight: 900;
+}
+
+
+.guide-page .guide-line {
+    width: 55px;
+    height: 3px;
+    margin: 0 auto;
+    border-radius: 10px;
+    background: var(--guide-gold);
+}
+
+
+/* =========================================================
+   INTRO TEXT
+   ========================================================= */
+
+.guide-page .guide-intro-text {
+    max-width: 850px;
+    margin: 0 auto;
+    text-align: center;
+    color: var(--guide-muted);
+    font-size: 14px;
+    line-height: 2.2;
+}
+
+
+/* =========================================================
+   STEPS
+   ========================================================= */
+
+.guide-page .guide-steps {
+    padding: 65px 0;
+    background: var(--guide-bg);
+    border-top: 1px solid #eee9e1;
+    border-bottom: 1px solid #eee9e1;
+}
+
+
+/* =========================================================
+   SECTION TITLE
+   ========================================================= */
+
+.guide-page .guide-section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+
+    .guide-page .guide-section-title span {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--guide-gold);
+        font-size: 12px;
+        font-weight: 800;
+    }
+
+
+    .guide-page .guide-section-title h2 {
+        margin: 0;
+        color: #34312d;
+        font-size: 25px;
+        font-weight: 900;
+    }
+
+
+/* =========================================================
+   STEP GRID
+   ========================================================= */
+
+.guide-page .guide-step-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+
+/* =========================================================
+   STEP CARD
+   ========================================================= */
+
+.guide-page .guide-step-card {
+    position: relative;
+    padding: 30px 22px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #ebe5dc;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.04);
+    transition: .3s;
+}
+
+
+    .guide-page .guide-step-card:hover {
+        transform: translateY(-6px);
+        border-color: rgba(185,154,103,.55);
+        box-shadow: 0 15px 35px rgba(0,0,0,.08);
+    }
+
+
+/* =========================================================
+   STEP NUMBER
+   ========================================================= */
+
+.guide-page .guide-step-number {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--guide-gold);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   STEP ICON
+   ========================================================= */
+
+.guide-page .guide-step-icon {
+    width: 62px;
+    height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    border-radius: 17px;
+    background: var(--guide-gold-soft);
+    border: 1px solid rgba(185,154,103,.30);
+    color: var(--guide-gold);
+    font-size: 23px;
+}
+
+
+.guide-page .guide-step-card h3 {
+    margin: 0 0 12px;
+    color: #37332e;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+
+.guide-page .guide-step-card p {
+    margin: 0;
+    color: var(--guide-muted);
+    font-size: 12px;
+    line-height: 2;
+}
+
+
+/* =========================================================
+   HOW TO SECTION
+   ========================================================= */
+
+.guide-page .guide-how {
+    padding: 70px 0;
+    background: #ffffff;
+}
+
+
+/* =========================================================
+   HOW GRID
+   ========================================================= */
+
+.guide-page .guide-how-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+
+/* =========================================================
+   HOW CARD
+   ========================================================= */
+
+.guide-page .guide-how-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 25px;
+    background: #ffffff;
+    border: 1px solid #ebe5dc;
+    border-radius: 18px;
+    transition: .3s;
+}
+
+
+    .guide-page .guide-how-card:hover {
+        border-color: rgba(185,154,103,.55);
+        box-shadow: 0 10px 30px rgba(0,0,0,.06);
+        transform: translateY(-3px);
+    }
+
+
+/* =========================================================
+   HOW ICON
+   ========================================================= */
+
+.guide-page .guide-how-icon {
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: var(--guide-gold-soft);
+    color: var(--guide-gold);
+    font-size: 19px;
+}
+
+
+.guide-page .guide-how-card h3 {
+    margin: 2px 0 8px;
+    color: #35312c;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+
+.guide-page .guide-how-card p {
+    margin: 0;
+    color: var(--guide-muted);
+    font-size: 12px;
+    line-height: 2;
+}
+
+
+/* =========================================================
+   TIPS
+   ========================================================= */
+
+.guide-page .guide-tips {
+    padding: 60px 0;
+    background: #ffffff;
+}
+
+
+/* =========================================================
+   TIP BOX
+   ========================================================= */
+
+.guide-page .guide-tip-box {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 30px;
+    background: #faf8f4;
+    border: 1px solid #ebe3d7;
+    border-right: 4px solid var(--guide-gold);
+    border-radius: 20px;
+}
+
+
+/* =========================================================
+   TIP ICON
+   ========================================================= */
+
+.guide-page .guide-tip-icon {
+    flex-shrink: 0;
+    width: 62px;
+    height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background: var(--guide-gold);
+    color: #ffffff;
+    font-size: 23px;
+}
+
+
+/* =========================================================
+   TIP TEXT
+   ========================================================= */
+
+.guide-page .guide-tip-box span {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--guide-gold);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+
+.guide-page .guide-tip-box h2 {
+    margin: 0 0 10px;
+    color: #35312c;
+    font-size: 19px;
+    font-weight: 900;
+}
+
+
+.guide-page .guide-tip-box p {
+    margin: 0;
+    color: var(--guide-muted);
+    font-size: 13px;
+    line-height: 2;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+    .guide-page .guide-step-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+@media (max-width: 700px) {
+
+    .guide-page .guide-hero {
+        height: 280px;
+    }
+
+
+    .guide-page .guide-intro {
+        padding: 50px 0;
+    }
+
+
+    .guide-page .guide-heading h1 {
+        font-size: 27px;
+    }
+
+
+    .guide-page .guide-step-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    .guide-page .guide-how-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    .guide-page .guide-steps,
+    .guide-page .guide-how {
+        padding: 50px 0;
+    }
+
+
+    .guide-page .guide-tip-box {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 25px;
+    }
+}
+
+
+@media (max-width: 450px) {
+
+    .guide-page .guide-hero {
+        height: 220px;
+    }
+
+
+    .guide-page .guide-container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+
+    .guide-page .guide-heading h1 {
+        font-size: 24px;
+    }
+
+
+    .guide-page .guide-section-title h2 {
+        font-size: 22px;
+    }
+
+
+    .guide-page .guide-step-card {
+        padding: 27px 20px;
+    }
+}
+
+```

@@ -1,0 +1,571 @@
+﻿/* ===================================
+   Admin Users Page
+   Student Market
+=================================== */
+
+
+.users-page {
+    width: 100%;
+    padding: 30px;
+    direction: rtl;
+    background: #172235;
+    min-height: 100vh;
+    color: #F5F2EB;
+}
+
+
+
+/* =========================
+ Header
+========================= */
+
+
+.users-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #1e293b;
+    padding: 25px;
+    border-radius: 22px;
+    margin-bottom: 25px;
+    border: 1px solid rgba(185,154,103,.25);
+    box-shadow: 0 15px 40px rgba(0,0,0,.35);
+}
+
+
+
+    .users-header h1 {
+        margin: 0;
+        color: #F5F2EB;
+        font-size: 30px;
+    }
+
+
+
+    .users-header p {
+        margin-top: 10px;
+        color: #B99A67;
+    }
+
+
+
+
+
+.users-count {
+    background: #B99A67;
+    color: #172235;
+    padding: 15px 25px;
+    border-radius: 15px;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+
+
+    .users-count i {
+        margin-left: 8px;
+    }
+
+
+
+
+
+
+
+
+/* =========================
+ Search
+========================= */
+
+
+.users-search {
+    display: flex;
+    gap: 15px;
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 20px;
+    margin-bottom: 25px;
+    border: 1px solid rgba(185,154,103,.20);
+}
+
+
+
+    .users-search input {
+        flex: 1;
+        height: 50px;
+        background: #172235;
+        border: 1px solid rgba(185,154,103,.25);
+        color: #F5F2EB;
+        border-radius: 12px;
+        padding: 0 20px;
+        font-size: 15px;
+    }
+
+
+
+        .users-search input::placeholder {
+            color: #94a3b8;
+        }
+
+
+
+
+        .users-search input:focus {
+            outline: none;
+            border-color: #B99A67;
+        }
+
+
+
+
+    .users-search button {
+        width: 130px;
+        border: none;
+        border-radius: 12px;
+        background: #B99A67;
+        color: #172235;
+        font-weight: bold;
+        cursor: pointer;
+        transition: .3s;
+    }
+
+
+
+        .users-search button:hover {
+            transform: translateY(-2px);
+        }
+
+
+
+
+
+
+
+
+
+/* =========================
+ Table Box
+========================= */
+
+
+.users-table-box {
+    background: #1e293b;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1px solid rgba(185,154,103,.25);
+    box-shadow: 0 20px 50px rgba(0,0,0,.35);
+}
+
+
+
+
+
+.users-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+
+
+
+
+    .users-table thead {
+        background: #172235;
+        color: #F5F2EB;
+    }
+
+
+
+
+
+    .users-table th {
+        padding: 18px;
+        text-align: right;
+        color: #B99A67;
+        font-size: 15px;
+    }
+
+
+
+
+
+    .users-table td {
+        padding: 18px;
+        border-bottom: 1px solid rgba(255,255,255,.08);
+        color: #F5F2EB;
+    }
+
+
+
+
+
+    .users-table tbody tr {
+        transition: .3s;
+    }
+
+
+
+        .users-table tbody tr:hover {
+            background: #243047;
+        }
+
+
+
+
+
+
+
+
+
+/* =========================
+ User Info
+========================= */
+
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+
+
+.user-avatar {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #B99A67;
+}
+
+
+
+
+.user-info h4 {
+    margin: 0;
+    color: #F5F2EB;
+}
+
+
+
+.user-info span {
+    color: #B99A67;
+    font-size: 14px;
+}
+
+
+
+.user-info small {
+    color: #94a3b8;
+}
+
+
+
+
+
+
+
+
+
+/* =========================
+ Student Info
+========================= */
+
+
+.users-table td div {
+    margin-bottom: 8px;
+    color: #ddd;
+}
+
+
+
+.users-table td b {
+    color: #B99A67;
+}
+
+
+
+
+
+
+
+
+
+/* =========================
+ Status
+========================= */
+
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 15px;
+    border-radius: 30px;
+    font-size: 14px;
+}
+
+
+
+
+
+    .status.approved {
+        background: rgba(49,71,63,.55);
+        color: #a7d8c5;
+    }
+
+
+
+
+
+    .status.waiting {
+        background: rgba(185,154,103,.20);
+        color: #B99A67;
+    }
+
+
+
+
+
+
+
+
+
+/* =========================
+ Actions
+========================= */
+
+
+.action-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+
+
+
+
+    .action-buttons a {
+        text-decoration: none;
+        padding: 10px 15px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 14px;
+    }
+
+
+
+
+.approve-btn {
+    background: #31473F;
+    color: #F5F2EB;
+}
+
+
+
+    .approve-btn:hover {
+        background: #3d5b50;
+    }
+
+
+
+
+
+.delete-btn {
+    background: rgba(140,61,74,.35);
+    color: #f2b5bd;
+}
+
+
+
+    .delete-btn:hover {
+        background: #8C3D4A;
+        color: white;
+    }
+
+
+
+
+
+
+
+
+
+
+/* =========================
+ Pagination
+========================= */
+
+
+.pagination {
+    margin-top: 35px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+
+
+    .pagination a {
+        width: 40px;
+        height: 40px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 12px;
+        background: #1e293b;
+        color: #F5F2EB;
+        text-decoration: none;
+        border: 1px solid rgba(185,154,103,.25);
+    }
+
+
+
+        .pagination a:hover {
+            background: #31473F;
+        }
+
+
+
+
+
+        .pagination a.active {
+            background: #B99A67;
+            color: #172235;
+            font-weight: bold;
+        }
+
+
+
+
+
+
+
+
+
+/* =========================
+ Responsive
+========================= */
+
+
+@media(max-width:900px) {
+
+
+    .users-header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+
+
+    .users-search {
+        flex-direction: column;
+    }
+
+
+
+        .users-search button {
+            width: 100%;
+        }
+
+
+
+    .users-table-box {
+        overflow-x: auto;
+    }
+
+
+
+    .users-table {
+        min-width: 1000px;
+    }
+}
+/* =========================================
+   User Role
+========================================= */
+
+.admin-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-right: 8px;
+    padding: 4px 9px;
+    border-radius: 8px;
+    background: #B99A67;
+    color: #172235;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+.role-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+    .role-badge.admin {
+        background: rgba(185,154,103,.18);
+        color: #B99A67;
+        border: 1px solid rgba(185,154,103,.35);
+    }
+
+
+    .role-badge.user {
+        background: rgba(49,71,63,.35);
+        color: #8fa99d;
+        border: 1px solid rgba(49,71,63,.6);
+    }
+
+
+/* =========================================
+   Role Buttons
+========================================= */
+
+.role-btn {
+    border: none;
+    padding: 9px 13px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .25s;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+
+.make-admin {
+    background: rgba(185,154,103,.18);
+    color: #B99A67;
+    border: 1px solid rgba(185,154,103,.3);
+}
+
+
+    .make-admin:hover {
+        background: #B99A67;
+        color: #172235;
+        transform: translateY(-2px);
+    }
+
+
+.remove-admin {
+    background: rgba(140,61,74,.18);
+    color: #d88996;
+    border: 1px solid rgba(140,61,74,.35);
+}
+
+
+    .remove-admin:hover {
+        background: #8C3D4A;
+        color: #fff;
+        transform: translateY(-2px);
+    }

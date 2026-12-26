@@ -1,0 +1,591 @@
+﻿```css
+/* =========================================================
+   ADMIN DASHBOARD
+   Scoped only to .admin-dashboard-page
+   ========================================================= */
+/* ================= COLORS ================= */
+.admin-dashboard-page {
+    --dashboard-navy: #172235;
+    --dashboard-navy-light: #202d41;
+    --dashboard-navy-soft: #263348;
+    --dashboard-gold: #B99A67;
+    --dashboard-gold-light: #d0b47f;
+    --dashboard-green: #31473F;
+    --dashboard-red: #8C3D4A;
+    --dashboard-text: #f1ede6;
+    --dashboard-text-soft: #b9c0ca;
+    --dashboard-muted: #7f8998;
+    direction: rtl;
+    min-height: 100vh;
+    padding: 30px;
+    background: #172235;
+    color: #f1ede6;
+    font-family: Tahoma, Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+
+/* فقط داخل داشبورد */
+
+.admin-dashboard-page *,
+.admin-dashboard-page *::before,
+.admin-dashboard-page *::after {
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.admin-dashboard-page .dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid rgba(185, 154, 103, 0.22);
+}
+
+
+    /* عنوان */
+
+    .admin-dashboard-page .dashboard-header h1 {
+        margin: 0 0 8px;
+        color: var(--dashboard-gold);
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.6;
+    }
+
+
+    /* توضیحات */
+
+    .admin-dashboard-page .dashboard-header p {
+        margin: 0;
+        color: var(--dashboard-muted);
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+
+/* تاریخ */
+
+.admin-dashboard-page .dashboard-date {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 15px;
+    background: rgba(185, 154, 103, 0.08);
+    border: 1px solid rgba(185, 154, 103, 0.25);
+    border-radius: 10px;
+    color: var(--dashboard-gold);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+
+    .admin-dashboard-page .dashboard-date i {
+        font-size: 15px;
+    }
+
+
+/* =========================================================
+   STATS
+   ========================================================= */
+
+.admin-dashboard-page .dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+
+/* کارت آماری */
+
+.admin-dashboard-page .dashboard-stat {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+    padding: 20px;
+    background: #202d41;
+    border: 1px solid rgba(185, 154, 103, 0.18);
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+
+    .admin-dashboard-page .dashboard-stat:hover {
+        transform: translateY(-4px);
+        border-color: rgba(185, 154, 103, 0.45);
+        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+    }
+
+
+    /* =========================================================
+   STAT ICON
+   ========================================================= */
+
+    .admin-dashboard-page .dashboard-stat .icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 52px;
+        height: 52px;
+        border-radius: 13px;
+        font-size: 20px;
+    }
+
+
+        /* آیکون کاربران */
+
+        .admin-dashboard-page .dashboard-stat .icon.blue {
+            background: rgba(185, 154, 103, 0.12);
+            border: 1px solid rgba(185, 154, 103, 0.25);
+            color: var(--dashboard-gold);
+        }
+
+
+        /* آیکون آگهی */
+
+        .admin-dashboard-page .dashboard-stat .icon.gold {
+            background: rgba(185, 154, 103, 0.15);
+            border: 1px solid rgba(185, 154, 103, 0.3);
+            color: var(--dashboard-gold-light);
+        }
+
+
+        /* آیکون پیام */
+
+        .admin-dashboard-page .dashboard-stat .icon.red {
+            background: rgba(140, 61, 74, 0.16);
+            border: 1px solid rgba(140, 61, 74, 0.35);
+            color: #d68b97;
+        }
+
+
+        /* آیکون دانشگاه */
+
+        .admin-dashboard-page .dashboard-stat .icon.green {
+            background: rgba(49, 71, 63, 0.35);
+            border: 1px solid rgba(49, 71, 63, 0.7);
+            color: #9eb5aa;
+        }
+
+
+    /* عدد */
+
+    .admin-dashboard-page .dashboard-stat strong {
+        display: block;
+        margin-bottom: 4px;
+        color: var(--dashboard-text);
+        font-size: 23px;
+        font-weight: 700;
+    }
+
+
+    /* عنوان */
+
+    .admin-dashboard-page .dashboard-stat span {
+        display: block;
+        color: var(--dashboard-muted);
+        font-size: 12px;
+    }
+
+
+/* =========================================================
+   GENERAL CARD
+   ========================================================= */
+
+.admin-dashboard-page .dashboard-card {
+    min-width: 0;
+    padding: 22px;
+    background: #202d41;
+    border: 1px solid rgba(185, 154, 103, 0.18);
+    border-radius: 16px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+
+    .admin-dashboard-page .dashboard-card:hover {
+        border-color: rgba(185, 154, 103, 0.32);
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.25);
+    }
+
+
+/* =========================================================
+   CARD TITLE
+   ========================================================= */
+
+.admin-dashboard-page .card-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(185, 154, 103, 0.14);
+}
+
+
+    .admin-dashboard-page .card-title h2 {
+        position: relative;
+        margin: 0;
+        padding-right: 12px;
+        color: #eeeae3;
+        font-size: 16px;
+        font-weight: 700;
+    }
+
+
+        /* خط طلایی کنار عنوان */
+
+        .admin-dashboard-page .card-title h2::before {
+            content: "";
+            position: absolute;
+            right: 0;
+            top: 50%;
+            width: 3px;
+            height: 22px;
+            background: var(--dashboard-gold);
+            border-radius: 4px;
+            transform: translateY(-50%);
+        }
+
+
+/* =========================================================
+   CATEGORY SECTION
+   ========================================================= */
+
+.admin-dashboard-page > .dashboard-card {
+    margin-bottom: 25px;
+}
+
+
+/* لیست دسته بندی */
+
+.admin-dashboard-page .category-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+
+/* آیتم */
+
+.admin-dashboard-page .category-item {
+    width: 100%;
+}
+
+
+/* نام دسته */
+
+.admin-dashboard-page .category-name {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+
+    .admin-dashboard-page .category-name span {
+        color: var(--dashboard-text-soft);
+        font-size: 13px;
+    }
+
+
+    .admin-dashboard-page .category-name strong {
+        color: var(--dashboard-gold);
+        font-size: 13px;
+    }
+
+
+/* نوار اصلی */
+
+.admin-dashboard-page .progress {
+    width: 100%;
+    height: 8px;
+    overflow: hidden;
+    background: #172235;
+    border-radius: 10px;
+}
+
+
+/* نوار پیشرفت */
+
+.admin-dashboard-page .progress-bar {
+    height: 100%;
+    min-width: 3px;
+    background: linear-gradient( 90deg, #8d744d, #B99A67 );
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(185, 154, 103, 0.15);
+    transition: width 0.4s ease;
+}
+
+
+/* اطلاعات خالی */
+
+.admin-dashboard-page .empty {
+    margin: 10px 0;
+    color: var(--dashboard-muted);
+    font-size: 13px;
+    text-align: center;
+}
+
+
+/* =========================================================
+   FOUR COLUMNS
+   ========================================================= */
+
+.admin-dashboard-page .dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+
+/* =========================================================
+   LIST
+   ========================================================= */
+
+.admin-dashboard-page .dashboard-list {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+
+    /* هر آیتم */
+
+    .admin-dashboard-page .dashboard-list li {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        min-width: 0;
+        padding: 13px 0;
+        border-bottom: 1px solid rgba(185, 154, 103, 0.10);
+        color: var(--dashboard-text-soft);
+        font-size: 12px;
+    }
+
+
+        .admin-dashboard-page .dashboard-list li:last-child {
+            border-bottom: none;
+        }
+
+
+        /* بخش سمت راست */
+
+        .admin-dashboard-page .dashboard-list li > div {
+            min-width: 0;
+            overflow: hidden;
+        }
+
+
+        /* عنوان */
+
+        .admin-dashboard-page .dashboard-list li strong {
+            display: block;
+            margin-bottom: 5px;
+            overflow: hidden;
+            color: #e8e4dd;
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.7;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+
+        /* متن کوچک */
+
+        .admin-dashboard-page .dashboard-list li small {
+            display: block;
+            overflow: hidden;
+            color: var(--dashboard-muted);
+            font-size: 11px;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+
+        /* تاریخ */
+
+        .admin-dashboard-page .dashboard-list li > span {
+            flex-shrink: 0;
+            color: var(--dashboard-gold);
+            font-size: 10px;
+            direction: ltr;
+        }
+
+
+/* =========================================================
+   UNIVERSITY REQUEST
+   ========================================================= */
+
+.admin-dashboard-page .university-request-box {
+    border-top: 2px solid var(--dashboard-green);
+}
+
+
+    /* =========================================================
+   EMPTY UNIVERSITY REQUEST
+   ========================================================= */
+
+    .admin-dashboard-page .university-request-box
+    .dashboard-list li {
+        color: var(--dashboard-muted);
+    }
+
+
+/* =========================================================
+   RESPONSIVE - LARGE TABLET
+   ========================================================= */
+
+@media (max-width: 1200px) {
+
+    .admin-dashboard-page .dashboard-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+
+    .admin-dashboard-page .dashboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE - TABLET
+   ========================================================= */
+
+@media (max-width: 850px) {
+
+    .admin-dashboard-page {
+        padding: 22px 16px;
+    }
+
+
+        .admin-dashboard-page .dashboard-header {
+            align-items: flex-start;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+
+        .admin-dashboard-page .dashboard-date {
+            align-self: flex-start;
+        }
+
+
+        .admin-dashboard-page .dashboard-grid {
+            grid-template-columns: 1fr;
+        }
+}
+
+
+/* =========================================================
+   RESPONSIVE - MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    .admin-dashboard-page {
+        padding: 18px 12px;
+    }
+
+
+        .admin-dashboard-page .dashboard-header h1 {
+            font-size: 23px;
+        }
+
+
+        .admin-dashboard-page .dashboard-header p {
+            font-size: 12px;
+        }
+
+
+        .admin-dashboard-page .dashboard-stats {
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+
+        .admin-dashboard-page .dashboard-stat {
+            padding: 17px;
+        }
+
+
+            .admin-dashboard-page .dashboard-stat .icon {
+                width: 46px;
+                height: 46px;
+                font-size: 18px;
+            }
+
+
+            .admin-dashboard-page .dashboard-stat strong {
+                font-size: 21px;
+            }
+
+
+        .admin-dashboard-page .dashboard-card {
+            padding: 17px;
+        }
+
+
+        .admin-dashboard-page .card-title h2 {
+            font-size: 14px;
+        }
+
+
+        .admin-dashboard-page .dashboard-list li {
+            gap: 8px;
+        }
+
+
+            .admin-dashboard-page .dashboard-list li strong {
+                font-size: 12px;
+            }
+
+
+            .admin-dashboard-page .dashboard-list li > span {
+                font-size: 9px;
+            }
+}
+
+
+/* =========================================================
+   RESPONSIVE - VERY SMALL
+   ========================================================= */
+
+@media (max-width: 400px) {
+
+    .admin-dashboard-page .dashboard-stat {
+        gap: 11px;
+    }
+
+
+        .admin-dashboard-page .dashboard-stat .icon {
+            width: 42px;
+            height: 42px;
+        }
+
+
+        .admin-dashboard-page .dashboard-stat strong {
+            font-size: 19px;
+        }
+
+
+    .admin-dashboard-page .dashboard-date {
+        font-size: 11px;
+    }
+}
+
+```

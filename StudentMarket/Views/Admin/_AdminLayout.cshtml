@@ -1,0 +1,539 @@
+﻿@using System.Security.Claims
+@using StudentMarket.Data
+@using StudentMarket.Models
+
+@inject ApplicationDbContext Db
+
+@{
+    Layout = null;
+
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+
+    ApplicationUser? currentUser = null;
+
+    if (User.Identity != null && User.Identity.IsAuthenticated)
+    {
+        var userIdValue =
+            User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+        if (int.TryParse(userIdValue, out int userId))
+        {
+            currentUser = Db.Users
+                .FirstOrDefault(x => x.Id == userId);
+        }
+    }
+
+    // تشخیص مالک اصلی سایت
+    bool isOwner = currentUser?.Id == 1;
+
+    // نام کاربر
+    var fullName =
+        currentUser?.FullName
+        ?? "مدیر سیستم";
+
+    // تصویر واقعی کاربر
+    var profileImage =
+        string.IsNullOrWhiteSpace(currentUser?.ProfileImage)
+            ? "/images/default-user.jpg"
+            : currentUser.ProfileImage;
+
+    // عنوان حساب
+    var accountTitle =
+        isOwner
+            ? "مالک سایت"
+            : "مدیر";
+}
+
+<!DOCTYPE html>
+
+<html lang="fa" dir="rtl">
+
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1" />
+
+    <title>
+        پنل مدیریت | Student Market
+    </title>
+
+
+    <!-- Admin CSS -->
+
+    <link rel="stylesheet"
+          href="~/css/admin.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/admin-dashboard.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/admin-advertisements.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/admin-users.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/admin-messages.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/admin-universities.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/admin-owner-profile.css"
+          asp-append-version="true" />
+
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+</head>
+
+
+<body>
+
+
+    <div class="admin-layout">
+
+
+        <!-- ================================================= -->
+        <!-- SIDEBAR -->
+        <!-- ================================================= -->
+
+        <aside class="admin-sidebar">
+
+
+            <!-- Logo -->
+
+            <div class="admin-logo">
+
+                <div class="logo-icon">
+
+                    <i class="fa-solid fa-graduation-cap"></i>
+
+                </div>
+
+                <div>
+
+                    <h3>
+                        Student Market
+                    </h3>
+
+                    <span>
+                        پنل مدیریت
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ================================================= -->
+            <!-- MENU -->
+            <!-- ================================================= -->
+
+            <nav class="sidebar-menu">
+
+
+                <!-- داشبورد -->
+
+                <a asp-controller="Admin"
+                   asp-action="Index"
+                   class="@(action == "Index" ? "active" : "")">
+
+                    <i class="fa-solid fa-chart-line"></i>
+
+                    <span>
+                        داشبورد
+                    </span>
+
+                </a>
+
+
+
+                <!-- آگهی ها -->
+
+                <a asp-controller="Admin"
+                   asp-action="Advertisements"
+                   class="@(action == "Advertisements" ? "active" : "")">
+
+                    <i class="fa-solid fa-bullhorn"></i>
+
+                    <span>
+                        آگهی ها
+                    </span>
+
+                </a>
+
+
+
+                <!-- کاربران -->
+
+                <a asp-controller="Admin"
+                   asp-action="Users"
+                   class="@(action == "Users" ? "active" : "")">
+
+                    <i class="fa-solid fa-users"></i>
+
+                    <span>
+                        کاربران
+                    </span>
+
+                </a>
+
+
+
+                <!-- پیام ها -->
+
+                <a asp-controller="Admin"
+                   asp-action="Messages"
+                   class="@(action == "Messages" ? "active" : "")">
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    <span>
+                        پیام ها
+                    </span>
+
+                </a>
+
+
+
+                <!-- دانشگاه ها -->
+
+                <a asp-controller="Admin"
+                   asp-action="Universities"
+                   class="@(action == "Universities" ? "active" : "")">
+
+                    <i class="fa-solid fa-building-columns"></i>
+
+                    <span>
+                        دانشگاه ها
+                    </span>
+
+                </a>
+
+
+
+                <!-- ================================================= -->
+                <!-- پروفایل مالک -->
+                <!-- فقط مالک اصلی -->
+                <!-- ================================================= -->
+                @if (isOwner)
+                {
+
+                    <a asp-controller="Admin"
+                       asp-action="OwnerProfile"
+                       class="@(action == "OwnerProfile" ? "active" : "")">
+
+                        <i class="fa-solid fa-crown"></i>
+
+                        <span>
+                            پروفایل مالک
+                        </span>
+
+                    </a>
+
+                }
+
+
+
+                <!-- ================================================= -->
+                <!-- مشاهده سایت -->
+                <!-- برای همه مدیران -->
+                <!-- ================================================= -->
+
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   target="_blank">
+
+                    <i class="fa-solid fa-globe"></i>
+
+                    <span>
+                        مشاهده سایت
+                    </span>
+
+                </a>
+
+
+
+                <!-- ================================================= -->
+                <!-- خروج -->
+                <!-- ================================================= -->
+
+                <a asp-controller="Account"
+                   asp-action="Logout">
+
+                    <i class="fa-solid fa-right-from-bracket"></i>
+
+                    <span>
+                        خروج
+                    </span>
+
+                </a>
+
+
+            </nav>
+
+
+
+            <!-- Footer -->
+
+            <div class="sidebar-footer">
+
+                <small>
+                    Student Market v1.0
+                </small>
+
+            </div>
+
+
+        </aside>
+
+
+
+        <!-- ================================================= -->
+        <!-- MAIN -->
+        <!-- ================================================= -->
+
+        <main class="admin-main">
+
+
+
+            <!-- ================================================= -->
+            <!-- HEADER -->
+            <!-- ================================================= -->
+
+            <header class="admin-header">
+
+
+                <div>
+
+                    <h2>
+                        پنل مدیریت
+                    </h2>
+
+                    <p>
+                        مدیریت کامل سامانه دانشجو مارکت
+                    </p>
+
+                </div>
+
+
+
+                <!-- ================================================= -->
+                <!-- PROFILE -->
+                <!-- ================================================= -->
+                @if (isOwner)
+                {
+
+                    <!-- مالک -->
+                    <a asp-controller="Admin"
+                       asp-action="OwnerProfile"
+                       class="admin-profile-link">
+
+                        <div class="profile-icon">
+
+                            <img src="@profileImage"
+                                 alt="@fullName"
+                                 class="admin-profile-avatar" />
+
+                        </div>
+
+                        <div class="admin-profile-info">
+
+                            <strong>
+                                @fullName
+                            </strong>
+
+                            <small>
+                                مالک سایت
+                            </small>
+
+                        </div>
+
+                    </a>
+
+                }
+                else
+                {
+
+                    <!-- مدیر عادی -->
+                    <div class="admin-profile-link">
+
+                        <div class="profile-icon">
+
+                            <img src="@profileImage"
+                                 alt="@fullName"
+                                 class="admin-profile-avatar" />
+
+                        </div>
+
+                        <div class="admin-profile-info">
+
+                            <strong>
+                                @fullName
+                            </strong>
+
+                            <small>
+                                مدیر
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                }
+
+
+            </header>
+
+
+
+            <!-- ================================================= -->
+            <!-- BODY -->
+            <!-- ================================================= -->
+
+            <section class="admin-body">
+
+
+                @if (TempData["SuccessMessage"] != null)
+                {
+
+                    <div class="admin-success">
+
+                        @TempData["SuccessMessage"]
+
+                    </div>
+
+                }
+
+
+                @if (TempData["ErrorMessage"] != null)
+                {
+
+                    <div class="admin-error">
+
+                        @TempData["ErrorMessage"]
+
+                    </div>
+
+                }
+
+
+                @RenderBody()
+
+
+            </section>
+
+
+        </main>
+
+
+    </div>
+
+
+
+    <!-- ================================================= -->
+    <!-- ADMIN PROFILE STYLE -->
+    <!-- ================================================= -->
+
+    <style>
+
+            .admin-profile-link {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                text-decoration: none;
+                color: inherit;
+                cursor: pointer;
+            }
+
+
+                .admin-profile-link:hover {
+                    text-decoration: none;
+                }
+
+
+            .profile-icon {
+                width: 52px;
+                height: 52px;
+                border-radius: 50%;
+                overflow: hidden;
+                flex-shrink: 0;
+                border: 3px solid #f5c451;
+                background: #f5f2eb;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+
+            .admin-profile-avatar {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+            }
+
+
+            .admin-profile-info {
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+            }
+
+
+                .admin-profile-info strong {
+                    font-size: 15px;
+                    font-weight: 800;
+                }
+
+
+                .admin-profile-info small {
+                    color: #a27b00;
+                    font-size: 12px;
+                    font-weight: 700;
+                }
+
+
+            .sidebar-menu a {
+                text-decoration: none;
+            }
+
+
+                .sidebar-menu a i {
+                    width: 22px;
+                    text-align: center;
+                }
+
+
+            @@media (max-width: 768px) {
+
+                .admin-profile-info {
+                    display: none;
+                }
+
+                .profile-icon {
+                    width: 45px;
+                    height: 45px;
+                }
+            }
+
+    </style>
+
+
+</body>
+
+</html>

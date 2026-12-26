@@ -1,0 +1,406 @@
+﻿@model IEnumerable<StudentMarket.Models.University>
+
+@{
+    ViewData["Title"] = "دانشگاه های همکار";
+}
+
+
+<link rel="stylesheet" href="~/css/universities.css" />
+
+
+
+<section class="universities-page">
+
+
+
+    <!-- ================= HERO ================= -->
+
+
+    <section class="universities-hero">
+
+
+  
+
+
+        <div class="hero-overlay">
+
+
+            <h1>
+                دانشگاه های همکار
+            </h1>
+
+
+
+            <p>
+                دانشگاه های عضو دانشجو مارکت و آگهی های دانشجویان هر دانشگاه
+            </p>
+
+
+        </div>
+
+
+    </section>
+
+
+
+
+
+
+
+
+    <!-- ================= TITLE ================= -->
+
+
+    <section class="universities-title">
+
+
+        <div class="container">
+
+
+            <h2>
+                لیست دانشگاه های همکار
+            </h2>
+
+
+            <p>
+                برای مشاهده آگهی های هر دانشگاه یا ورود به سایت رسمی آن دانشگاه اقدام کنید.
+            </p>
+
+
+
+        </div>
+
+
+    </section>
+
+
+
+
+
+
+
+
+
+    <!-- ================= CARDS ================= -->
+
+
+    <section class="universities-list">
+
+
+        <div class="container">
+
+
+            <div class="universities-grid">
+
+
+
+                @foreach (var item in Model)
+                {
+
+                    <div class="university-card">
+
+
+
+                        <div class="university-logo">
+
+
+                            <img src="@(string.IsNullOrEmpty(item.Logo)
+                                                     ? "/images/universities/default.png"
+                                                     : item.Logo)"
+                                 alt="@item.Name">
+
+
+                        </div>
+
+
+
+
+
+
+                        <div class="university-info">
+
+
+
+                            <h3>
+                                @item.Name
+                            </h3>
+
+
+
+                            @if (!string.IsNullOrEmpty(item.City))
+                            {
+
+                                <div class="university-location">
+
+
+                                    <i class="fa-solid fa-location-dot"></i>
+
+
+                                    @item.City
+
+
+                                    @if (!string.IsNullOrEmpty(item.Province))
+                                    {
+                                        <span>
+                                            - @item.Province
+                                        </span>
+                                    }
+
+
+                                </div>
+
+
+                            }
+
+
+
+
+
+
+
+                            <div class="university-buttons">
+
+
+
+
+
+
+
+
+
+
+
+                                <a asp-controller="Advertisements"
+                                   asp-action="Index"
+                                   asp-route-universityId="@item.Id"
+                                   class="ads-btn">
+
+
+                                    <i class="fa-solid fa-store"></i>
+
+
+                                    مشاهده آگهی ها
+
+
+                                </a>
+
+
+
+
+                            </div>
+
+
+
+                        </div>
+
+
+
+                    </div>
+
+
+                }
+
+
+
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+
+
+
+
+
+
+
+    <!-- ================= COOPERATION ================= -->
+
+
+    <section class="cooperation-section">
+
+
+        <div class="container">
+
+
+
+            <div class="cooperation-wrapper">
+
+
+
+
+
+                <div class="cooperation-image">
+
+
+                    <img src="~/images/request-banner.jpg"
+                         alt="درخواست همکاری دانشگاه">
+
+
+                </div>
+
+
+
+
+
+
+
+                <div class="cooperation-content">
+
+
+
+                    <h2>
+
+                        دانشگاه شما در لیست نیست؟
+
+                    </h2>
+
+
+
+
+                    <p>
+
+                        اگر دانشگاه شما هنوز عضو دانشجو مارکت نیست،
+                        می‌توانید درخواست همکاری ارسال کنید.
+                        پس از بررسی با شما تماس خواهیم گرفت.
+
+                    </p>
+
+
+
+                    @if (TempData["CooperationSuccess"] != null)
+                    {
+                        <div class="cooperation-success">
+                            <i class="fa-solid fa-circle-check"></i>
+
+                            @TempData["CooperationSuccess"]
+                        </div>
+                    }
+
+                    @if (TempData["CooperationError"] != null)
+                    {
+                        <div class="cooperation-error">
+                            <i class="fa-solid fa-circle-exclamation"></i>
+
+                            @TempData["CooperationError"]
+                        </div>
+                    }
+
+
+                    <form asp-controller="Universities"
+                          asp-action="CooperationRequest"
+                          method="post">
+
+
+
+                        @Html.AntiForgeryToken()
+
+
+
+
+
+                        <div class="form-grid">
+
+
+
+                            <input type="text"
+                                   name="UniversityName"
+                                   placeholder="نام دانشگاه"
+                                   required />
+
+
+
+
+
+                            <input type="text"
+                                   name="RepresentativeName"
+                                   placeholder="نام نماینده"
+                                   required />
+
+
+
+
+
+                            <input type="text"
+                                   name="Phone"
+                                   placeholder="شماره تماس"
+                                   required />
+
+
+
+
+
+                            <input type="email"
+                                   name="Email"
+                                   placeholder="ایمیل"
+                                   required />
+
+
+
+
+                        </div>
+
+
+
+
+
+
+
+
+                        <textarea name="Description"
+                                  placeholder="توضیحات درخواست"></textarea>
+
+
+
+
+
+
+
+                        <button type="submit">
+
+
+                            <i class="fa-solid fa-paper-plane"></i>
+
+
+                            ارسال درخواست همکاری
+
+
+                        </button>
+
+
+
+
+
+
+                    </form>
+
+
+
+                </div>
+
+
+
+
+            </div>
+
+
+
+
+        </div>
+
+
+
+    </section>
+
+
+
+
+
+
+
+</section>

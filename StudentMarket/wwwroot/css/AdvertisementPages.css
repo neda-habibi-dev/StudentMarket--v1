@@ -1,0 +1,569 @@
+﻿/*====================================================
+    Student Market - All Ads Page
+    Premium Marketplace Style
+=====================================================*/
+
+
+/*==============================
+    Main Wrapper
+===============================*/
+
+.ads-page {
+    background: #f7f3ea;
+    min-height: 100vh;
+    padding-bottom: 60px;
+}
+
+
+
+/*==============================
+        HERO
+===============================*/
+
+.ads-hero {
+    min-height: 430px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    background: linear-gradient( 90deg, rgba(23,55,94,.96), rgba(23,55,94,.78) ), url('/images/sbanner.jpg');
+    background-size: cover;
+    background-position: center;
+    border-radius: 0 0 45px 45px;
+    overflow: hidden;
+}
+
+
+
+    .ads-hero h1 {
+        color: white;
+        font-size: 44px;
+        font-weight: 900;
+        line-height: 1.6;
+    }
+
+
+
+    .ads-hero p {
+        color: #eee3cc;
+        font-size: 18px;
+        max-width: 600px;
+        margin-top: 20px;
+    }
+
+
+
+
+
+/*==============================
+        Badge
+===============================*/
+
+
+.hero-badge {
+    display: inline-block;
+    background: #B08D57;
+    color: #17375E;
+    padding: 9px 22px;
+    border-radius: 30px;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+
+
+
+
+/*==============================
+        Buttons
+===============================*/
+
+
+.ads-hero .btn {
+    padding: 14px 32px;
+    border-radius: 15px;
+    font-weight: 700;
+    margin-left: 10px;
+}
+
+
+
+.btn-gold {
+    background: #B08D57;
+    color: white;
+    border: none;
+}
+
+
+
+    .btn-gold:hover {
+        background: #927342;
+        color: white;
+    }
+
+
+
+.ads-hero .btn-light {
+    background: white;
+    color: #17375E;
+}
+
+
+
+
+
+/*==============================
+        Statistics
+===============================*/
+
+
+.hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 15px;
+}
+
+
+
+.stat-box {
+    background: rgba(255,255,255,.15);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,.2);
+    padding: 25px 10px;
+    text-align: center;
+    border-radius: 22px;
+}
+
+
+
+    .stat-box h3 {
+        color: #d6b448;
+        font-size: 32px;
+        font-weight: 900;
+    }
+
+
+
+    .stat-box span {
+        color: white;
+    }
+
+
+
+
+
+/*==============================
+        Search Box
+===============================*/
+
+
+.ads-search-box {
+    background: white;
+    padding: 28px;
+    border-radius: 30px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.08);
+    margin-top: 50px;
+    position: relative;
+    z-index: 3;
+}
+
+
+
+    .ads-search-box label {
+        color: #17375E;
+        font-size: .85rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+
+
+    .ads-search-box .form-control,
+    .ads-search-box .form-select {
+        height: 55px;
+        border-radius: 16px;
+        border: 1px solid #ddd;
+        padding-right: 15px;
+    }
+
+
+
+        .ads-search-box .form-control:focus,
+        .ads-search-box .form-select:focus {
+            border-color: #B08D57;
+            box-shadow: 0 0 0 .2rem rgba(176,141,87,.15);
+        }
+
+
+
+.btn-search {
+    background: #17375E;
+    color: white;
+    border-radius: 16px;
+    height: 55px;
+}
+
+
+
+    .btn-search:hover {
+        background: #B08D57;
+        color: white;
+    }
+
+
+
+
+
+/*==============================
+        Category Shortcut
+===============================*/
+
+
+.ads-category-shortcuts {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+
+
+    .ads-category-shortcuts a {
+        background: white;
+        color: #17375E;
+        padding: 12px 32px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: 700;
+        box-shadow: 0 8px 20px rgba(0,0,0,.06);
+        transition: .3s;
+    }
+
+
+
+        .ads-category-shortcuts a:hover,
+        .ads-category-shortcuts .active {
+            background: #17375E;
+            color: white;
+        }
+
+
+
+
+
+/*==============================
+        Section Title
+===============================*/
+
+
+.section-title {
+    background: white;
+    padding: 25px 30px;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.06);
+}
+
+
+
+    .section-title h2 {
+        color: #17375E;
+        font-weight: 900;
+    }
+
+
+
+    .section-title span {
+        color: #777;
+    }
+
+
+
+
+
+/*==============================
+        Pagination
+===============================*/
+
+
+.pagination {
+    gap: 8px;
+}
+
+
+
+    .pagination .page-link {
+        border: none;
+        width: 42px;
+        height: 42px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        color: #17375E;
+        background: white;
+        font-weight: 700;
+        box-shadow: 0 5px 15px rgba(0,0,0,.08);
+    }
+
+
+
+    .pagination .active .page-link {
+        background: #17375E;
+        color: white;
+    }
+
+
+
+    .pagination .page-link:hover {
+        background: #B08D57;
+        color: white;
+    }
+
+
+
+
+
+/*==============================
+        Empty
+===============================*/
+
+
+.empty-box {
+    background: white;
+    padding: 80px;
+    text-align: center;
+    border-radius: 30px;
+}
+
+
+
+    .empty-box i {
+        color: #B08D57;
+        font-size: 60px;
+    }
+
+
+
+
+
+/*==============================
+        Bottom CTA
+===============================*/
+
+
+.ads-bottom {
+    margin-top: 90px;
+    background: linear-gradient( 135deg, #17375E, #0b1d36 );
+    color: white;
+    padding: 60px 20px;
+    border-radius: 45px;
+    text-align: center;
+}
+
+
+
+    .ads-bottom h3 {
+        font-size: 32px;
+        font-weight: 900;
+    }
+
+
+
+    .ads-bottom p {
+        color: #e7dcc5;
+    }
+
+
+
+    .ads-bottom .btn-gold {
+        margin-top: 20px;
+        padding: 15px 40px;
+        border-radius: 18px;
+    }
+
+
+
+
+
+/*==============================
+        Responsive
+===============================*/
+
+
+@media(max-width:992px) {
+
+
+    .ads-hero {
+        text-align: center;
+        padding: 40px 0;
+    }
+
+
+        .ads-hero h1 {
+            font-size: 32px;
+        }
+
+
+    .hero-stats {
+        margin-top: 30px;
+    }
+}
+
+
+
+@media(max-width:576px) {
+
+
+    .ads-hero h1 {
+        font-size: 25px;
+    }
+
+
+    .hero-stats {
+        grid-template-columns: 1fr;
+    }
+
+
+    .ads-search-box {
+        margin-top: 25px;
+        padding: 20px;
+    }
+}
+/*=====================================
+ University Filter Full Width Banner
+=====================================*/
+
+.university-filter-banner {
+
+    width:100vw;
+
+    position:relative;
+
+    right:50%;
+
+    transform:translateX(50%);
+
+    margin-top:0;
+
+}
+
+
+
+.university-message {
+
+
+    width:100%;
+
+
+    min-height:75px;
+
+
+    background:linear-gradient(
+        135deg,
+        #f3dfb3,
+        #e7c887
+    );
+
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+
+    gap:14px;
+
+
+    color:#3b2a16;
+
+
+    font-size:17px;
+
+
+    font-weight:500;
+
+
+    border-bottom:1px solid rgba(120,80,20,.25);
+
+
+    box-shadow:
+    0 6px 18px rgba(0,0,0,.10);
+
+
+
+}
+
+
+
+
+.university-message i {
+
+
+    width:42px;
+
+    height:42px;
+
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+
+    background:#8b5a20;
+
+
+    color:white;
+
+
+    border-radius:50%;
+
+
+    font-size:20px;
+
+
+}
+
+
+
+
+.university-message span {
+
+
+    color:#5b4020;
+
+
+}
+
+
+
+.university-message strong {
+
+
+    color:#713f00;
+
+
+    font-size:19px;
+
+    font-weight:800;
+
+
+}
+
+
+
+
+@media(max-width:768px){
+
+
+    .university-message{
+
+        flex-direction:column;
+
+        padding:15px;
+
+        text-align:center;
+
+    }
+
+}

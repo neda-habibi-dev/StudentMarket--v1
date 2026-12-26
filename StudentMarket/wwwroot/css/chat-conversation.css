@@ -1,0 +1,365 @@
+﻿/*==================================
+        Conversation Page
+==================================*/
+
+.conversation-page {
+    background: #f6f3ec;
+    min-height: calc(100vh - 120px);
+    padding: 35px;
+}
+
+.conversation-card {
+    max-width: 950px;
+    margin: auto;
+    background: #fff;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 18px 45px rgba(0,0,0,.12);
+}
+
+/*================ Header ================*/
+
+.conversation-header {
+    background: #17263f;
+    color: white;
+    padding: 20px 28px;
+    border-bottom: 3px solid #b38b2d;
+}
+
+.conversation-user {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.conversation-avatar {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #b38b2d;
+}
+
+.conversation-user h5 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.conversation-user small {
+    color: #d9d9d9;
+}
+
+/*================ Body ================*/
+
+.conversation-body {
+    background: #faf7f0;
+    height: 560px;
+    overflow-y: auto;
+    padding: 28px;
+}
+
+    /* Scroll */
+
+    .conversation-body::-webkit-scrollbar {
+        width: 7px;
+    }
+
+    .conversation-body::-webkit-scrollbar-thumb {
+        background: #b38b2d;
+        border-radius: 20px;
+    }
+
+    .conversation-body::-webkit-scrollbar-track {
+        background: #ececec;
+    }
+
+/*================ Messages ================*/
+
+.message-row {
+    display: flex;
+    margin-bottom:18px;
+}
+
+
+.sent {
+    justify-content: flex-end;
+}
+
+.received {
+    justify-content: flex-start;
+}
+
+.message-bubble {
+    max-width: 72%;
+    padding: 14px 18px;
+    border-radius: 18px;
+    position: relative;
+    animation: fadeMessage .25s ease;
+}
+
+.sent-bubble {
+    background: #17263f;
+    color: white;
+    border-bottom-right-radius: 5px;
+}
+
+.received-bubble {
+    background: #ece6d7;
+    color: #222;
+    border-bottom-left-radius: 5px;
+}
+
+.message-text {
+    font-size: 15px;
+    line-height: 1.9;
+    word-break: break-word;
+}
+
+.message-time {
+    margin-top: 8px;
+    font-size: 11px;
+    opacity: .75;
+    text-align: left;
+}
+
+/*================ Footer ================*/
+
+.conversation-footer {
+    background: white;
+    border-top: 1px solid #ececec;
+    padding: 18px 22px;
+}
+
+.message-form {
+    display: flex;
+    gap: 15px;
+    align-items: flex-end;
+}
+
+.message-input {
+    resize: none;
+    border-radius: 14px;
+    border: 2px solid #ddd;
+    padding: 14px;
+    transition: .3s;
+}
+
+    .message-input:focus {
+        border-color: #b38b2d;
+        box-shadow: none;
+    }
+
+.send-btn {
+    width: 58px;
+    height: 58px;
+    border: none;
+    border-radius: 16px;
+    background: #b38b2d;
+    color: white;
+    font-size: 20px;
+    transition: .3s;
+}
+
+    .send-btn:hover {
+        background: #8d6c1f;
+        transform: scale(1.05);
+    }
+
+/*================ Animation ================*/
+
+@keyframes fadeMessage {
+
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/*================ Responsive ================*/
+
+@media(max-width:768px) {
+
+    .conversation-page {
+        padding: 15px;
+    }
+
+    .conversation-card {
+        border-radius: 15px;
+    }
+
+    .conversation-body {
+        height: 420px;
+        padding: 18px;
+    }
+
+    .message-bubble {
+        max-width: 90%;
+    }
+
+    .conversation-avatar {
+        width: 48px;
+        height: 48px;
+    }
+
+    .conversation-user h5 {
+        font-size: 16px;
+    }
+
+    .send-btn {
+        width: 50px;
+        height: 50px;
+    }
+}
+.avatar-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.online-dot {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    background: #21c45a;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    bottom: 2px;
+    left: 2px;
+    box-shadow: 0 0 8px rgba(33,196,90,.7);
+}
+
+.conversation-user {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.conversation-user-info {
+    display: flex;
+    flex-direction: column;
+}
+
+    .conversation-user-info h5 {
+        margin: 0;
+        font-weight: 700;
+        color: #1d2736;
+    }
+
+.user-status {
+    font-size: 13px;
+    margin-top: 2px;
+}
+
+    .user-status.online {
+        color: #22b14c;
+        font-weight: 600;
+    }
+
+    .user-status.offline {
+        color: #888;
+    }
+
+.conversation-ad {
+    margin-top: 6px;
+    font-size: 13px;
+    color: #666;
+}
+/* ==================================
+   CONVERSATION - FULL WIDTH
+================================== */
+/* =========================================
+   FULL WIDTH MESSAGE INPUT
+   فقط برای باکس نوشتن پیام
+========================================= */
+
+.conversation-footer {
+    width: 100%;
+    padding: 15px 20px;
+    box-sizing: border-box;
+}
+
+    .conversation-footer .message-form {
+        width: 100%;
+        display: flex;
+        align-items: flex-end;
+        gap: 12px;
+        margin: 0;
+    }
+
+    .conversation-footer .message-input {
+        flex: 1 1 auto;
+        width: 100%;
+        min-width: 0;
+        min-height: 58px;
+        max-height: 140px;
+        box-sizing: border-box;
+        resize: none;
+        border-radius: 15px;
+        border: 2px solid #ddd;
+        padding: 15px 18px;
+        background: #f8f8f8;
+        color: #222;
+        font-size: 15px;
+        line-height: 1.8;
+        outline: none;
+    }
+
+        .conversation-footer .message-input:focus {
+            border-color: #b38b2d;
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(179,139,45,.10);
+        }
+
+    .conversation-footer .send-btn {
+        flex: 0 0 58px;
+        width: 58px;
+        height: 58px;
+    }
+
+
+/* =========================================
+   اگر والد محدودیت عرض دارد
+========================================= */
+
+.conversation-page,
+.conversation-card,
+.conversation-footer {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.conversation-card {
+    max-width: none;
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .conversation-footer {
+        padding: 12px;
+    }
+
+        .conversation-footer .message-form {
+            gap: 8px;
+        }
+
+        .conversation-footer .message-input {
+            min-height: 52px;
+            padding: 12px 14px;
+        }
+
+        .conversation-footer .send-btn {
+            flex: 0 0 52px;
+            width: 52px;
+            height: 52px;
+        }
+}

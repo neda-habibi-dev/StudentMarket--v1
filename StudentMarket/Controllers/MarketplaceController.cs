@@ -40,7 +40,7 @@ namespace StudentMarket.Controllers
 
                 .Include(a => a.Category)
 
-                .Include(a => a.User)
+                .Include(a => a.User).ThenInclude(u => u!.University)
 
                 .Include(a => a.Images)
 

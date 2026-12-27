@@ -397,10 +397,16 @@ namespace StudentMarket.Controllers
         .OrderBy(x => x.Name)
         .ToList();
 
-    return View(new Advertisement
-    {
-        CategoryId = 5
-    });
+    return View(new Advertisement { CategoryId = 5 });
+}
+
+[HttpGet]
+public IActionResult CreateCourse()
+{
+    if (User.Identity?.IsAuthenticated != true)
+        return RedirectToAction("Login", "Account");
+
+    return View(new Advertisement { CategoryId = 4 });
 }
         /*
          * فرم ثبت آگهی
@@ -424,6 +430,25 @@ namespace StudentMarket.Controllers
         [HttpPost]
         public IActionResult Create(Advertisement advertisement)
         {
+            if (advertisement.CategoryId == 4)
+            {
+                ModelState.Remove(nameof(advertisement.ServiceCategory));
+                ModelState.Remove(nameof(advertisement.ServiceDuration));
+                ModelState.Remove(nameof(advertisement.ProductCategory));
+                ModelState.Remove(nameof(advertisement.ProductCondition));
+                ModelState.Remove(nameof(advertisement.City));
+                ModelState.Remove(nameof(advertisement.DeliveryMethod));
+                ModelState.Remove(nameof(advertisement.University));
+                ModelState.Remove(nameof(advertisement.FieldOfStudy));
+                ModelState.Remove(nameof(advertisement.Semester));
+                ModelState.Remove(nameof(advertisement.BookType));
+                ModelState.Remove(nameof(advertisement.Degree));
+
+                if (!Uri.TryCreate(advertisement.CourseUrl, UriKind.Absolute, out var courseUri) ||
+                    (courseUri.Scheme != Uri.UriSchemeHttp && courseUri.Scheme != Uri.UriSchemeHttps))
+                    ModelState.AddModelError(nameof(advertisement.CourseUrl), "لینک معتبر با http یا https وارد کنید.");
+            }
+
    
             if (advertisement.CategoryId == 3)
             {
@@ -485,6 +510,8 @@ namespace StudentMarket.Controllers
 
                     case 5:
                         return View("CreateService", advertisement);
+                    case 4:
+                        return View("CreateCourse", advertisement);
 
                     default:
                         return View("Create", advertisement);
@@ -496,6 +523,9 @@ namespace StudentMarket.Controllers
              */
 
 
+
+            if (advertisement.CategoryId == 4)
+                advertisement.PdfPath = advertisement.CourseUrl?.Trim();
 
             advertisement.CreatedAt = DateTime.Now;
             advertisement.Status = AdvertisementStatus.Active;
@@ -570,7 +600,9 @@ namespace StudentMarket.Controllers
             TempData["SuccessMessage"] =
                 "آگهی با موفقیت ثبت شد.";
 
-            return RedirectToAction("Index", "Home");
+            return advertisement.CategoryId == 4
+                ? RedirectToAction("Index", "Services", new { tab = "courses" })
+                : RedirectToAction("Index", "Home");
              }
         /*
          * جزئیات آگهی
@@ -622,6 +654,8 @@ namespace StudentMarket.Controllers
 
                 case 5:
                     return View("CreateService", advertisement);
+                case 4:
+                    return View("CreateCourse", advertisement);
 
                 default:
                     return View("Create", advertisement);
@@ -636,6 +670,25 @@ namespace StudentMarket.Controllers
         [HttpPost]
         public IActionResult Edit(Advertisement advertisement)
         {
+            if (advertisement.CategoryId == 4)
+            {
+                ModelState.Remove(nameof(advertisement.ServiceCategory));
+                ModelState.Remove(nameof(advertisement.ServiceDuration));
+                ModelState.Remove(nameof(advertisement.ProductCategory));
+                ModelState.Remove(nameof(advertisement.ProductCondition));
+                ModelState.Remove(nameof(advertisement.City));
+                ModelState.Remove(nameof(advertisement.DeliveryMethod));
+                ModelState.Remove(nameof(advertisement.University));
+                ModelState.Remove(nameof(advertisement.FieldOfStudy));
+                ModelState.Remove(nameof(advertisement.Semester));
+                ModelState.Remove(nameof(advertisement.BookType));
+                ModelState.Remove(nameof(advertisement.Degree));
+
+                if (!Uri.TryCreate(advertisement.CourseUrl, UriKind.Absolute, out var courseUri) ||
+                    (courseUri.Scheme != Uri.UriSchemeHttp && courseUri.Scheme != Uri.UriSchemeHttps))
+                    ModelState.AddModelError(nameof(advertisement.CourseUrl), "لینک معتبر با http یا https وارد کنید.");
+            }
+
             if (advertisement.CategoryId == 3)
             {
                 // فیلدهای بازارچه
@@ -683,7 +736,9 @@ namespace StudentMarket.Controllers
             if (!ModelState.IsValid)
             {
                 LoadCategories();
-                return View(advertisement);
+                return advertisement.CategoryId == 4
+                    ? View("CreateCourse", advertisement)
+                    : View(advertisement);
             }
 
             var oldAdvertisement = _context.Advertisements
@@ -704,6 +759,10 @@ namespace StudentMarket.Controllers
             oldAdvertisement.University = advertisement.University;
             oldAdvertisement.City = advertisement.City;
             oldAdvertisement.DeliveryMethod = advertisement.DeliveryMethod;
+            oldAdvertisement.CourseName = advertisement.CourseName;
+            oldAdvertisement.ProfessorName = advertisement.ProfessorName;
+            if (advertisement.CategoryId == 4)
+                oldAdvertisement.PdfPath = advertisement.CourseUrl?.Trim();
             /*
              * اگر عکس جدید انتخاب شد
              */

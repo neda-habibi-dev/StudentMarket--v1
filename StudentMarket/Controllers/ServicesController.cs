@@ -19,6 +19,7 @@ namespace StudentMarket.Controllers
             string? serviceCategory,
             decimal? minPrice,
             decimal? maxPrice,
+            string? tab = "services",
             int page = 1)
         {
             int pageSize = 6;

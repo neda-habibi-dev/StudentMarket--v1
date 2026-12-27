@@ -44,7 +44,7 @@ namespace StudentMarket.Controllers
             ViewBag.LatestAdvertisements = _context.Advertisements
                 .Include(a => a.Images)
                 .Include(a => a.Category)
-                .Include(a => a.User)
+                .Include(a => a.User).ThenInclude(u => u!.University)
                 .OrderByDescending(a => a.CreatedAt)
                 .Take(4)
                 .ToList();
@@ -68,7 +68,7 @@ namespace StudentMarket.Controllers
             q = q.Trim().ToLower();
 
             var advertisements = _context.Advertisements
-       .Include(a => a.User)
+       .Include(a => a.User).ThenInclude(u => u!.University)
        .Include(a => a.Category)
        .Include(a => a.Images)
                    .Where(a =>

@@ -21,13 +21,16 @@ namespace StudentMarket.Controllers
             decimal? maxPrice,
             int page = 1)
         {
-            int pageSize = 3;
+            int pageSize = 6;
+            if (page < 1) page = 1;
+            var activeTab = tab == "courses" ? "courses" : "services";
+            var categoryId = activeTab == "courses" ? 4 : 5;
 
             var query = _context.Advertisements
                 .Include(a => a.Category)
                 .Include(a => a.User)
                 .Include(a => a.Images)
-                .Where(a => a.CategoryId == 5)
+                .Where(a => a.CategoryId == categoryId)
                 .AsQueryable();
 
             // جستجو
@@ -47,7 +50,7 @@ namespace StudentMarket.Controllers
             }
 
             // دسته خدمت
-            if (!string.IsNullOrWhiteSpace(serviceCategory))
+            if (activeTab == "services" && !string.IsNullOrWhiteSpace(serviceCategory))
             {
                 serviceCategory = serviceCategory.Trim();
 
@@ -74,6 +77,7 @@ namespace StudentMarket.Controllers
                 .Take(pageSize)
                 .ToList();
 
+            ViewBag.ActiveTab = activeTab;
             ViewBag.CurrentPage = page;
             ViewBag.TotalPages = totalPages;
 

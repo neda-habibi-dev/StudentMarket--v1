@@ -1,0 +1,57 @@
+@model StudentMarket.Models.Advertisement
+@{
+    ViewData["Title"] = "ثبت دوره آموزشی";
+}
+<div class="container py-5">
+    <div class="market-form-card">
+        <div class="market-form-header">
+            <h3><i class="fa-solid fa-graduation-cap me-2"></i>ثبت دوره آموزشی</h3>
+            <p>اطلاعات دوره و لینک دسترسی را وارد کنید. فایل یا ویدئو روی دانشجو مارکت بارگذاری نمی‌شود.</p>
+        </div>
+        <div class="market-form-body">
+            <form asp-controller="Advertisements" asp-action="@(Model.Id == 0 ? "Create" : "Edit")" method="post">
+                @Html.AntiForgeryToken()
+                <input asp-for="Id" type="hidden" />
+                <input asp-for="CategoryId" type="hidden" value="4" />
+                <div class="mb-3">
+                    <label asp-for="Title" class="form-label">عنوان دوره</label>
+                    <input asp-for="Title" class="form-control form-control-lg" placeholder="مثلاً آموزش جامع پایتون" />
+                    <span asp-validation-for="Title" class="text-danger"></span>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="CourseName" class="form-label">موضوع یا درس</label>
+                        <input asp-for="CourseName" class="form-control" placeholder="مثلاً برنامه‌نویسی پایتون" />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="ProfessorName" class="form-label">نام مدرس</label>
+                        <input asp-for="ProfessorName" class="form-control" placeholder="نام استاد یا مدرس" />
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="CourseUrl" class="form-label">لینک دوره</label>
+                    <input asp-for="CourseUrl" type="url" class="form-control" placeholder="https://..." />
+                    <span asp-validation-for="CourseUrl" class="text-danger"></span>
+                    <small class="text-muted">لینک آپارات، یوتیوب یا سامانه میزبانی دوره؛ فقط آدرس http یا https پذیرفته می‌شود.</small>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Price" class="form-label">هزینه دوره (تومان)</label>
+                    <input asp-for="Price" type="number" min="1" class="form-control" />
+                    <span asp-validation-for="Price" class="text-danger"></span>
+                </div>
+                <div class="mb-4">
+                    <label asp-for="Description" class="form-label">توضیحات دوره</label>
+                    <textarea asp-for="Description" rows="6" class="form-control" placeholder="سرفصل‌ها، پیش‌نیازها و توضیحات دوره..."></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">@(Model.Id == 0 ? "انتشار دوره" : "ذخیره تغییرات")</button>
+                    <a asp-controller="Services" asp-action="Index" asp-route-tab="courses" class="btn btn-outline-secondary">بازگشت</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}

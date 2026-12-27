@@ -26,7 +26,7 @@ namespace StudentMarket.Controllers
 
             var query = _context.Advertisements
                 .Include(a => a.Category)
-                .Include(a => a.User)
+                .Include(a => a.User).ThenInclude(u => u!.University)
                 .Include(a => a.Images)
                 .Where(a => a.CategoryId == 3)
                 .AsQueryable();

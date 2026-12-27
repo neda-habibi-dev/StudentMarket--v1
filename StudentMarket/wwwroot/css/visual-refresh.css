@@ -200,7 +200,7 @@ textarea.form-control { min-height: 120px; }
     background-position: center;
     background-size: cover;
 }
-.login-overlay { min-height: 0; background: transparent; }
+.login-overlay { min-height: calc(88vh - 84px); background: transparent; }
 .login-card {
     border: 1px solid rgba(255,255,255,.7);
     border-radius: 22px;

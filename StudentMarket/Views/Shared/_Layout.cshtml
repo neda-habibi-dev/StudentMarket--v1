@@ -66,6 +66,7 @@
     <link rel="stylesheet"
           href="~/css/studentmarket.css" />
     <link rel="stylesheet" href="~/css/visual-refresh.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/help-chatbot.css" asp-append-version="true" />
 </head>
 
 <body>
@@ -794,6 +795,44 @@
             });
 
         </script>
+
+    <!-- راهنمای شناور دانشجو مارکت -->
+    <button id="helpChatbotLauncher" class="help-chatbot-launcher" type="button"
+            aria-label="باز کردن راهنمای دانشجو مارکت" aria-controls="helpChatbotPanel" aria-expanded="false">
+        <i class="fa-solid fa-comments"></i>
+    </button>
+
+    <section id="helpChatbotPanel" class="help-chatbot-panel" role="dialog"
+             aria-label="راهنمای دانشجو مارکت" aria-modal="false">
+        <header class="help-chatbot-header">
+            <div class="help-chatbot-brand">
+                <span class="help-chatbot-avatar"><i class="fa-solid fa-graduation-cap"></i></span>
+                <div>
+                    <h2 class="help-chatbot-title">راهنمای دانشجو مارکت</h2>
+                    <span class="help-chatbot-status">پاسخ‌گوی پرسش‌های رایج سایت</span>
+                </div>
+            </div>
+            <button id="helpChatbotClose" class="help-chatbot-close" type="button" aria-label="بستن">×</button>
+        </header>
+        <div id="helpChatbotMessages" class="help-chatbot-messages" aria-live="polite">
+            <div class="help-chatbot-message">سلام! 👋 من راهنمای دانشجو مارکت هستم. درباره ثبت‌نام، آگهی‌ها، دوره‌ها یا بخش‌های سایت سؤالت رو بپرس.</div>
+        </div>
+        <div id="helpChatbotSuggestions" class="help-chatbot-suggestions">
+            <button class="help-chatbot-suggestion" type="button" data-question="چطور ثبت نام کنم؟">ثبت‌نام</button>
+            <button class="help-chatbot-suggestion" type="button" data-question="چطور آگهی ثبت کنم؟">ثبت آگهی</button>
+            <button class="help-chatbot-suggestion" type="button" data-question="دوره‌های آموزشی کجاست؟">دوره‌های آموزشی</button>
+            <button class="help-chatbot-suggestion" type="button" data-question="چطور گفتگو کنم؟">گفتگوها</button>
+        </div>
+        <form id="helpChatbotForm" class="help-chatbot-form">
+            <input id="helpChatbotInput" class="help-chatbot-input" type="text"
+                   placeholder="سؤالت رو اینجا بنویس..." autocomplete="off" maxlength="300" />
+            <button class="help-chatbot-send" type="submit" aria-label="ارسال پیام">
+                <i class="fa-solid fa-paper-plane"></i>
+            </button>
+        </form>
+    </section>
+    <script src="~/js/help-chatbot.js" asp-append-version="true"></script>
+
 </body>
 
 </html>

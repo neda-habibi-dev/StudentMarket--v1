@@ -35,7 +35,7 @@ namespace StudentMarket.Controllers
         {
             var advertisements = _context.Advertisements
                 .Include(a => a.Category)
-                .Include(a => a.User)
+                .Include(a => a.User).ThenInclude(u => u!.University)
                 .Include(x => x.Images)
                 .AsQueryable();
 
@@ -90,7 +90,7 @@ namespace StudentMarket.Controllers
 
                 .Include(a => a.Category)
                 .Include(a => a.Images)
-                .Include(a => a.User)
+                .Include(a => a.User).ThenInclude(u => u!.University)
 
                 .AsNoTracking()
 
@@ -610,7 +610,7 @@ public IActionResult CreateCourse()
         public IActionResult Details(int id)
         {
             var advertisement = _context.Advertisements
-                .Include(a => a.User)
+                .Include(a => a.User).ThenInclude(u => u!.University)
                 .Include(a => a.Category)
                 .Include(a => a.Images)
                 .FirstOrDefault(a => a.Id == id);
@@ -630,7 +630,7 @@ public IActionResult CreateCourse()
             var userId = int.Parse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)!.Value);
 
             var advertisement = _context.Advertisements
-     .Include(a => a.User)
+     .Include(a => a.User).ThenInclude(u => u!.University)
      .Include(a => a.Category)
      .Include(a => a.Images)
      .FirstOrDefault(x => x.Id == id);

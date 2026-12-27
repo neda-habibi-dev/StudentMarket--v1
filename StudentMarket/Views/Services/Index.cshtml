@@ -2,7 +2,8 @@
 @model IEnumerable<StudentMarket.Models.Advertisement>
 
 @{
-    ViewData["Title"] = "خدمات دانشجویی";
+    ViewData["Title"] = "خدمات و دوره‌های آموزشی";
+    var activeTab = ViewBag.ActiveTab as string ?? "services";
 }
 
 <div class="services-page">
@@ -39,11 +40,31 @@
 
     </section>
 
+    <section class="container my-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div class="btn-group" role="group" aria-label="بخش خدمات">
+                <a asp-action="Index" asp-route-tab="services" class="btn @(activeTab == "services" ? "btn-primary" : "btn-outline-primary")">
+                    <i class="fa-solid fa-screwdriver-wrench me-1"></i> خدمات دانشجویی
+                </a>
+                <a asp-action="Index" asp-route-tab="courses" class="btn @(activeTab == "courses" ? "btn-primary" : "btn-outline-primary")">
+                    <i class="fa-solid fa-graduation-cap me-1"></i> دوره‌های آموزشی اساتید
+                </a>
+            </div>
+            @if (activeTab == "courses" && User.Identity?.IsAuthenticated == true)
+            {
+                <a asp-controller="Advertisements" asp-action="CreateCourse" class="btn btn-success">
+                    <i class="fa-solid fa-plus me-1"></i> ثبت دوره آموزشی
+                </a>
+            }
+        </div>
+    </section>
 
     <!-- =====================================================
          CATEGORY SECTION
     ====================================================== -->
 
+    @if (activeTab == "services")
+    {
     <section class="services-categories">
 
         <div class="container">
@@ -184,7 +205,7 @@
         </div>
 
     </section>
-
+    }
 
     <!-- =====================================================
          FILTER + ADS
@@ -211,6 +232,7 @@
 
 
                         <form method="get">
+                            <input type="hidden" name="tab" value="@activeTab" />
 
 
                             <!-- دانشگاه -->
@@ -349,7 +371,7 @@
                                         <i class="fa-solid fa-screwdriver-wrench fa-3x"></i>
 
                                         <h4>
-                                            هنوز خدماتی ثبت نشده است
+                                            @(activeTab == "courses" ? "هنوز دوره‌ای ثبت نشده است" : "هنوز خدماتی ثبت نشده است")
                                         </h4>
 
                                     </div>
@@ -382,6 +404,7 @@
                                             <li>
 
                                                 <a asp-action="Index"
+                                                   asp-route-tab="@activeTab"
                                                    asp-route-page="@(ViewBag.CurrentPage - 1)"
                                                    asp-route-search="@ViewBag.Search"
                                                    asp-route-universityId="@ViewBag.UniversityId"
@@ -407,6 +430,7 @@
                                             <li class="@(i == ViewBag.CurrentPage ? "active" : "")">
 
                                                 <a asp-action="Index"
+                                                   asp-route-tab="@activeTab"
                                                    asp-route-page="@i"
                                                    asp-route-search="@ViewBag.Search"
                                                    asp-route-universityId="@ViewBag.UniversityId"
@@ -432,6 +456,7 @@
                                             <li>
 
                                                 <a asp-action="Index"
+                                                   asp-route-tab="@activeTab"
                                                    asp-route-page="@(ViewBag.CurrentPage + 1)"
                                                    asp-route-search="@ViewBag.Search"
                                                    asp-route-universityId="@ViewBag.UniversityId"

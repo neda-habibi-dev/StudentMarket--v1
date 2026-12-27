@@ -90,6 +90,14 @@ namespace StudentMarket.Models
         public IFormFile? PdfFile { get; set; }
 
         public string? PdfPath { get; set; }
+
+        // لینک دوره از ستون موجود ذخیره می‌شود تا به مهاجرت دیتابیس نیاز نباشد.
+        [NotMapped]
+        public string? CourseUrl
+        {
+            get => PdfPath;
+            set => PdfPath = value;
+        }
         //=====================
         // جزوه و کتاب
         //=====================

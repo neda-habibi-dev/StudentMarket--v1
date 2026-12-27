@@ -157,6 +157,12 @@ using (var scope = app.Services.CreateScope())
 
     // ساخت اطلاعات اولیه
     SeedData.Initialize(context);
+
+    // داده‌های نمایشی فقط در محیط توسعه ساخته می‌شوند.
+    if (app.Environment.IsDevelopment())
+    {
+        DemoData.Initialize(context);
+    }
 }
 
 

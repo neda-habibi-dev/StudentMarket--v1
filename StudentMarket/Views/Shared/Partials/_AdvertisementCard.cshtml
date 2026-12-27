@@ -124,6 +124,12 @@
 
         @* ================= خدمات ================= *@
 
+        @if (Model.CategoryId == 4)
+        {
+            <div class="small text-muted mb-1"><i class="fa-solid fa-book-open"></i> @Model.CourseName</div>
+            <div class="small text-muted"><i class="fa-solid fa-chalkboard-user"></i> @Model.ProfessorName</div>
+        }
+
         @if (Model.CategoryId == 5)
         {
             <div class="small text-muted mb-1">

@@ -1,6 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.VisualBasic;
 using StudentMarket.Data;
 using StudentMarket.Models;
 using System.Security.Claims;
@@ -15,25 +14,28 @@ namespace StudentMarket.Controllers
         {
             _context = context;
         }
+
+        [HttpGet]
         public IActionResult Start(int advertisementId)
         {
-            if (!User.Identity!.IsAuthenticated)
+            if (User.Identity?.IsAuthenticated != true)
                 return RedirectToAction("Login", "Account");
 
-            int currentUserId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
+            var userIdValue = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (!int.TryParse(userIdValue, out var currentUserId))
+                return RedirectToAction("Login", "Account");
 
             var advertisement = _context.Advertisements
+                .AsNoTracking()
                 .FirstOrDefault(a => a.Id == advertisementId);
 
             if (advertisement == null)
                 return NotFound();
 
-            // جلوگیری از چت با خودت
             if (advertisement.UserId == currentUserId)
                 return RedirectToAction("Details", "Advertisements",
                     new { id = advertisementId });
 
-            // آیا قبلاً گفتگو وجود دارد؟
             var conversation = _context.Conversations.FirstOrDefault(c =>
                 c.AdvertisementId == advertisementId &&
                 c.SellerId == advertisement.UserId &&
@@ -53,27 +55,21 @@ namespace StudentMarket.Controllers
                 _context.SaveChanges();
             }
 
-            return RedirectToAction("Index", new { id = conversation.Id });
+            return RedirectToAction(nameof(Index), new { id = conversation.Id });
         }
-        // لیست گفتگوهای کاربر
+
+        [HttpGet]
         public IActionResult Index(int? id)
         {
-            var userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
-
-            var me = _context.Users.FirstOrDefault(x => x.Id == userId);
-
-            if (me != null)
-            {
-                me.LastSeen = DateTime.Now;
-                _context.SaveChanges();
-            }
-            if (!User.Identity!.IsAuthenticated)
+            if (User.Identity?.IsAuthenticated != true)
                 return RedirectToAction("Login", "Account");
 
-            int currentUserId =
-                int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
+            var userIdValue = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (!int.TryParse(userIdValue, out var currentUserId))
+                return RedirectToAction("Login", "Account");
 
             var conversations = _context.Conversations
+                .AsNoTracking()
                 .Include(c => c.Messages)
                     .ThenInclude(m => m.Sender)
                 .Include(c => c.Buyer)
@@ -81,99 +77,96 @@ namespace StudentMarket.Controllers
                 .Include(c => c.Advertisement)
                 .Where(c => c.BuyerId == currentUserId ||
                             c.SellerId == currentUserId)
+                .OrderByDescending(c => c.Messages.Any()
+                    ? c.Messages.Max(m => m.CreatedAt)
+                    : c.CreatedAt)
                 .ToList();
 
-            Conversation? selectedConversation;
+            Conversation? selectedConversation = null;
 
             if (id.HasValue)
             {
                 selectedConversation = conversations
                     .FirstOrDefault(c => c.Id == id.Value);
-                if (selectedConversation != null)
-                {
-                    foreach (var msg in selectedConversation.Messages)
-                    {
-                        if (msg.SenderId != currentUserId && !msg.IsRead)
-                        {
-                            msg.IsRead = true;
-                        }
-                    }
 
+                if (selectedConversation == null)
+                    return NotFound();
+
+                var unreadMessages = _context.Messages
+                    .Where(m => m.ConversationId == selectedConversation.Id &&
+                                m.SenderId != currentUserId &&
+                                !m.IsRead)
+                    .ToList();
+
+                foreach (var message in unreadMessages)
+                    message.IsRead = true;
+
+                if (unreadMessages.Count > 0)
                     _context.SaveChanges();
-                }
-            }
-            else
-            {
-                selectedConversation = conversations
-                    .OrderByDescending(c =>
-                        c.Messages.Any()
-                            ? c.Messages.Max(m => m.CreatedAt)
-                            : c.CreatedAt)
-                    .FirstOrDefault();
             }
 
             ViewBag.SelectedConversation = selectedConversation;
-            if (selectedConversation != null)
-            {
-           
-
-                var unreadMessages = _context.Messages
-                    .Where(x =>
-                        x.ConversationId == selectedConversation.Id &&
-                        x.SenderId != currentUserId &&
-                        !x.IsRead)
-                    .ToList();
-
-                foreach (var item in unreadMessages)
-                {
-                    item.IsRead = true;
-                }
-
-                _context.SaveChanges();
-            }
             return View(conversations);
         }
-        // صفحه گفتگو
+
+        [HttpGet]
         public IActionResult Conversation(int id)
         {
-            var conversation = _context.Conversations
-                .Include(c => c.Advertisement)
-                .Include(c => c.Seller)
-                .Include(c => c.Buyer)
-                .Include(c => c.Messages)
-                    .ThenInclude(m => m.Sender)
-                .FirstOrDefault(c => c.Id == id);
+            if (User.Identity?.IsAuthenticated != true)
+                return RedirectToAction("Login", "Account");
+
+            var userIdValue = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (!int.TryParse(userIdValue, out var currentUserId))
+                return RedirectToAction("Login", "Account");
+
+            var isParticipant = _context.Conversations.Any(c =>
+                c.Id == id &&
+                (c.BuyerId == currentUserId || c.SellerId == currentUserId));
+
+            if (!isParticipant)
+                return NotFound();
+
+            return RedirectToAction(nameof(Index), new { id });
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult SendMessage(int conversationId, string text)
+        {
+            if (User.Identity?.IsAuthenticated != true)
+                return RedirectToAction("Login", "Account");
+
+            var userIdValue = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (!int.TryParse(userIdValue, out var currentUserId))
+                return RedirectToAction("Login", "Account");
+
+            var conversation = _context.Conversations.FirstOrDefault(c =>
+                c.Id == conversationId &&
+                (c.BuyerId == currentUserId || c.SellerId == currentUserId));
 
             if (conversation == null)
                 return NotFound();
 
-            return View(conversation);
-        }
-        [HttpPost]
-        public IActionResult SendMessage(int conversationId, string text)
-        {
-            
-
-            if (!User.Identity!.IsAuthenticated)
-                return RedirectToAction("Login", "Account");
-
             if (string.IsNullOrWhiteSpace(text))
-                return RedirectToAction("Conversation", new { id = conversationId });
+                return RedirectToAction(nameof(Index), new { id = conversationId });
 
-            int currentUserId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
+            text = text.Trim();
+            if (text.Length > 2000)
+                text = text[..2000];
 
             var message = new Message
             {
                 ConversationId = conversationId,
                 SenderId = currentUserId,
                 Text = text,
-                CreatedAt = DateTime.Now
+                CreatedAt = DateTime.Now,
+                IsRead = false
             };
 
             _context.Messages.Add(message);
             _context.SaveChanges();
 
-            return RedirectToAction("Index", new { id = conversationId });
+            return RedirectToAction(nameof(Index), new { id = conversationId });
         }
     }
 }

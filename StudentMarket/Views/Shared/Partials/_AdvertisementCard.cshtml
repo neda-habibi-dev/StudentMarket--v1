@@ -17,7 +17,7 @@
 }
 
 
-<div class="card advertisement-card border-0 shadow-sm h-100">
+<div class="card advertisement-card border-0 shadow-sm h-100 @(Model.CategoryId == 4 ? "course-card" : "")">
 
     <div class="position-relative">
 
@@ -34,7 +34,7 @@
                    : "fa-regular fa-heart")">
             </i>
         </button>
-        <span class="badge bg-success advertisement-badge">
+        <span class="badge advertisement-badge">
             @(Model.Category?.Name)
         </span>
 
@@ -209,7 +209,7 @@
                asp-route-id="@Model.Id"
                class="btn btn-success w-100">
 
-                مشاهده آگهی
+                @(Model.CategoryId == 4 ? "مشاهده دوره" : "مشاهده آگهی")
 
             </a>
         }
